@@ -1,0 +1,14 @@
+{
+  "name": "new-website-krs-2027",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py && python3 inline.py"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.13",
+    "tailwindcss": "4.1.13",
+    "lucide-static": "1.95.0",
+    "@fontsource/poppins": "5.3.1",
+    "@fontsource/plus-jakarta-sans": "5.3.1"
+  }
+}

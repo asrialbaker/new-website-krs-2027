@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRS Travel laman utama</title>
+<meta name="claude:search" content="Homepage for KRS Travel, a Malaysian umrah and haji agency, in Bahasa Melayu. Visitors compare packages in tabs, filter departure dates by package and month, open room prices, read FAQs, browse agents and send a WhatsApp enquiry. Cream, maroon and gold travel agency landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap">
+<style>body{margin:0;background:#fbf7ef}</style>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+<style type="text/tailwindcss">
+@theme{
+  --font-body:Poppins,Arial,sans-serif; --font-head:"Plus Jakarta Sans",system-ui,sans-serif;
+  --color-cream:#fbf7ef; --color-sand:#f3ead9; --color-bar:#f6efe2;
+  --color-ink:#231b1c; --color-soft:#5c5052; --color-maroon:#81040c; --color-deep:#4a0307; --color-deepest:#2a0204;
+  --color-gold:#c9a24b; --color-goldlt:#e3c378; --color-bronze:#7a5a14; --color-wa:#25d366;
+}
+@layer base{
+  html{scroll-behavior:smooth;scroll-padding-top:24px;color-scheme:light}
+  body{@apply font-body font-light text-ink bg-cream text-base leading-[1.65] overflow-x-clip}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--color-gold);outline-offset:3px}
+  h2,h3{@apply font-head font-bold text-balance}
+}
+@layer components{
+  .wrap{@apply w-full max-w-[1168px] mx-auto px-4 sm:px-6}
+  .sec{@apply py-18 lg:py-27}
+  .sandy{background:linear-gradient(rgba(243,234,217,0),rgba(243,234,217,.92) 25%,rgba(243,234,217,.92) 70%,rgba(243,234,217,0))}
+  .kick{@apply flex items-center gap-2.5 text-[11.84px] font-semibold tracking-[.16em] uppercase text-bronze mb-5}
+  .kick::before{content:"";@apply size-2.5 rounded-full border-2 border-gold flex-none}
+  .h2{@apply text-[30px] sm:text-[36px] lg:text-[43.2px] leading-[1.14] tracking-[-.022em]}
+  .lede{@apply text-base lg:text-[17.6px] text-soft mt-4 max-w-[650px]}
+  .btn{@apply inline-flex items-center justify-center gap-2.5 min-h-12 px-[21.5px] rounded-full text-[15.36px] leading-none font-medium border border-transparent transition duration-300 hover:-translate-y-0.5}
+  .btn svg{@apply size-[18px] flex-none}
+  .btn-sm{@apply min-h-11 text-[14.4px]}
+  .btn-p{@apply text-white;background:linear-gradient(135deg,#9d1a1a,#81040c 60%,#6b0309);box-shadow:0 14px 30px -14px rgba(129,4,12,.75)}
+  .btn-p:hover{box-shadow:0 18px 38px -14px rgba(129,4,12,.9)}
+  .btn-g{@apply bg-white/60 border-gold/55 hover:bg-white hover:border-gold hover:text-maroon}
+  .btn-gold{@apply text-deepest font-semibold;background:linear-gradient(135deg,#e3c378,#c9a24b);box-shadow:0 14px 30px -14px rgba(201,162,75,.85)}
+  .btn-gold:hover{box-shadow:0 18px 38px -14px rgba(201,162,75,.95)}
+  .btn-wa{@apply bg-wa text-[#08261a] font-semibold hover:bg-[#3ae07a];box-shadow:0 14px 30px -16px rgba(37,211,102,.9)}
+  .card{@apply rounded-[18px] bg-white/75 border border-white/95;box-shadow:inset 0 0 0 1px rgba(201,162,75,.14),0 18px 40px -32px rgba(74,3,7,.4)}
+  .ibox{@apply size-[46px] rounded-[14px] border border-gold/40 text-maroon grid place-items-center flex-none transition duration-300;background:linear-gradient(145deg,#fbf4e4,#efe2c6)}
+  .ibox svg{@apply size-5}
+  .jtab{@apply min-h-11 px-4 rounded-full text-[14.7px] font-medium whitespace-nowrap flex-none transition hover:bg-maroon/6}
+  .jtab small{@apply text-[12px] ml-1.5 opacity-70}
+  .jtab[aria-pressed=true],.jtab[aria-selected=true]{@apply bg-maroon text-white}
+  .jm{@apply min-h-10 px-3.5 rounded-full text-[13.4px] font-medium text-soft whitespace-nowrap flex-none transition hover:text-maroon}
+  .jm[aria-pressed=true]{@apply bg-white text-maroon;box-shadow:0 4px 12px -6px rgba(74,3,7,.4)}
+  .tag{@apply inline-block rounded-[5px] px-[7px] py-0.5 text-[10px] font-bold tracking-[.08em] uppercase bg-gold/18 text-bronze}
+  .tag-ok{@apply bg-[#e1f0e5] text-[#1d6436]}
+  .tag-hot{@apply bg-maroon text-white}
+  .rail{@apply flex overflow-x-auto snap-x snap-mandatory;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail>*{min-width:0}
+  .round{@apply size-11 rounded-full border border-[#dfcbb8] bg-[#fffaf6] text-maroon grid place-items-center transition hover:bg-maroon hover:text-white}
+  .round svg{@apply size-[18px]}
+  .khatam{background-color:#3a0509;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23e3c378' stroke-opacity='.11'%3E%3Cpath d='M17 17h22v22H17z'/%3E%3Cpath d='M28 12.400 43.600 28 28 43.600 12.400 28z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/svg%3E"),linear-gradient(135deg,#4d060c,#2a0204)}
+  .navl{@apply relative flex items-center gap-1.5 min-h-11 font-head text-[13px] font-semibold }
+  .navl::after{content:"";@apply hidden xl:block absolute inset-x-0 bottom-0 h-0.5 rounded bg-gold origin-left scale-x-0 transition duration-300}
+  .navl:hover::after,.navl[aria-current]::after,.dd.open>.navl::after{scale:1 1}
+  .dd .navl svg{@apply size-3.5 transition duration-300}
+  .dd.open>.navl svg{transform:rotate(180deg)}
+  .sub{@apply hidden xl:block xl:absolute xl:top-full xl:left-1/2 xl:-translate-x-1/2 xl:translate-y-2 xl:opacity-0 xl:invisible xl:transition xl:duration-200 xl:bg-[#fffdf9] xl:text-ink xl:rounded-xl xl:p-2 xl:min-w-56 xl:shadow-2xl}
+  .dd.open>.sub{@apply block xl:opacity-100 xl:visible xl:translate-y-0}
+  .sub a,.sub button{@apply block w-full text-left px-4 py-2.5 rounded-lg text-[13px] font-normal text-[#453b3b] transition hover:bg-[#f9f0e8] hover:text-maroon}
+  .sub b{@apply block px-4 pt-3 pb-1 text-[11px] font-bold tracking-[.08em] uppercase text-[#69727d]}
+  .field label{@apply block text-[13px] font-medium mb-1.5}
+  .field input,.field select{@apply w-full min-h-12 rounded-[14px] border border-gold/45 bg-white px-3.5 text-base text-ink}
+  .field input::placeholder{color:#8a7f80}
+  .foot a{@apply transition hover:text-white}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<svg class="hidden" aria-hidden="true">__SPRITE__</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="absolute inset-x-0 top-0 z-50 text-white" style="background:linear-gradient(rgba(20,15,18,.6),rgba(20,15,18,0))">
+  <div class="max-w-[1288px] mx-auto px-4 sm:px-6 h-[88px] flex items-center justify-between gap-4 relative">
+    <a href="#utama" class="bg-white/95 rounded-xl px-2.5 py-1.5 flex-none" aria-label="KRS Travel, laman utama"><img data-i="logo" alt="KRS Travel" class="h-12 w-auto"></a>
+    <nav id="nav" aria-label="Menu utama" class="hidden max-xl:absolute max-xl:inset-x-4 max-xl:top-[92px] max-xl:bg-[#fffdf9] max-xl:text-ink max-xl:rounded-2xl max-xl:p-4 max-xl:shadow-2xl max-xl:max-h-[75vh] max-xl:overflow-y-auto xl:flex xl:gap-6">
+      <a class="navl" href="#utama" aria-current="page">Utama</a>
+      <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Umrah __ic:chevron-down__</button>
+        <div class="sub xl:!w-[480px]">
+          <a href="#pakej" data-prog="umrah"><strong class="font-semibold text-ink">Semua pakej umrah</strong><br><span class="text-[12px] text-soft">Jejak Kasih Haji, Ramadhan, Syawal dan musim 1449H</span></a>
+          <b>Jenis pakej</b><div class="grid grid-cols-2" id="navKind"></div>
+          <b>Pilih bulan berlepas</b><div class="grid grid-cols-3" id="navMonth"></div>
+        </div></div>
+      <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Haji __ic:chevron-down__</button>
+        <div class="sub"><a href="#pakej" data-prog="haji">Pakej Haji PJH 1448H</a><a href="https://krstravel.com.my/haji" target="_blank" rel="noopener">Lesen &amp; kelebihan haji</a><a data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295">WhatsApp unit haji</a></div></div>
+      <a class="navl" href="#pakej" data-prog="pelancongan">Pelancongan</a>
+      <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Info __ic:chevron-down__</button>
+        <div class="sub"><a href="#daftar">Cara mendaftar</a><a href="#galeri">Galeri jemaah</a><a href="#faq">Soalan lazim</a><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a><a href="https://krstravel.com.my/tentang-kami" target="_blank" rel="noopener">Tentang kami</a></div></div>
+      <a class="navl" href="#ejen">Ejen KRS</a>
+      <a class="navl" href="#hubungi">Hubungi</a>
+    </nav>
+    <div class="flex gap-2.5">
+      <button id="burger" class="xl:hidden size-12 rounded-xl border border-white/45 bg-black/25 grid place-items-center" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">__ic:menu:size-6__</button>
+      <a data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej." class="inline-flex items-center gap-2 min-h-12 px-3.5 sm:px-5 rounded-[10px] bg-white/95 text-[#740b15] font-head font-bold text-[13px] transition hover:bg-white hover:-translate-y-px hover:shadow-lg" aria-label="WhatsApp KRS Travel">__ic:wa:size-[18px]__<span class="hidden sm:inline">WhatsApp</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="utama" class="relative min-h-[900px] sm:min-h-[860px] lg:min-h-[max(100svh,760px)] flex flex-col text-white overflow-hidden bg-[#22394a]">
+  <img data-i="hero" alt="Jemaah di dataran Masjidil Haram, Makkah" class="absolute inset-0 size-full object-cover object-[50%_40%]">
+  <div class="absolute inset-0" style="background:radial-gradient(60% 55% at 50% 45%,rgba(18,16,20,.6),rgba(18,16,20,.02) 100%),linear-gradient(rgba(14,24,36,.2),rgba(14,20,28,.24) 55%,rgba(12,12,14,.8))"></div>
+  <div class="relative flex-1 flex flex-col items-center justify-center text-center px-4 pt-28 pb-10">
+    <p class="inline-flex items-center gap-2 rounded-full border border-white/35 bg-[#072320]/40 px-3 py-1.5 text-[12px] font-semibold"><span class="size-1.5 rounded-full bg-[#f3ca58]" style="box-shadow:0 0 0 3px rgba(243,202,88,.2)"></span>Pemegang Lesen PJH 22/1448H</p>
+    <h1 class="font-body font-bold text-[33px] sm:text-[44px] lg:text-[50.4px] leading-[1.12] tracking-[-.025em] mt-4 max-w-[680px] text-balance" style="text-shadow:0 4px 22px rgba(0,0,0,.5)">Umrah &amp; haji, dari hati untuk Ilahi, sejak 1999</h1>
+    <p class="mt-4 max-w-[570px] text-[15px] leading-[1.65] font-normal text-white/92">Penerbangan terus, hotel yang jaraknya dinyatakan dalam meter, dan mutawwif berpengalaman di sisi anda. Lebih 217,000 jemaah telah kami uruskan ke Tanah Suci.</p>
+    <div class="flex flex-wrap justify-center gap-2.5 mt-6">
+      <a href="#pakej" class="inline-flex items-center min-h-11 px-[18px] rounded-full bg-white text-maroon text-[13px] font-semibold shadow-xl transition hover:-translate-y-0.5 hover:bg-[#fff6f2]">Lihat pakej &amp; harga</a>
+      <a data-wa="Salam KRS Travel, saya ingin berbincang tentang umrah." class="inline-flex items-center min-h-11 px-[18px] rounded-full border border-white/60 bg-[#072320]/35 text-[13px] font-semibold shadow-xl transition hover:-translate-y-0.5 hover:bg-[#072320]/55 hover:border-white">Bincang di WhatsApp</a>
+    </div>
+    <p class="mt-5 w-full max-w-[610px] rounded-xl border border-white/15 bg-[#0e1c22]/50 px-4 py-2.5 text-[12px] text-white/88 font-normal flex flex-wrap items-center justify-center gap-x-2">__ic:shield-check:size-4 text-[#f3ca58]__<span>KRS Travel Sdn Bhd (477239-X), berlesen MOTAC <strong class="font-semibold text-white">KPK/LKU 3590</strong></span></p>
+  </div>
+  <div class="relative px-4 lg:px-[54px] pb-8"><ul class="max-w-[1330px] mx-auto grid sm:grid-cols-2 lg:grid-cols-4 rounded-[22px] overflow-hidden border border-white/12 bg-[#161e1e]/82 [&>li]:flex [&>li]:items-center [&>li]:gap-4 [&>li]:p-5 lg:[&>li]:p-6 [&>li]:border-white/12 [&>li+li]:border-t sm:[&>li:nth-child(2)]:border-t-0 lg:[&>li]:!border-t-0 lg:[&>li+li]:border-l [&_svg]:size-9 [&_svg]:flex-none [&_svg]:text-[#f3ca58] [&_svg]:[stroke-width:1.4] [&_b]:block [&_b]:font-semibold [&_b]:text-[16px] [&_b]:leading-snug [&_span]:text-[13px] [&_span]:leading-snug [&_span]:block [&_span]:mt-1 [&_span]:text-white/75">
+    <li>__ic:plane-takeoff__<div><b>Penerbangan terus</b><span>Bersama AMAL by Malaysia Airlines</span></div></li>
+    <li>__ic:map-pin__<div><b>Dekat Masjidil Haram</b><span>Pilihan hotel dari ±50 meter</span></div></li>
+    <li>__ic:users__<div><b>Umrah 3 kali</b><span>Dibimbing mutawwif berpengalaman</span></div></li>
+    <li>__ic:book-open__<div><b>Kursus pra-berlepas</b><span>Lengkap dengan buku panduan</span></div></li>
+  </ul></div>
+</section>
+
+<!-- ============ PARTNERS ============ -->
+<section class="bg-bar border-y border-gold/20 py-7 overflow-hidden" aria-label="Rakan strategik">
+  <p class="text-center text-[11.5px] font-semibold tracking-[.16em] uppercase text-bronze">Rakan strategik &amp; pengiktirafan</p>
+  <div class="group mt-4"><ul id="logos" class="flex items-center w-max animate-[slide_48s_linear_infinite] group-hover:[animation-play-state:paused]"></ul></div>
+</section>
+
+<!-- ============ WHY + SLIDER ============ -->
+<section class="sec">
+  <div class="wrap"><p class="kick justify-center">Kenapa KRS Travel</p>
+  <h2 class="h2 text-center max-w-[734px] mx-auto">Kami uruskan perjalanannya. Anda jaga niat dan ibadahnya.</h2></div>
+  <div class="max-w-[1232px] mx-auto px-4 mt-10 relative">
+    <div class="relative"><div id="slides" class="rail rounded-[18px] lg:rounded-[22px] shadow-[0_40px_70px_-45px_rgba(74,3,7,.6)]" tabindex="0" role="group" aria-label="Promosi semasa"></div>
+    <button id="sPrev" class="round max-sm:!hidden absolute left-0 -translate-x-1/2 top-1/2 -translate-y-1/2 !bg-white/85 hover:!bg-white hover:!text-maroon hover:scale-105 shadow-lg" aria-label="Promosi sebelumnya">__ic:chevron-left__</button>
+    <button id="sNext" class="round max-sm:!hidden absolute right-0 translate-x-1/2 top-1/2 -translate-y-1/2 !bg-white/85 hover:!bg-white hover:!text-maroon hover:scale-105 shadow-lg" aria-label="Promosi seterusnya">__ic:chevron-right__</button></div>
+    <div id="dots" class="flex justify-center mt-2"></div>
+  </div>
+  <ul class="wrap mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 [&>li]:p-[22px] [&_div]:flex [&_div]:items-center [&_div]:gap-3.5 [&_h3]:font-body [&_h3]:font-semibold [&_h3]:text-[15.5px] [&_h3]:leading-snug [&_p]:text-[13.8px] [&_p]:leading-[1.55] [&_p]:text-soft [&_p]:mt-3.5 [&_strong]:text-maroon [&_strong]:font-semibold">
+    <li class="card"><div><span class="ibox">__ic:map-pin__</span><h3>Jarak dalam meter</h3></div><p>Setiap hotel disenaraikan dengan jaraknya, dari <strong>±50 m</strong> ke Masjidil Haram.</p></li>
+    <li class="card"><div><span class="ibox">__ic:shield-check__</span><h3>Berlesen &amp; boleh disemak</h3></div><p>MOTAC, PJH, MOF, IATA, BUMITRA dan PAPUH.</p></li>
+    <li class="card"><div><span class="ibox">__ic:calendar-days__</span><h3>Banyak pilihan tarikh</h3></div><p><strong id="usp"></strong>, Februari 2027 hingga Februari 2028.</p></li>
+    <li class="card"><div><span class="ibox">__ic:users__</span><h3>Ejen seluruh negara</h3></div><p>Ibu pejabat di Seremban, enam cawangan dan <strong>34 ejen</strong> untuk urusan bersemuka.</p></li>
+  </ul>
+</section>
+
+<!-- ============ SOCIAL ============ -->
+<section class="sec overflow-hidden" style="background:radial-gradient(60% 70% at 22% 55%,rgba(227,195,120,.38),rgba(227,195,120,0) 70%)">
+  <div class="wrap grid lg:grid-cols-2 gap-14 items-center">
+    <div class="relative h-[480px] sm:h-[620px] max-w-[540px] w-full mx-auto" aria-hidden="true">
+      <span class="absolute left-[24%] top-[12%] w-[62%] h-[74%] rounded-t-full rounded-b-3xl" style="background:linear-gradient(#e9cf92,#f4e7c8)"></span>
+      <div class="absolute left-0 top-[7%] w-[49%] aspect-[9/19] -rotate-8 rounded-[28px] sm:rounded-[34px] border-[5px] sm:border-[7px] border-[#4b4245] bg-white shadow-2xl overflow-hidden flex flex-col">
+        <div class="p-3 sm:p-4 pt-6 sm:pt-7"><div class="flex justify-between gap-2 items-start"><div><p class="font-head font-extrabold text-[15px] sm:text-[19px] leading-tight">KRS Travel</p><p class="text-[9px] sm:text-[11px] text-soft">@krstravelofficial</p></div><img data-i="logo" alt="" class="w-12 sm:w-16"></div>
+        <p class="text-[9px] sm:text-[11px] leading-snug mt-2 font-normal">Umrah, haji &amp; pelancongan<br>Dari hati untuk Ilahi</p>
+        <div class="flex gap-1.5 mt-2 text-[9px] sm:text-[11px] font-semibold"><span class="flex-1 text-center rounded-lg bg-[#fe2c55] text-white py-1.5">Ikuti</span><span class="flex-1 text-center rounded-lg bg-[#f1f1f2] py-1.5">Mesej</span></div></div>
+        <div class="grid grid-cols-3 gap-0.5 flex-1 content-start [&>img]:aspect-[3/4] [&>img]:object-cover [&>img]:w-full"><img data-i="v1" alt=""><img data-i="v2" alt=""><img data-i="v3" alt=""><img data-i="v4" alt=""><img data-i="v5" alt=""><img data-i="v6" alt=""><img data-i="v2" alt=""><img data-i="v4" alt=""><img data-i="v1" alt=""></div>
+      </div>
+      <div class="absolute right-0 top-0 w-[51%] aspect-[9/19] rotate-5 rounded-[28px] sm:rounded-[36px] border-[5px] sm:border-[7px] border-[#3d3a40] bg-[#0b0f14] text-white shadow-2xl overflow-hidden flex flex-col">
+        <span class="mx-auto mt-2 w-14 h-4 rounded-full bg-black"></span>
+        <div class="p-3 sm:p-4 pt-2"><p class="text-center font-semibold text-[11px] sm:text-[13px]">krstravelofficial</p>
+        <div class="flex items-center gap-2.5 mt-2.5"><span class="size-12 sm:size-16 rounded-full p-0.5 flex-none" style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)"><span class="size-full rounded-full bg-white grid place-items-center p-1"><img data-i="logo" alt=""></span></span><p class="text-[9px] sm:text-[11px] leading-snug font-normal"><b class="font-semibold">KRS Travel Sdn Bhd</b><br>Berlesen PJH &amp; MOTAC<br>Seremban, Negeri Sembilan</p></div>
+        <div class="flex gap-1.5 mt-3 text-[9px] sm:text-[11px] font-semibold"><span class="flex-1 text-center rounded-lg bg-[#262b31] py-1.5">Ikuti</span><span class="flex-1 text-center rounded-lg bg-[#262b31] py-1.5">Mesej</span></div></div>
+        <div class="grid grid-cols-3 gap-0.5 flex-1 content-start [&>img]:aspect-square [&>img]:object-cover [&>img]:w-full"><img data-i="g1" alt=""><img data-i="g2" alt=""><img data-i="g3" alt=""><img data-i="g4" alt=""><img data-i="g5" alt=""><img data-i="g6" alt=""><img data-i="g7" alt=""><img data-i="g8" alt=""><img data-i="p1" alt=""><img data-i="p2" alt=""><img data-i="p3" alt=""><img data-i="p4" alt=""></div>
+      </div>
+    </div>
+    <div><p class="kick">Media sosial rasmi</p>
+      <h2 class="text-[34px] sm:text-[42px] lg:text-[51.2px] leading-[1.14] tracking-[-.022em]">Ikuti setiap langkah jemaah KRS.</h2>
+      <p class="lede">Detik berlepas, suasana di Tanah Suci dan tarikh pakej baharu, terus daripada akaun kami.</p>
+      <div class="flex flex-wrap gap-2.5 mt-6"><a class="btn btn-gold" href="https://www.instagram.com/krstravelofficial" target="_blank" rel="noopener">__ic:ig__Ikuti di Instagram</a><a class="btn btn-g" href="https://www.tiktok.com/@krstravelofficial" target="_blank" rel="noopener">KRS di TikTok</a></div>
+      <ul id="socials" class="grid sm:grid-cols-2 gap-2.5 mt-6"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PACKAGES ============ -->
+<section id="pakej" class="sec sandy">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6"><div><p class="kick">Pakej pilihan</p><h2 class="h2 max-w-[612px]">Satu niat, banyak cara untuk sampai.</h2><p class="lede">Harga bermula bagi seorang dewasa, mengikut kapasiti bilik paling jimat dalam setiap pakej.</p></div>
+    <a href="#jadual" class="btn btn-g">Lihat semua tarikh __ic:arrow-right__</a></div>
+    <div id="progTabs" role="tablist" aria-label="Kategori pakej" class="rail gap-1.5 mt-8 p-2 rounded-full bg-white/70 w-fit max-w-full"></div>
+    <div id="progs" role="tabpanel" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6"></div>
+    <div class="card mt-6 px-6 py-5 flex flex-wrap items-center justify-between gap-4"><div class="max-w-[720px]"><h3 id="noteT" class="text-[17px]"></h3><p id="noteD" class="text-[14.7px] text-soft"></p></div><a id="noteA" class="btn btn-wa">__ic:wa__Tanya kami</a></div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section id="jadual" class="sec">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6"><div><p class="kick">Tarikh berlepas</p><h2 class="h2 max-w-[612px]">Pilih tarikh, terus semak harganya.</h2></div>
+    <div class="rounded-2xl border border-gold/45 bg-sand px-[18px] py-3 text-right"><b id="jCount" class="font-head text-[18px] text-maroon"></b><p id="jRange" class="text-[13px] text-soft"></p></div></div>
+    <div class="card mt-8 overflow-hidden !bg-white/80">
+      <div class="p-3.5 grid gap-3"><div id="jKinds" class="rail gap-1" role="group" aria-label="Tapis mengikut pakej"></div><div id="jMonths" class="rail gap-1 p-1 rounded-full bg-[#f5ecea]" role="group" aria-label="Tapis mengikut bulan"></div></div>
+      <div class="bg-[#f9f1e6] border-y border-gold/20 px-5 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-soft"><span class="flex gap-1.5"><i class="tag tag-ok not-italic">Fullboard</i><i class="tag not-italic">Tanpa makan</i><i class="tag tag-hot not-italic">Caj puncak</i></span><span class="flex items-center gap-2"><i class="w-[26px] h-1.5 rounded bg-[#efdcdc] overflow-hidden"><i class="block h-full w-2/5 bg-maroon rounded"></i></i>Jarak hotel ke Masjidil Haram (atau setaraf)</span><span>Harga seorang dewasa</span></div>
+      <ul id="jList"></ul>
+    </div>
+    <div class="text-center mt-7"><p id="jShown" class="text-[13px] text-soft mb-3" aria-live="polite"></p><button id="jMore" class="btn btn-g"></button><p class="text-[12.8px] text-soft mt-4">Tarikh dan harga tertakluk kepada perubahan. No. Siri Kelulusan MOTAC: IU00631.</p></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="galeri" class="sec sandy">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6"><div><p class="kick">Galeri jemaah</p><h2 class="h2 max-w-[612px]">Dari KLIA hingga ke hadapan Kaabah, bersama-sama.</h2></div><a class="btn btn-g" href="https://krstravel.com.my/galeri-foto" target="_blank" rel="noopener">Buka galeri penuh __ic:arrow-right__</a></div>
+    <ul id="gal" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-9"></ul>
+    <div class="mt-5 rounded-2xl border border-gold/30 px-5 py-4 flex flex-wrap items-center gap-2.5"><p class="text-[11.8px] font-semibold tracking-[.14em] uppercase text-bronze mr-2">Liputan media</p><span class="contents [&>i]:not-italic [&>i]:rounded-full [&>i]:bg-white [&>i]:border [&>i]:border-maroon/12 [&>i]:px-3.5 [&>i]:py-1.5 [&>i]:text-[13.8px] [&>i]:font-medium"><i>Kosmo!</i><i>Utusan Malaysia</i><i>Astro Awani</i><i>TV1</i><i>TV9</i></span><a class="lg:ml-auto inline-flex items-center gap-2 min-h-11 text-maroon font-medium text-[14px] hover:gap-3 transition-all" href="https://krstravel.com.my/tentang-kami" target="_blank" rel="noopener">Baca liputan __ic:arrow-right:size-4__</a></div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section id="daftar" class="sec">
+  <div class="wrap"><p class="kick">Cara mendaftar</p><h2 class="h2 max-w-[673px]">Empat langkah, dari pilih pakej hingga berlepas.</h2>
+    <ol id="steps" class="grid grid-cols-4 gap-2 mt-12 relative"></ol>
+    <div class="card !bg-white mt-8 p-6 sm:p-8 flex flex-wrap items-center justify-between gap-6" aria-live="polite"><div class="max-w-[620px]"><p id="stN" class="text-[11.8px] font-semibold tracking-[.16em] uppercase text-bronze"></p><h3 id="stT" class="text-[20.5px] mt-1.5"></h3><p id="stD" class="text-soft mt-1.5"></p></div><a id="stA" class="btn btn-p"></a></div>
+  </div>
+</section>
+
+<!-- ============ INCLUDED ============ -->
+<section class="sec sandy">
+  <div class="wrap"><p class="kick">Termasuk dalam pakej</p><h2 class="h2 max-w-[612px]">Yang penting sudah ada dalam harga.</h2><p class="lede">Butiran sebenar berbeza mengikut pakej. Semak pada setiap tarikh atau tanya pegawai kami.</p>
+    <ul id="incl" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5 mt-10"></ul></div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="sec">
+  <div class="wrap"><p class="kick">Suara jemaah</p><h2 class="h2 max-w-[612px]">Dengar sendiri daripada mereka yang sudah pulang.</h2>
+    <div class="grid lg:grid-cols-[1.3fr_1fr] gap-5 mt-9">
+      <figure class="khatam rounded-[22px] p-7 sm:p-9 text-white flex flex-col min-h-[420px]"><span class="font-head font-extrabold text-gold text-[74px] leading-[.6] pt-5" aria-hidden="true">“</span>
+        <blockquote class="font-head font-semibold text-[22px] sm:text-[25.6px] leading-[1.4] my-auto py-8">Jemaah adalah raja. Jaga dan bimbing mereka dengan penuh amanah.</blockquote>
+        <figcaption class="text-[12.5px] tracking-[.06em] text-[#d9c9ae]"><b class="font-semibold text-goldlt">Hj Mohammad Ssunaibari</b>, CEO KRS Travel. Petikan wawancara Kosmo! Online, 24 Ogos 2026</figcaption></figure>
+      <ul id="vids" class="grid gap-4"></ul>
+    </div>
+    <p class="text-[13px] text-soft mt-5"><a class="text-maroon font-medium underline underline-offset-4" href="https://krstravel.com.my/testimoni-jemaah-krs" target="_blank" rel="noopener">Tonton semua video testimoni jemaah</a></p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="sec !pt-0">
+  <div class="wrap"><p class="kick">Soalan lazim</p><h2 class="h2">Perkara yang selalu ditanya.</h2><div id="faqs" class="grid lg:grid-cols-2 gap-3 lg:gap-x-5 mt-9 items-start"></div></div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="ejen" class="sec" style="background:linear-gradient(#fffaf5,#f5eddf)">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-5"><div><p class="kick">Pegawai &amp; ejen KRS</p><h2 class="h2 max-w-[650px]">Kenali orang yang akan membantu anda.</h2><p class="lede">Berurus terus dengan pegawai pemasaran di ibu pejabat atau ejen KRS di negeri anda.</p></div>
+      <div class="flex items-end gap-2.5 max-sm:w-full"><div class="field max-sm:flex-1"><label for="fState">Negeri</label><select id="fState" class="sm:!w-52"></select></div><button id="tPrev" class="round flex-none" aria-label="Sebelumnya">__ic:chevron-left__</button><button id="tNext" class="round flex-none" aria-label="Seterusnya">__ic:chevron-right__</button></div></div>
+    <ul id="team" class="rail gap-5 mt-8 pb-5" tabindex="0" aria-label="Senarai pegawai dan ejen"></ul>
+    <p class="mt-3 flex items-center justify-center gap-3.5 text-[13px] text-[#765f4e]"><i class="w-11 h-px bg-gold"></i><span id="teamN" aria-live="polite"></span></p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="hubungi" class="pt-16 pb-18 lg:pb-27">
+  <div class="wrap max-sm:!px-3"><div class="khatam rounded-[26px] lg:rounded-[32px] text-white p-5 sm:p-10 lg:p-[60px] grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-16 items-center shadow-[0_50px_80px_-50px_rgba(42,2,4,.8)]">
+    <div><p class="kick !text-goldlt">Hubungi kami</p><h2 class="h2">Sudah terdetik di hati? Mari kita rancang.</h2><p class="lede !text-[#d9c9ae]">Tanya tarikh, tempat kosong atau sebut harga rombongan. Pasukan Seremban kami menjawab setiap hari bekerja, 9 pagi hingga 6 petang.</p>
+      <a class="btn btn-wa mt-7" data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej.">__ic:wa__WhatsApp 010-279 0458</a>
+      <p class="text-[14px] text-[#d9c9ae] mt-4">Pejabat <a class="text-goldlt hover:text-white" href="tel:+6067613666">06-761 3666</a>, unit haji <a class="text-goldlt hover:text-white" data-wa="Salam, saya ingin bertanya tentang haji." data-no="60145056295">014-505 6295</a><br><a class="text-goldlt hover:text-white" href="mailto:krstravelhq@gmail.com">krstravelhq@gmail.com</a></p>
+      <ul class="border-t border-goldlt/20 mt-6 pt-6 grid gap-3 text-[13.8px] leading-normal text-[#eadcc0] [&>li]:flex [&>li]:gap-3 [&_svg]:size-4 [&_svg]:flex-none [&_svg]:mt-0.5 [&_svg]:text-goldlt [&_b]:font-semibold [&_b]:text-white">
+        <li>__ic:map-pin__<span><b>Seremban (ibu pejabat)</b>: No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban</span></li>
+        <li>__ic:map-pin__<span><b>Cawangan</b>: Ampang, Felda Pasir Besar, Kota Bharu, Ipoh, Segamat dan Butterworth</span></li>
+        <li>__ic:map-pin__<span><b>Indonesia</b>: SWJP Tour &amp; Travel, Balikpapan Superblock, Kalimantan Timur</span></li></ul></div>
+    <form id="form" novalidate class="bg-cream text-ink rounded-[22px] p-5 sm:p-8"><h3 class="text-[20px]">Minta maklumat pakej</h3><p class="text-[13.8px] text-soft mt-1.5">Isi ringkas, kemudian hantar melalui WhatsApp.</p>
+      <div class="grid sm:grid-cols-2 gap-x-3 gap-y-4 mt-5">
+        <div class="field"><label for="qName">Nama penuh</label><input id="qName" autocomplete="name" placeholder="Nama anda"></div>
+        <div class="field"><label for="qPhone">Nombor telefon</label><input id="qPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01x-xxx xxxx"></div>
+        <div class="field"><label for="qState">Negeri</label><select id="qState"></select></div>
+        <div class="field"><label for="qPax">Bilangan jemaah</label><select id="qPax"><option>1 orang</option><option>2 orang</option><option>3 hingga 5 orang</option><option>6 hingga 15 orang</option><option>Rombongan, lebih 15 orang</option></select></div>
+        <div class="field"><label for="qProg">Pakej</label><select id="qProg"></select></div>
+        <div class="field"><label for="qMonth">Rancang berlepas</label><select id="qMonth"></select></div>
+      </div>
+      <p id="qErr" role="alert" class="text-maroon font-medium text-[13.5px] mt-3 empty:hidden"></p>
+      <a id="qSend" role="button" class="btn btn-p w-full mt-5">__ic:wa__Hantar melalui WhatsApp</a>
+      <p class="text-[12.5px] text-soft text-center mt-3.5">WhatsApp akan dibuka dengan butiran anda. Anda semak dahulu sebelum menghantar.</p></form>
+  </div></div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot khatam border-t-2 border-gold text-[#cdbb9c] font-normal text-[14.4px] pt-16 pb-28 sm:pb-8">
+  <div class="wrap grid sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.35fr] gap-10 [&_h3]:text-white [&_h3]:text-[16px] [&_h3]:mb-2.5 [&_li>a]:inline-flex [&_li>a]:items-center [&_li>a]:min-h-9">
+    <div><span class="inline-block bg-white rounded-xl px-3 py-2"><img data-i="logo" alt="KRS Travel" class="h-14 w-auto"></span><h2 class="text-white text-[18.9px] mt-5">KRS Travel Sdn Bhd</h2><p class="text-[12.5px] font-medium">477239-X, KPK/LKU 3590, PJH 22/1448H</p>
+      <h3 class="mt-6">Maklumat hubungan</h3><p class="flex items-center gap-2 font-head font-bold text-[17.3px] text-[#e7dcc8]"><a class="inline-flex items-center gap-2 min-h-11" data-wa="Salam KRS Travel.">__ic:wa:size-5 text-goldlt__010-279 0458</a><button id="copy" class="size-11 grid place-items-center rounded-lg hover:bg-white/8 hover:text-white" aria-label="Salin nombor telefon">__ic:copy:size-4__</button><span id="copied" class="text-[12.5px] font-body font-normal" role="status"></span></p><p class="text-[13.4px]">Telefon <a href="tel:+6067613666">06-761 3666</a><br><a href="mailto:krstravelhq@gmail.com">krstravelhq@gmail.com</a></p></div>
+    <div><h3>Pakej</h3><ul><li><a href="#jadual">Semua tarikh</a></li><li><a href="#pakej" data-prog="umrah">Umrah</a></li><li><a href="#pakej" data-prog="haji">Haji PJH 1448H</a></li><li><a href="#pakej" data-prog="pelancongan">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a></li><li><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a></li></ul></div>
+    <div><h3>KRS Travel</h3><ul><li><a href="https://krstravel.com.my/tentang-kami" target="_blank" rel="noopener">Tentang kami</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#faq">Soalan lazim</a></li><li><a href="https://krstravel.com.my/ejen-krs" target="_blank" rel="noopener">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
+    <div class="[&_svg]:size-4 [&_svg]:text-goldlt [&_svg]:mt-1 [&_svg]:flex-none [&>p]:flex [&>p]:gap-2 [&>p]:mb-4 [&>p]:text-[13px] [&_b]:block [&_b]:font-head [&_b]:text-[14.7px] [&_b]:text-[#eadcc0]"><h3>Kunjungi pejabat kami</h3><p>__ic:map-pin__<span><b>Ibu pejabat Seremban</b>No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban, Negeri Sembilan</span></p><p>__ic:map-pin__<span><b>Cawangan Ampang</b>Block C-11-1, Pusat Perdagangan, Jalan Dagang Besar, Taman Dagang, 68000 Ampang</span></p><p>__ic:map-pin__<span><b>Cawangan Kota Bharu</b>Lot No. 841, Seksyen 11, Jalan Tok Hakim, 15000 Kota Bharu</span></p></div>
+  </div>
+  <div class="wrap mt-10"><div class="border-t border-goldlt/20 pt-5 flex flex-wrap justify-between gap-3 text-[12.5px]"><p>© 2026 KRS Travel Sdn Bhd. Hak cipta terpelihara.</p><p class="text-goldlt font-head font-bold text-[15px]">Dari Hati Untuk Ilahi</p></div></div>
+</footer>
+
+<a data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-white border border-gold/45 p-2 sm:pr-5 text-[14.4px] font-medium shadow-2xl transition hover:text-maroon hover:-translate-y-0.5" aria-label="Tanya pakej di WhatsApp"><span class="size-[46px] sm:size-[42px] rounded-full bg-wa text-white grid place-items-center">__ic:wa:size-6__</span><span class="hidden sm:inline">Tanya pakej umrah</span></a>
+
+<script id="images" type="application/json">__IMAGES__</script>
+<script id="agents" type="application/json">__AGENTS__</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const IMG=JSON.parse($('#images').textContent), AG=JSON.parse($('#agents').textContent);
+const ic=(n,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const wa=(t,no='60102790458')=>`https://wa.me/${no}?text=${encodeURIComponent(t)}`;
+const rm=n=>'RM'+n.toLocaleString('en-MY');
+const paint=(r=document)=>{ $$('img[data-i]',r).forEach(i=>{if(!i.src)i.src=IMG[i.dataset.i]});
+  $$('a[data-wa]',r).forEach(a=>{a.href=wa(a.dataset.wa,a.dataset.no);a.target='_blank';a.rel='noopener'}) };
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, how=calm?'auto':'smooth';
+
+/* ---------- Data: harga dan tarikh pakej ---------- */
+const HOTEL={
+ jk:['Wahat Daefah','Rua Al Daefah',650], mt:['Makkah Tower','Nusk Al Eiman',50],
+ rm:['Snood Ajyad','Nusk Al Eiman',450], sy:['Anwar Al Deafah','Nusk Al Eiman',350],
+ st:['Dallah Ajyad','Rua Al Deafah',450], ns:['Dallah Ajyad','Rua Al Deafah',650]};
+const AMAL='Penerbangan terus AMAL by Malaysia Airlines';
+/* k: jenis, d: tarikh pergi, e: tarikh pulang, t: tajuk, h: tempoh, p: harga bilik */
+const J=[
+ {k:'ramadhan',d:'2027-02-03',e:'13 Feb (+1)',t:'Sambut Ramadhan',h:'12 hari 10 malam',x:HOTEL.rm,p:[['Bilik ber-4',9550],['Bilik ber-3',10350],['Bilik ber-2',11550]],n:'Harga selepas diskaun RM800. Percuma 1 malam di Taif.'},
+ {k:'ramadhan',d:'2027-02-08',e:'10 Mac',t:'Sebulan Ramadhan',h:'31 hari 30 malam',a:'Penerbangan terus Saudia',x:HOTEL.rm,p:[['Bilik ber-5',16998],['Bilik ber-4',18498],['Bilik ber-3',23698],['Bilik ber-2',27548]],n:'Sebulan penuh di Tanah Suci.'},
+ {k:'ramadhan',d:'2027-02-13',e:'23 Feb (+1)',t:'Tengah Ramadhan',h:'12 hari 10 malam',x:HOTEL.rm,p:[['Bilik ber-4',10050],['Bilik ber-3',10850],['Bilik ber-2',12050]]},
+ {k:'ramadhan',d:'2027-02-21',e:'3 Mac (+1)',t:'Menuju Akhir Ramadhan',h:'12 hari 10 malam',x:HOTEL.rm,p:[['Bilik ber-4',11550],['Bilik ber-3',12350],['Bilik ber-2',13550]]},
+ {k:'ramadhan',d:'2027-02-28',e:'10 Mac (+1)',t:'Akhir Ramadhan',h:'12 hari 10 malam',x:HOTEL.rm,p:[['Bilik ber-4',15790],['Bilik ber-3',16590],['Bilik ber-2',17790]]},
+ {k:'syawal',d:'2027-03-15',e:'25 Mac (+1)',t:'Syawal Tanpa Makan',h:'12 hari 10 malam',x:HOTEL.st,nm:1,p:[['Bilik ber-4/5',6898],['Bilik ber-3',7398],['Bilik ber-2',7998]],n:'Tambah makan RM700. Percuma 1 malam dan ziarah Taif.'},
+ {k:'syawal',d:'2027-03-15',e:'25 Mac (+1)',t:'Syawal Fullboard',h:'12 hari 10 malam',x:HOTEL.sy,p:[['Mandhi, ber-4',8098],['Kabsah, ber-4',8698],['Maqlubah, ber-4',9598]],n:'Hotel dipaparkan untuk Mandhi. Kabsah ±150 m dan Maqlubah ±50 m dari Masjidil Haram. Percuma 1 malam dan ziarah Taif.'},
+ {k:'jejak',d:'2027-06-03',e:'10 Jun (+1)',t:'Jejak Kasih Haji',h:'9 hari 7 malam',x:HOTEL.jk,nm:1,p:[['Bilik ber-5',4955],['Bilik ber-4',5355],['Bilik ber-3',5855],['Bilik ber-2',6355]],n:'Tambah makan RM400.'},
+ {k:'jejak',d:'2027-06-03',e:'13 Jun (+1)',t:'Jejak Kasih Haji',h:'12 hari 10 malam',x:HOTEL.jk,p:[['Bilik ber-5',5955],['Bilik ber-4',6355],['Bilik ber-3',6855],['Bilik ber-2',7355]],n:'Percuma ziarah Taif.'},
+ {k:'jejak',d:'2027-06-03',e:'20 Jun (+1)',t:'Jejak Kasih Haji',h:'19 hari 17 malam',x:HOTEL.jk,p:[['Bilik ber-5',7355],['Bilik ber-4',7755],['Bilik ber-3',8255],['Bilik ber-2',8755]],n:'Percuma ziarah Taif.'},
+ {k:'jejak',d:'2027-06-03',e:'13 Jun',t:'Jejak Kasih Haji Makkah Towers',h:'12 hari 10 malam',x:HOTEL.mt,p:[['Bilik 5/6 orang',7550],['Bilik 4 orang',7950],['Bilik 3 orang',8650],['Bilik 2 orang',9350]],n:'Percuma bermalam di Taif dan set bagasi lengkap.'},
+ {k:'jejak',d:'2027-06-03',e:'20 Jun',t:'Jejak Kasih Haji Makkah Towers',h:'19 hari 17 malam',x:HOTEL.mt,p:[['Bilik 5/6 orang',9750],['Bilik 4 orang',10150],['Bilik 3 orang',10850],['Bilik 2 orang',11550]],n:'Percuma bermalam di Taif dan set bagasi lengkap.'}];
+for(const [d,e,c] of [['2027-07-07','17 Jul (+1)'],['2027-07-29','8 Ogos (+1)'],['2027-08-12','22 Ogos (+1)'],['2027-08-28','7 Sep (+1)',400],['2027-09-02','12 Sep (+1)'],['2027-09-16','26 Sep (+1)'],['2027-10-06','16 Okt (+1)'],['2027-10-20','30 Okt (+1)'],['2027-11-10','20 Nov (+1)'],['2027-11-25','5 Dis (+1)'],['2027-12-01','12 Dis',1500],['2027-12-09','19 Dis (+1)',1500],['2027-12-15','25 Dis (+1)',1500],['2027-12-22','1 Jan 2028 (+1)',1500],['2028-01-05','16 Jan'],['2028-01-19','29 Jan (+1)'],['2028-02-02','12 Feb (+1)']])
+ J.push({k:'musim',d,e,t:'Umrah Musim 1449H',h:'12 hari 10 malam',x:HOTEL.ns,c,nm:2,p:[['Umrah Bersama, 4/5 orang',6850],['New Season Mandhi, ber-4',7950],['New Season Kabsah, ber-4',8650],['New Season Maqlubah, ber-4',9750]],n:'Hotel dipaparkan untuk Umrah Bersama (tambah makan RM800). New Season adalah fullboard, dari ±350 m hingga ±50 m.'+(c?` Caj musim puncak ${rm(c)} seorang belum termasuk.`:'')});
+const KINDS=[['semua','Semua'],['jejak','Jejak Kasih Haji'],['ramadhan','Ramadhan'],['syawal','Syawal'],['musim','Musim 1449H']];
+const MS=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'],ML=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],DY=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+const MON=[...new Set(J.map(j=>j.d.slice(0,7)))], ms=m=>MS[+m.slice(5)-1]+(m[3]==='8'?' 2028':''), ml=m=>ML[+m.slice(5,7)-1]+' '+m.slice(0,4);
+
+const cnt=k=>J.filter(j=>j.k===k).length;
+const PROG={
+ umrah:{l:'Umrah',items:[
+  {i:'p1',a:'Umrah',b:'Jejak Kasih Haji',t:'Umrah Jejak Kasih Haji',p:4955,r:['9, 12 & 19 hari','AMAL by Malaysia Airlines','Wahat Daefah ±650 m atau Makkah Tower ±50 m'],g:['3 Jun 2027'],k:'jejak'},
+  {i:'p2',a:'Umrah',b:'Ramadhan',t:'Umrah Ramadhan 1448H',p:9550,r:['12 & 31 hari','AMAL by Malaysia Airlines, Saudia','Snood Ajyad ±450 m, Nusk Al Eiman ±80 m'],g:['Fullboard'],k:'ramadhan'},
+  {i:'p3',a:'Umrah',b:'Syawal',t:'Umrah Syawal 1448H',p:6898,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±450 m hingga ±50 m'],g:['15 Mac 2027','Percuma Taif'],k:'syawal'},
+  {i:'p4',a:'Umrah',b:'Musim 1449H',t:'Umrah Musim 1449H',p:6850,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±650 m hingga ±50 m'],g:['Julai 2027 ke atas','Percuma Taif'],k:'musim',f:'Paling banyak tarikh'}],
+  n:['Belum pasti pakej mana yang sesuai?','Beritahu kami bajet, tarikh dan bilangan jemaah. Kami cadangkan pakej yang paling dekat.','Salam KRS Travel, saya perlukan cadangan pakej umrah.']},
+ haji:{l:'Haji',no:'60145056295',items:[
+  {i:'p4',a:'Haji',b:'Rotab',t:'Pakej Haji Rotab',p:54990,r:['30 hingga 45 hari','Penerbangan sewa khas TH','Makkah Towers ±50 m, Grand Millennium Al Haram ±50 m'],g:['Bilik ber-6','PJH 1448H']},
+  {i:'p5',a:'Haji',b:'Ajwa',t:'Pakej Haji Ajwa',p:65900,r:['30 hingga 45 hari','Penerbangan sewa khas TH','Mövenpick ±50 m, Grand Millennium Al Haram ±50 m'],g:['Bilik ber-4','PJH 1448H']},
+  {i:'p6',a:'Haji',b:'Ajwa Gold',t:'Pakej Haji Ajwa Gold',p:136000,r:['20 hingga 24 hari','Komersial, kelas perniagaan','Makkah Hotel ±50 m, Grand Millennium Al Haram (Suite) ±50 m'],g:['Bilik ber-4','PJH 1448H']}],
+  n:['Harga sudah termasuk Bayaran Haji PJH RM23,398','Pakej ini untuk bakal haji yang menerima surat tawaran Tabung Haji bagi musim 1448H / 2027. Hotel di Aziziyah adalah bilik berkumpulan.','Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H.']},
+ pelancongan:{l:'Pelancongan',items:[
+  {i:'t1',a:'Jelajah',b:'Uzbekistan',t:'Uzbekistan',p:7388,r:['8 hari 6 malam','Uzbekistan Airways','Tashkent, Bukhara, Samarkand'],g:['Fullboard']},
+  {i:'t2',a:'Jelajah',b:'Balkan',t:'Balkan 4 Negara',p:8588,r:['9 hari 7 malam','Turkish, Qatar atau Emirates','Turkiye, Bulgaria, Macedonia Utara, Greece'],g:['Fullboard']},
+  {i:'t3',a:'Jelajah',b:'Yunnan',t:'Yunnan China',p:4688,r:['9 hari 7 malam','Batik Air dari Subang','Kunming, Dali, Lijiang, Shangri-La'],g:['Mesra Muslim']},
+  {i:'t4',a:'Jelajah',b:'Korea',t:'Korea Selatan',p:4100,r:['6 hari 4 malam','Malaysia Airlines','Seoul, Incheon, Pulau Nami'],g:['Mesra Muslim']}],
+  n:['Ada rombongan keluarga, sekolah atau syarikat?','Kami susun itinerari dalam dan luar negara mengikut bajet anda. Pulau Redang dari RM555, Pulau Perhentian dari RM550.','Salam KRS Travel, saya ingin sebut harga pelancongan.']}};
+
+/* ---------- Logo, slider, sosial ---------- */
+const lg=__LOGOS__.map(([k,n])=>`<li class="w-[150px] sm:w-[178px] h-14 grid place-items-center px-5 flex-none"><img data-i="${k}" alt="${n}" class="max-h-12 w-auto object-contain mix-blend-multiply"></li>`).join('');
+$('#logos').innerHTML=lg+lg.replace(/<li /g,'<li aria-hidden="true" ').replace(/alt="[^"]*"/g,'alt=""');
+const S=[['s1','m1','Jejak Kasih Haji Makkah Towers dari RM7,550','jejak'],['s2','m2','Umrah Jejak Kasih Haji dari RM4,955','jejak','max-sm:hidden'],['s3','m3','Umrah Syawal fullboard dari RM8,098','syawal'],['s4','m4','Umrah Ramadhan dari RM9,550','ramadhan',' ']];
+$('#slides').innerHTML=S.map(([d,m,a,k,o])=>`<a href="#jadual" data-kind="${k}" class="block w-full flex-none snap-center relative"><picture><source media="(max-width:640px)" srcset="${IMG[m]}"><img src="${IMG[d]}" alt="${a}" class="w-full block aspect-[1131/1600] sm:aspect-[1600/428] object-cover"></picture>${o?`<span class="${o} absolute left-[.8%] top-[.6%] sm:top-[4.5%] w-[43%] sm:w-[29.4%] h-[3.2%] sm:h-[12%] bg-deep text-white font-medium grid place-items-center rounded-[4px] text-[clamp(7px,1.05vw,13px)] max-sm:text-[8.5px] leading-none whitespace-nowrap">No. Siri Kelulusan MOTAC: IU00631</span>`:''}</a>`).join('');
+const rail=$('#slides'); let cur=0;
+$('#dots').innerHTML=S.map((s,i)=>`<button class="size-11 grid place-items-center" aria-label="Promosi ${i+1}"><i class="block h-1.5 rounded-full transition-all"></i></button>`).join('');
+const dot=()=>$$('#dots button').forEach((b,i)=>{b.toggleAttribute('aria-current',i===cur);b.firstChild.className='block rounded-full transition-all '+(i===cur?'w-6 h-1.5 bg-maroon':'size-1.5 bg-maroon/25')});
+const go=n=>{cur=(n+S.length)%S.length;rail.scrollTo({left:cur*rail.clientWidth,behavior:how});dot()};
+rail.addEventListener('scroll',()=>{const n=Math.round(rail.scrollLeft/rail.clientWidth);if(n!==cur){cur=n;dot()}},{passive:true});
+$('#sPrev').onclick=()=>go(cur-1);$('#sNext').onclick=()=>go(cur+1);$$('#dots button').forEach((b,i)=>b.onclick=()=>go(i));
+rail.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}};
+let hold=false;const bx=rail.parentElement;for(const [e,v] of [['pointerenter',true],['pointerleave',false],['focusin',true],['focusout',false]])bx.addEventListener(e,()=>hold=v);
+if(!calm)setInterval(()=>{const r=rail.getBoundingClientRect();if(!hold&&!document.hidden&&r.bottom>0&&r.top<innerHeight)go(cur+1)},6000);
+dot();
+const SOC=[['ig','Instagram','https://www.instagram.com/krstravelofficial'],['tt','TikTok','https://www.tiktok.com/@krstravelofficial'],['yt','YouTube','https://www.youtube.com/@krstravelofficial'],['fb','Facebook','https://www.facebook.com/krstravelofficial']];
+$('#socials').innerHTML=SOC.map(([i,n,u])=>`<li><a href="${u}" target="_blank" rel="noopener" class="card !bg-white/80 hover:!bg-white hover:-translate-y-0.5 transition flex items-center gap-3 p-2.5 pr-3.5"><span class="ibox">${ic(i)}</span><span class="leading-tight flex-1"><b class="block font-semibold text-[15px]">${n}</b><span class="text-[12.8px] text-soft">@krstravelofficial</span></span>${ic('arrow-right','size-4 text-maroon')}</a></li>`).join('');
+$('#fSoc').innerHTML=SOC.map(([i,n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('');
+
+/* ---------- Tab pakej ---------- */
+$('#progTabs').innerHTML=Object.entries(PROG).map(([k,v])=>`<button role="tab" id="tab-${k}" aria-controls="progs" class="jtab" data-k="${k}">${v.l}<small>${v.items.length}</small></button>`).join('');
+const prog=k=>{const v=PROG[k];$$('#progTabs button').forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});$('#progs').setAttribute('aria-labelledby','tab-'+k);
+ $('#progs').innerHTML=v.items.map(c=>`<article class="group rounded-[22px] overflow-hidden bg-white/75 border border-white/95 flex flex-col transition duration-300 hover:-translate-y-1.5 shadow-[inset_0_0_0_1px_rgba(201,162,75,.16),0_26px_50px_-34px_rgba(74,3,7,.45)] hover:shadow-[inset_0_0_0_1px_rgba(201,162,75,.3),0_36px_60px_-32px_rgba(74,3,7,.55)]">
+  <div class="relative aspect-square p-3" style="background:linear-gradient(135deg,#a3131a,#5c0208)"><div class="relative size-full overflow-hidden rounded-[6px] rounded-tr-[56px] rounded-bl-[56px]"><img data-i="${c.i}" alt="" class="size-full object-cover transition duration-700 group-hover:scale-105"><div class="absolute inset-0" style="background:linear-gradient(rgba(20,8,10,.04) 35%,rgba(42,2,4,.86))"></div><p class="absolute inset-x-5 bottom-7 text-white text-center"><span class="block text-[14px] font-medium">${c.a}</span><b class="block font-head font-extrabold leading-[1.05] text-[28px] lg:text-[25px]">${c.b}</b></p></div>${c.f?`<span class="absolute top-3.5 left-3.5 rounded-full px-3 py-1.5 text-[12px] leading-tight font-semibold text-deepest shadow-lg" style="background:linear-gradient(135deg,#e3c378,#c9a24b)">${c.f}</span>`:''}</div>
+  <div class="p-5 flex flex-col flex-1"><h3 class="text-[19px] leading-tight tracking-[-.02em]">${c.t}</h3><p class="mt-2.5"><span class="text-[12.5px] text-soft">dari</span> <b class="font-head font-extrabold text-[22px] text-maroon tracking-[-.02em]">${rm(c.p)}</b></p>
+  <ul class="grid gap-2 mt-2.5 text-[13.5px] leading-snug text-soft">${['calendar-days','plane','building-2'].map((x,i)=>`<li class="flex gap-2.5">${ic(i===2&&k==='pelancongan'?'map-pin':x,'size-4 flex-none mt-0.5 text-bronze')}${c.r[i]}</li>`).join('')}</ul>
+  <p class="flex flex-wrap gap-1.5 mt-3.5 mb-5">${c.g.map(g=>`<span class="rounded-full border border-maroon/12 bg-maroon/7 text-maroon text-[12px] font-medium px-2.5 py-1">${g}</span>`).join('')}</p>
+  ${c.k?`<a href="#jadual" data-kind="${c.k}" class="btn btn-sm btn-p mt-auto">Lihat ${cnt(c.k)} pilihan</a>`:`<a class="btn btn-sm btn-p mt-auto" data-wa="Salam, saya berminat dengan ${c.t}." ${v.no?`data-no="${v.no}"`:''}>Saya berminat</a>`}</div></article>`).join('');
+ $('#noteT').textContent=v.n[0];$('#noteD').textContent=v.n[1];const a=$('#noteA');a.dataset.wa=v.n[2];a.dataset.no=v.no||'60102790458';paint()};
+$('#progTabs').onclick=e=>{const b=e.target.closest('button');if(b)prog(b.dataset.k)};
+$('#progTabs').onkeydown=e=>{const ks=Object.keys(PROG),i=ks.indexOf(e.target.dataset.k),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const k=ks[(i+d+ks.length)%ks.length];prog(k);$('#tab-'+k).focus()}};
+
+/* ---------- Jadual ---------- */
+let kind='semua',mon='',all=false;const open=new Set();
+$('#usp').textContent=J.length+' pilihan berlepas';
+$('#jKinds').innerHTML=KINDS.map(([k,l])=>`<button class="jtab" data-k="${k}">${l}<small>${k==='semua'?J.length:cnt(k)}</small></button>`).join('');
+const jad=()=>{const L=J.map((j,i)=>({...j,i})).filter(j=>(kind==='semua'||j.k===kind)&&(!mon||j.d.startsWith(mon))),V=all?L:L.slice(0,6);
+ $$('#jKinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+ const av=MON.filter(m=>J.some(j=>j.d.startsWith(m)&&(kind==='semua'||j.k===kind)));
+ $('#jMonths').innerHTML=[['','Semua bulan'],...av.map(m=>[m,ms(m)])].map(([m,l])=>`<button class="jm" data-m="${m}" aria-pressed="${m===mon}">${l}</button>`).join('');
+ $('#jCount').textContent=L.length+' pilihan';$('#jRange').textContent=L.length?(a=>a[0]===a[1]?a[0]:a.join(' – '))([ml(L[0].d),ml(L.at(-1).d)]):'';
+ $('#jList').innerHTML=V.map(j=>{const D=new Date(j.d+'T00:00'),o=open.has(j.i),msg=`Salam KRS Travel, saya berminat dengan ${j.t} (${j.h}), berlepas ${D.getDate()} ${ml(j.d)}.`;
+  return `<li class="border-b border-gold/20 last:border-0 px-4 sm:px-5 py-5 transition hover:bg-white/85"><div class="grid grid-cols-[64px_1fr] lg:grid-cols-[64px_238px_1fr_auto_190px] gap-x-5 gap-y-4 items-center">
+  <div class="rounded-xl overflow-hidden border border-gold/30 bg-white text-center shadow-md"><span class="block bg-maroon text-white text-[10px] font-semibold tracking-[.06em] py-1.5 leading-none uppercase">${ms(j.d.slice(0,7)).split(' ')[0]} ${D.getFullYear()}</span><b class="block font-head font-extrabold text-[23px] leading-none pt-2">${String(D.getDate()).padStart(2,'0')}</b><span class="block text-[11px] text-soft pb-1.5">${DY[D.getDay()]}</span></div>
+  <div><h3 class="text-[16.8px] leading-snug tracking-[-.01em]">${j.t}</h3><p class="text-[13.2px] text-soft">${j.h}, pulang ${j.e}</p><p class="text-[13.2px] text-soft leading-snug">${(j.a||AMAL)}</p><p class="flex flex-wrap gap-1.5 mt-1.5">${j.nm===1?'<span class="tag">Tanpa makan</span>':j.nm===2?'<span class="tag">Tanpa makan</span><span class="tag tag-ok">Fullboard</span>':'<span class="tag tag-ok">Fullboard</span>'}${j.c?`<span class="tag tag-hot">Caj puncak +${rm(j.c)}</span>`:''}</p></div>
+  <dl class="max-lg:col-span-2 text-[13.8px] grid grid-cols-[72px_1fr] gap-y-0.5 [&>dt]:text-[10.5px] [&>dt]:font-semibold [&>dt]:tracking-[.12em] [&>dt]:text-bronze [&>dt]:self-center [&>dd]:font-medium [&_i]:not-italic [&_i]:font-light [&_i]:text-soft"><dt>MAKKAH</dt><dd>${j.x[0]} <i>atau setaraf</i></dd><dt>MADINAH</dt><dd>${j.x[1]} <i>atau setaraf</i></dd></dl>
+  <p class="max-lg:col-span-2 lg:text-right leading-tight whitespace-nowrap"><span class="text-[12px] text-soft">dari</span> <b class="font-head font-extrabold text-[20px] text-maroon tracking-[-.02em]">${rm(j.p[0][1])}</b><span class="block text-[10.5px] font-medium tracking-[.04em] text-soft">${j.p[0][0]}</span></p>
+  <div class="max-lg:col-span-2"><div class="h-1.5 rounded bg-[#efdcdc] overflow-hidden"><i class="block h-full rounded bg-maroon" style="width:${Math.max(6,j.x[2]/7)}%"></i></div><p class="text-[13px] text-soft mt-1"><b class="font-semibold text-maroon">±${j.x[2]} m</b> ke Masjidil Haram</p>
+  <a class="btn btn-sm btn-p w-full mt-2" data-wa="${msg}">Saya berminat</a><button class="mx-auto flex items-center min-h-11 text-[13.8px] font-medium text-maroon underline underline-offset-4" data-row="${j.i}" aria-expanded="${o}" aria-controls="r${j.i}">${o?'Tutup harga bilik':'Lihat harga bilik'}</button></div></div>
+  <div id="r${j.i}" ${o?'':'hidden'} class="mt-2 rounded-2xl bg-sand/60 border border-gold/25 p-4"><ul class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">${j.p.map(([l,p])=>`<li class="bg-white rounded-xl px-3.5 py-2.5"><span class="block text-[12.5px] leading-snug text-soft">${l}</span><b class="font-head text-[17px] text-maroon">${rm(p)}</b></li>`).join('')}</ul>${j.n?`<p class="text-[13.2px] text-soft mt-3">${j.n}</p>`:''}</div></li>`}).join('');
+ $('#jShown').textContent=`Memaparkan ${V.length} daripada ${L.length} pilihan`;const m=$('#jMore');m.hidden=L.length<=6;m.textContent=all?'Paparkan sedikit':`Tunjukkan semua ${L.length} pilihan`;paint()};
+$('#jKinds').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;mon='';all=false;jad()}};
+$('#jMonths').onclick=e=>{const b=e.target.closest('button');if(b){const x=$('#jMonths').scrollLeft;mon=b.dataset.m;all=false;jad();$('#jMonths').scrollLeft=x}};
+$('#jMore').onclick=()=>{all=!all;jad();if(!all)$('#jadual').scrollIntoView({behavior:how})};
+$('#jList').onclick=e=>{const b=e.target.closest('button[data-row]');if(!b)return;const i=+b.dataset.row,o=!open.has(i);o?open.add(i):open.delete(i);b.setAttribute('aria-expanded',o);b.textContent=o?'Tutup harga bilik':'Lihat harga bilik';$('#r'+i).hidden=!o};
+
+/* ---------- Galeri, langkah, kandungan pakej, testimoni ---------- */
+$('#gal').innerHTML=[['g1','Kumpulan umrah, 16 Julai 2026'],['g3','Rombongan jemaah bersama petugas'],['g7','Ziarah di Makkah'],['g4','Kumpulan haji, 15 Mei 2026']].map(([i,t])=>`<li class="group relative rounded-[18px] overflow-hidden aspect-square shadow-xl"><img data-i="${i}" alt="${t}" class="size-full object-cover transition duration-700 group-hover:scale-105"><span class="absolute inset-x-0 bottom-0 pt-14 p-4 text-white text-[14px] leading-snug font-medium" style="background:linear-gradient(transparent,rgba(42,2,4,.92))">${t}</span></li>`).join('');
+const ST=[['Pilih pakej','Hubungi kami atau ejen KRS berdekatan untuk semak tarikh dan tempat yang masih ada.','Semak tarikh','#jadual'],['Daftar & deposit','Isi borang pendaftaran, serahkan dokumen dan bayar deposit RM500 seorang.','Daftar sekarang','#hubungi'],['Visa & vaksin','Kami uruskan visa umrah. Anda lengkapkan vaksin meningitis dan biometrik Saudi Visa Bio.','Tanya tentang visa','Salam KRS Travel, saya ingin bertanya tentang visa umrah.'],['Kursus & berlepas','Hadiri kursus umrah, terima buku panduan dan berlepas bersama rombongan.','Tanya tarikh kursus','Salam KRS Travel, bila tarikh kursus umrah yang seterusnya?']];
+$('#steps').innerHTML='<li aria-hidden="true" class="absolute top-[27px] left-[7%] right-[12%] h-0.5 bg-gold/30"></li>'+ST.map((s,i)=>`<li class="relative"><button class="group text-left block w-full" data-s="${i}"><span class="size-12 sm:size-14 rounded-full grid place-items-center font-head font-extrabold text-[18px] border transition"></span><b class="block mt-3 text-[13px] sm:text-[16px] font-semibold leading-snug transition group-hover:text-maroon">${s[0]}</b></button></li>`).join('');
+const step=n=>{const s=ST[n];$$('#steps button').forEach((b,i)=>{const on=i===n;b.toggleAttribute('aria-current',on);const c=b.firstChild;c.textContent=i+1;c.className='size-12 sm:size-14 rounded-full grid place-items-center font-head font-extrabold text-[18px] border transition '+(on?'bg-maroon border-maroon text-white shadow-xl scale-105':'bg-white border-gold/45 text-bronze')});
+ $('#stN').textContent=`Langkah ${n+1} daripada 4`;$('#stT').textContent=s[0];$('#stD').textContent=s[1];const a=$('#stA');a.innerHTML=s[2]+ic('arrow-right');if(s[3][0]==='#'){a.href=s[3];a.removeAttribute('target')}else{a.href=wa(s[3]);a.target='_blank';a.rel='noopener'}};
+$('#steps').onclick=e=>{const b=e.target.closest('button');if(b)step(+b.dataset.s)};
+$('#incl').innerHTML=[['plane','Tiket penerbangan','Pergi dan balik, penerbangan terus'],['file-check','Visa umrah','Diuruskan oleh pasukan kami'],['building-2','Hotel dua kota','Makkah dan Madinah, atau setaraf'],['utensils','Makan fullboard','Tiga hidangan sehari untuk pakej fullboard'],['bus','Bas berhawa dingin','Perjalanan dan ziarah dalam aturcara'],['users','Mutawwif','Bimbingan umrah tiga kali'],['book-open','Kursus umrah','Bersama buku panduan sebelum berlepas'],['luggage','Set kelengkapan','Beg galas, beg silang dan uncang kasut'],['shield-check','Insurans kelompok','Untuk setiap jemaah'],['droplets','Air zamzam','Mengikut kelayakan semasa']].map(([i,t,d])=>`<li class="card group p-4 sm:px-5 sm:py-[22px] transition duration-300 hover:-translate-y-1"><span class="ibox group-hover:bg-none group-hover:bg-maroon group-hover:text-white group-hover:border-maroon">${ic(i)}</span><h3 class="font-body font-semibold text-[15px] mt-3.5 leading-snug">${t}</h3><p class="text-[13.2px] leading-normal text-soft mt-1">${d}</p></li>`).join('');
+$('#vids').innerHTML=[['v1','Jemaah umrah Julai 2026','9acZt_P_SrY'],['v2','Penerbangan Oman Air, 16 Julai 2026','A22HDPyUZXY'],['v3','Jemaah haji musim 1446H','GJ0yxEWF1oU']].map(([i,t,u])=>`<li><a href="https://www.youtube.com/shorts/${u}" target="_blank" rel="noopener" class="card group !bg-white flex items-center gap-5 p-4 h-full transition hover:-translate-y-0.5"><span class="relative w-24 h-28 rounded-xl overflow-hidden flex-none"><img data-i="${i}" alt="" class="size-full object-cover transition duration-700 group-hover:scale-105"><i class="absolute inset-0 grid place-items-center bg-black/20"><i class="size-10 rounded-full bg-white/92 text-maroon grid place-items-center">${ic('play','size-4 fill-current')}</i></i></span><span><b class="block font-head font-semibold text-[17px] leading-snug group-hover:text-maroon transition">${t}</b><span class="block text-[13px] text-soft mt-1.5">Tonton di YouTube</span></span></a></li>`).join('');
+
+/* ---------- FAQ ---------- */
+const F=[['Adakah KRS Travel berlesen?','Ya. KRS Travel Sdn Bhd (477239-X) berlesen MOTAC KPK/LKU 3590 dan memegang Lesen Pengelola Jemaah Haji PJH 22/1448H yang dikeluarkan oleh Lembaga Tabung Haji.'],['Berapa deposit dan bila bayaran penuh?','Deposit ialah RM500 seorang. Bayaran penuh perlu dijelaskan 40 hari sebelum tarikh penerbangan, atau 50 hari jika membayar dengan cek.'],['Apa dokumen untuk visa umrah?','Pasport dengan tempoh sah sekurang-kurangnya 6 bulan dan 5 muka surat kosong, gambar 4 × 6 cm berlatar putih, serta sijil vaksin yang diperlukan. Pegawai kami akan mengesahkan senarai terkini semasa pendaftaran.'],['Boleh pilih hotel dan jenis bilik?','Boleh, tertakluk kepada pakej dan kekosongan semasa tempahan. Kebanyakan pakej menawarkan bilik ber-2, ber-3 dan ber-4.'],['Siapa yang boleh menyertai pakej haji?','Bakal haji yang telah menerima surat tawaran daripada Lembaga Tabung Haji bagi musim berkenaan, serta mereka yang membuat rayuan.'],['Ada kadar khas untuk rombongan?','Ada, untuk syarikat, masjid dan surau, persatuan, sekolah serta keluarga besar. Hubungi kami untuk sebut harga.']];
+const fq=([q,a],i)=>`<details name="faq" class="group card !bg-white/80 transition open:!bg-white open:!border-gold/45" ${i===0?'open':''}><summary class="flex items-center justify-between gap-4 min-h-14 px-5 py-3.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-head font-bold text-[15.5px] leading-snug hover:text-maroon">${q}<span class="relative size-4 flex-none text-maroon before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-px after:bg-current after:transition group-open:after:scale-y-0"></span></summary><p class="px-5 pb-5 text-[14.9px] text-soft">${a}</p></details>`;
+$('#faqs').innerHTML=`<div class="grid gap-3">${F.slice(0,3).map(fq).join('')}</div><div class="grid gap-3">${F.slice(3).map((f,i)=>fq(f,i+3)).join('')}</div>`;
+
+/* ---------- Pegawai dan ejen ---------- */
+const T=[...[['a1','Encik Yusdi','60162780458'],['a2','Cik Saida','60102790458'],['a3','Cik Qahirah','60102710458']].map(([i,n,w])=>({i,n,w,s:'Ibu pejabat Seremban',o:1})),...AG];
+const sts=[...new Set(AG.map(a=>a.s))].sort();
+$('#fState').innerHTML='<option value="">Semua negeri</option>'+sts.map(s=>`<option>${s}</option>`).join('');
+const team=()=>{const s=$('#fState').value,L=T.filter(t=>!s||t.s===s||(s==='Negeri Sembilan'&&t.o));
+ $('#team').innerHTML=L.map(t=>`<li class="w-[250px] lg:w-[265px] flex-none snap-start rounded-[20px] bg-white border border-[#e7d9cb] p-2.5 shadow-[0_6px_15px_rgba(65,30,21,.035)]"><div class="relative rounded-[14px] overflow-hidden aspect-[241/277]" style="background:radial-gradient(#f7efe4,#e8d9c6)"><img data-i="${t.i}" alt="${t.n}" class="size-full object-cover object-top"><span class="absolute left-3 bottom-3.5 rounded-full border border-white/70 bg-[#fffaf5]/95 px-3 py-1.5 text-[10.5px] leading-tight font-semibold tracking-[.1em] uppercase text-maroon">${t.o?'Pegawai KRS':'Ejen KRS'}</span></div><div class="p-2.5 pt-4"><h3 class="text-[17px] leading-snug min-h-[47px] text-[#332127]">${t.n}</h3><p class="flex items-center gap-2 text-[13px] text-[#7a5a41] mt-1.5">${ic('map-pin','size-4')}${t.s}</p><a class="inline-flex items-center gap-2 min-h-11 text-[13.8px] font-medium text-maroon hover:underline underline-offset-4" data-wa="Salam ${t.n}, saya ingin bertanya tentang pakej KRS Travel." data-no="${t.w}">${ic('wa','size-4')}WhatsApp</a></div></li>`).join('');
+ $('#teamN').textContent=`${L.length} orang sedia membantu`;$('#team').scrollLeft=0;paint($('#team'))};
+$('#fState').onchange=team;const tm=n=>$('#team').scrollBy({left:n*285,behavior:how});$('#tPrev').onclick=()=>tm(-1);$('#tNext').onclick=()=>tm(1);
+
+/* ---------- Borang ---------- */
+$('#qState').innerHTML=['Johor','Kedah','Kelantan','Kuala Lumpur','Labuan','Melaka','Negeri Sembilan','Pahang','Perak','Perlis','Pulau Pinang','Putrajaya','Sabah','Sarawak','Selangor','Terengganu','Luar Malaysia'].map(s=>`<option ${s==='Negeri Sembilan'?'selected':''}>${s}</option>`).join('');
+$('#qProg').innerHTML=['Minta cadangan','Umrah Jejak Kasih Haji','Umrah Ramadhan 1448H','Umrah Syawal 1448H','Umrah Musim 1449H','Haji PJH 1448H','Pelancongan','Menjadi ejen KRS'].map(s=>`<option>${s}</option>`).join('');
+$('#qMonth').innerHTML='<option>Belum pasti</option>'+MON.map(m=>`<option>${ml(m)}</option>`).join('');
+const send=e=>{const v=i=>$('#'+i).value.trim(),bad=(i,t)=>{e.preventDefault();$('#qErr').textContent=t;$('#'+i).setAttribute('aria-invalid','true');$('#'+i).focus()};
+ $$('#form [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+ if(v('qName').length<2)return bad('qName','Sila isi nama penuh anda.');
+ if(v('qPhone').replace(/\D/g,'').length<9)return bad('qPhone','Sila isi nombor telefon yang lengkap.');
+ $('#qErr').textContent='';const a=$('#qSend');a.target='_blank';a.rel='noopener';
+ a.href=wa(`Salam KRS Travel, saya ingin maklumat pakej.\nNama: ${v('qName')}\nTelefon: ${v('qPhone')}\nNegeri: ${v('qState')}\nBilangan: ${v('qPax')}\nPakej: ${v('qProg')}\nBerlepas: ${v('qMonth')}`,v('qProg').startsWith('Haji')?'60145056295':undefined)};
+$('#qSend').href='#hubungi';$('#qSend').addEventListener('click',send);$('#form').onsubmit=e=>{e.preventDefault();$('#qSend').click()};
+$('#form').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('#qSend').click()}};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('010-279 0458');$('#copied').textContent='Disalin'}catch{$('#copied').textContent='Tidak dapat disalin'}setTimeout(()=>$('#copied').textContent='',2000)};
+
+/* ---------- Menu ---------- */
+$('#navKind').innerHTML=KINDS.slice(1).map(([k,l])=>`<a href="#jadual" data-kind="${k}">${l}</a>`).join('');
+$('#navMonth').innerHTML=MON.map(m=>`<a href="#jadual" data-mon="${m}">${ms(m)}</a>`).join('');
+const nav=$('#nav'),burger=$('#burger'),wide=matchMedia('(min-width:80rem)');
+const menu=o=>{nav.classList.toggle('hidden',!o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Tutup menu':'Buka menu')};
+const dd=(d,o)=>{d.classList.toggle('open',o);$('button',d).setAttribute('aria-expanded',o)};const shut=x=>$$('.dd').forEach(d=>d!==x&&dd(d,false));
+burger.onclick=()=>menu(nav.classList.contains('hidden'));
+$$('.dd').forEach(d=>{let hov=0;d.addEventListener('pointerenter',e=>{if(wide.matches&&e.pointerType==='mouse'){shut(d);dd(d,true);hov=Date.now()}});d.addEventListener('pointerleave',e=>{if(wide.matches&&e.pointerType==='mouse')dd(d,false)});
+ $('button',d).onclick=()=>{if(Date.now()-hov<400)return;const o=!d.classList.contains('open');shut(d);dd(d,o)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){shut();if(!wide.matches)menu(false)}});
+document.addEventListener('click',e=>{const a=e.target.closest('a');
+ if(a?.dataset.prog)prog(a.dataset.prog);
+ if(a?.dataset.kind){kind=a.dataset.kind;mon='';all=false;jad()}
+ if(a?.dataset.mon){kind='semua';mon=a.dataset.mon;all=false;jad()}
+ if(a?.closest('#nav')||!e.target.closest('header')){shut();menu(false)}});
+
+prog('umrah');jad();step(0);team();paint();
+}
+</script>
+<script type="module">__HOT__</script>
+</body>
+</html>
