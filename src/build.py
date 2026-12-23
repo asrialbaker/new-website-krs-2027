@@ -15,6 +15,7 @@ for k,f in dict(s1='slider/slaid-makkah-towers-1449h.jpg',s2='slider/slaid-jejak
 for k,f in dict(m1='umrah/pakej-umrah-makkah-tower-1449h-jejak-kasih.png',m2='umrah/jejak-kasih-haji-semua-pakej-1449h.png',m3='umrah/pakej-umrah-syawal-1448h-fullboard-15-mac.png',m4='umrah/pakej-umrah-ramadhan-1448h.webp').items(): I[k]=enc(f,800,q=68)
 for k,f in dict(p1='umrah/umrah-hero.jpg',p2='haji/hero-haji-1447.webp',p3='hotel/nusk-al-eiman-1.webp',p4='hotel/makkah-tower-1.webp',p5='hotel/grand-millennium-al-haram-1.webp',p6='hotel/makkah-hotel-1.webp',t1='pelancongan/uzbekistan.jpg',t2='pelancongan/balkan.jpg',t3='pelancongan/yunnan.jpg',t4='pelancongan/south-korea.jpg',g1='galeri/kumpulan-umrah-16-julai-2026.webp',g2='galeri/kumpulan-umrah-13-julai-2026.webp',g3='galeri/rombongan-jemaah-krs-travel.webp',g4='galeri/kumpulan-haji-cf207-15-mei-2026.webp',g5='galeri/kumpulan-haji-kt76b-11-mei-2026.webp',g6='haji/galeri-1446-1.webp',g7='haji/istimewa-1448-ziarah.webp',g8='galeri/kursus-selangkah-ke-tanah-suci-april-2026.webp').items(): I[k]=enc(f,540,540)
 for k,f in dict(v1='yt-testimoni-umrah-julai-2026-1',v2='yt-testimoni-umrah-oman-air-16-julai-2026-1',v3='youtube-testimoni-haji-1446h-poster',v4='yt-testimoni-umrah-julai-2026-2',v5='yt-testimoni-umrah-julai-2026-3',v6='yt-testimoni-jemaah-19-ogos-2025').items(): I[k]=enc('galeri/'+f+'.webp',260,350)
+I['tiktok']='data:image/webp;base64,'+base64.b64encode(open('assets/tiktok-terkini.webp','rb').read()).decode()  # siaran TikTok terkini, 22 Dis 2026
 # potret pegawai: bahagian wajah poster rasmi
 for k,f in dict(a1='muhammad-yusdi',a2='noor-saidanatul-akmal',a3='nur-aleia-qahirah').items(): I[k]=enc('tentang/pegawai-'+f+'.webp',400,crop=(.04,.2,.505,.735),q=82)
 L=[('malaysia-airlines','Malaysia Airlines'),('saudia','Saudia'),('oman-air','Oman Air'),('flynas','flynas'),('emirates','Emirates'),('iata','IATA'),('matta','MATTA'),('tourism-malaysia','Tourism Malaysia'),('papuh','PAPUH'),('bumitra','BUMITRA'),('mfa','Persatuan Francais Malaysia'),('salam-baitullah','Salam Baitullah')]
@@ -23,7 +24,7 @@ for i,(f,n) in enumerate(L): I[f'l{i}']=enc(f'rakan/{f}.webp',300,q=85,alpha=Tru
 A=[]
 for a in json.load(open('agents.json',encoding='utf8')):
     f,n,s,w=a['foto'],a['nama'],a['negeri'],a['telefon'];k=f'e{len(A)}';I[k]=enc(f'ejen/{f}.webp',200,q=74);A.append(dict(i=k,n=n,s=s,w='6'+re.sub(r'\D','',w)))
-names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x mail phone locate-fixed'.split()
+names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x mail phone at-sign'.split()
 sp=''
 for n in names:
     s=open(f'node_modules/lucide-static/icons/{n}.svg').read();b=re.search(r'<svg[^>]*>(.*)</svg>',s,re.S)[1]
