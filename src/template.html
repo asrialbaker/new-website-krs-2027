@@ -58,19 +58,23 @@
   .round{@apply size-11 rounded-full border border-[#dfcbb8] bg-[#fffaf6] text-maroon grid place-items-center transition hover:bg-maroon hover:text-white}
   .round svg{@apply size-[18px]}
   .khatam{background-color:#3a0509;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23e3c378' stroke-opacity='.11'%3E%3Cpath d='M17 17h22v22H17z'/%3E%3Cpath d='M28 12.400 43.600 28 28 43.600 12.400 28z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/svg%3E"),linear-gradient(135deg,#4d060c,#2a0204)}
-  .navl{@apply relative flex items-center gap-1.5 min-h-11 font-head text-[13px] font-semibold }
-  .navl::after{content:"";@apply hidden xl:block absolute inset-x-0 bottom-0 h-0.5 rounded bg-gold origin-left scale-x-0 transition duration-300}
-  .navl:hover::after,.navl[aria-current]::after,.dd.open>.navl::after{scale:1 1}
+  .navl{@apply relative flex items-center gap-1.5 min-h-11 px-3 rounded-[10px] font-head text-[13px] font-semibold transition-colors duration-200}
+  .navl::after{content:"";@apply hidden xl:block absolute inset-x-3 bottom-0.5 h-0.5 rounded bg-gold origin-left scale-x-0 transition duration-300}
+  .navl[aria-current]::after{scale:1 1}
+  .hdw .navl[aria-current]{color:var(--color-maroon)}
+  /* hover: latar maroon, teks cerah */
+  .navl:hover,.navl:focus-visible,.dd.open>.navl,.hdw .navl:hover,.hdw .navl:focus-visible,.hdw .dd.open>.navl{background:var(--color-maroon);color:#fff}
+  .navl:hover::after,.dd.open>.navl::after{scale:0 1}
+  .sub a:hover *{color:#fff}
   .dd .navl svg{@apply size-3.5 transition duration-300}
   .dd.open>.navl svg{transform:rotate(180deg)}
   .sub{@apply hidden xl:block xl:absolute xl:top-full xl:left-1/2 xl:-translate-x-1/2 xl:translate-y-2 xl:opacity-0 xl:invisible xl:transition xl:duration-200 xl:bg-[#fffdf9] xl:text-ink xl:rounded-xl xl:p-2 xl:min-w-56 xl:shadow-2xl}
   .dd.open>.sub{@apply block xl:opacity-100 xl:visible xl:translate-y-0}
-  .sub a,.sub button{@apply block w-full text-left px-4 py-2.5 rounded-lg text-[13px] font-normal text-[#453b3b] transition hover:bg-[#f9f0e8] hover:text-maroon}
+  .sub a,.sub button{@apply block w-full text-left px-4 py-2.5 rounded-lg text-[13px] font-normal text-[#453b3b] transition hover:bg-maroon hover:text-white}
   .sub b{@apply block px-4 pt-3 pb-1 text-[11px] font-bold tracking-[.08em] uppercase text-[#69727d]}
   .field label{@apply block text-[13px] font-medium mb-1.5}
   .field input,.field select{@apply w-full min-h-12 rounded-[14px] border border-gold/45 bg-white px-3.5 text-base text-ink}
   .field input::placeholder{color:#8a7f80}
-  .hdw .navl:hover,.hdw .navl[aria-current],.hdw .dd.open>.navl{color:var(--color-maroon)}
   .foot a{@apply transition hover:text-white}
   @media (max-width:639px){.ptab,.ptab tbody{display:block}.ptab thead{display:none}.ptab tbody tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px 8px;padding:12px 0}.ptab tbody tr:first-child{border-top:0}.ptab td{padding:0!important;border:0!important;text-align:left!important}.ptab td:first-child{grid-column:1/-1;font-size:14.5px}.ptab td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--color-bronze)}}
 }
@@ -85,7 +89,7 @@
 <header class="absolute inset-x-0 top-0 z-50 text-white" style="background:linear-gradient(rgba(20,15,18,.6),rgba(20,15,18,0))">
   <div class="max-w-[1288px] mx-auto px-4 sm:px-6 h-[88px] flex items-center justify-between gap-4 relative">
     <a href="#utama" class="bg-white/95 rounded-xl px-2.5 py-1.5 flex-none" aria-label="KRS Travel, laman utama"><img data-i="logo" alt="KRS Travel" class="h-12 w-auto"></a>
-    <nav id="nav" aria-label="Menu utama" class="hidden max-xl:absolute max-xl:inset-x-4 max-xl:top-[92px] max-xl:bg-[#fffdf9] max-xl:text-ink max-xl:rounded-2xl max-xl:p-4 max-xl:shadow-2xl max-xl:max-h-[75vh] max-xl:overflow-y-auto xl:flex xl:gap-[22px]">
+    <nav id="nav" aria-label="Menu utama" class="hidden max-xl:absolute max-xl:inset-x-4 max-xl:top-[92px] max-xl:bg-[#fffdf9] max-xl:text-ink max-xl:rounded-2xl max-xl:p-4 max-xl:shadow-2xl max-xl:max-h-[75vh] max-xl:overflow-y-auto xl:flex xl:gap-0.5">
       <a class="navl" href="#utama" aria-current="page">Utama</a>
       <a class="navl" href="tentang-kami.html">Tentang Kami</a>
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Umrah __ic:chevron-down__</button>
