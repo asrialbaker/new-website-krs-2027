@@ -1,7 +1,10 @@
 import re,base64,subprocess
+import os
+OUT=os.environ.get('OUT','..')+'/'
+PAGES=[p for p in ('index.html','tentang-kami.html','umrah.html') if os.path.exists(OUT+p)]
 t=open('template.html',encoding='utf8').read()
 m=re.search(r'<style type="text/tailwindcss">(.*?)</style>',t,re.S)
-open('scan.html','w').write(re.sub(r'base64,[^"]*','',open('../index.html',encoding='utf8').read()))
+open('scan.html','w').write(re.sub(r'base64,[^"]*','',''.join(open(OUT+p,encoding='utf8').read() for p in PAGES)))
 open('in.css','w').write('@import "tailwindcss" source(none);\n@source "./scan.html";\n'+m[1])
 subprocess.run(['npx','@tailwindcss/cli','-i','in.css','-o','tw.css'],check=True)
 css=open('tw.css').read()
@@ -10,9 +13,10 @@ for fam,p,ws in (('Poppins','poppins',(300,400,500,600,700)),('Plus Jakarta Sans
     for w in ws:
         b=base64.b64encode(open(f'node_modules/@fontsource/{p}/files/{p}-latin-{w}-normal.woff2','rb').read()).decode()
         f+=f"@font-face{{font-family:'{fam}';font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b}) format('woff2')}}\n"
-h=open('../index.html',encoding='utf8').read()
-h=re.sub(r'<style type="text/tailwindcss">.*?</style>',lambda _:'<style>/* Tailwind CSS v4.1.13, compiled */\n'+css+'</style>\n<style>'+f+'</style>',h,flags=re.S)
-h=re.sub(r'<script src="https://cdn[^>]*></script>\n','',h)
-h=re.sub(r'<link rel="(?:preconnect|stylesheet)"[^>]*>\n','',h)
-open('../index.html','w',encoding='utf8').write(h)
-print(len(h)//1024,'KB; external loads:',re.findall(r'<(?:script|link|img)[^>]*(?:src|href)="https?:[^"]*',h))
+for p in PAGES:
+    h=open(OUT+p,encoding='utf8').read()
+    h=re.sub(r'<style type="text/tailwindcss">.*?</style>',lambda _:'<style>/* Tailwind CSS v4.1.13, compiled */\n'+css+'</style>\n<style>'+f+'</style>',h,flags=re.S)
+    h=re.sub(r'<script src="https://cdn[^>]*></script>\n','',h)
+    h=re.sub(r'<link rel="(?:preconnect|stylesheet)"[^>]*>\n','',h)
+    open(OUT+p,'w',encoding='utf8').write(h)
+    print(p,len(h)//1024,'KB; external loads:',re.findall(r'<(?:script|link|img)[^>]*(?:src|href)="https?:[^"]*',h))

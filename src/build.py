@@ -23,7 +23,7 @@ for i,(f,n) in enumerate(L): I[f'l{i}']=enc(f'rakan/{f}.webp',300,q=85,alpha=Tru
 A=[]
 for a in json.load(open('agents.json',encoding='utf8')):
     f,n,s,w=a['foto'],a['nama'],a['negeri'],a['telefon'];k=f'e{len(A)}';I[k]=enc(f'ejen/{f}.webp',200,q=74);A.append(dict(i=k,n=n,s=s,w='6'+re.sub(r'\D','',w)))
-names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play'.split()
+names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x'.split()
 sp=''
 for n in names:
     s=open(f'node_modules/lucide-static/icons/{n}.svg').read();b=re.search(r'<svg[^>]*>(.*)</svg>',s,re.S)[1]
@@ -35,9 +35,61 @@ own=dict(
  tt='<path d="M10 11.500a4 4 0 1 0 4 4V3.500c.4 2.700 2.200 4.300 5 4.500"/>',
  wa='<path d="M3.500 20.500 4.800 16A8.700 8.700 0 1 1 8 19.200z"/><path d="M9 8.300c-.6.7-.7 1.600-.2 2.600a9 9 0 0 0 4.300 4.200c1 .4 1.900.3 2.500-.4l.3-.6-2-1.200-.9.8a6 6 0 0 1-2.700-2.600l.8-1-1.200-2z" fill="currentColor" stroke-width=".6"/>')
 for n,b in own.items(): sp+=f'<symbol id="i-{n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{b}</symbol>'
-h=open('template.html',encoding='utf8').read()
-h=re.sub(r'__ic:([\w-]+?)(?::([^_]*?))?__',lambda m:f'<svg class="{m[2] or ""}" aria-hidden="true"><use href="#i-{m[1]}"/></svg>',h)
-HOT=open('hot.js').read()
-h=h.replace('__HOT__',HOT).replace('__SPRITE__',sp).replace('__LOGOS__',json.dumps(LG)).replace('__AGENTS__',json.dumps(A,ensure_ascii=False)).replace('__IMAGES__',json.dumps(I))
-assert '__' not in re.sub(r'base64,[^"]*','',h).replace('__sp','') or print(set(re.findall(r'.{10}__.{10}',re.sub(r'base64,[^"]*','',h))))
-open('../index.html','w',encoding='utf8').write(h);print(len(h)//1024,'KB')
+T=open('template.html',encoding='utf8').read();HOT=open('hot.js').read()
+# UMRAH=1 memasukkan halaman Umrah (ditangguhkan); OUT menukar folder hasil
+UMRAH=os.environ.get('UMRAH')=='1' and os.path.exists('umrah.html');OUT=os.environ.get('OUT','..')+'/'
+def write(name,h,imgs,agents):
+    h=h.replace('__UMRAH_LINK__','href="umrah.html"' if UMRAH else 'href="#pakej" data-prog="umrah"' if name=='index.html' else 'href="index.html#umrah"').replace('__UMRAH__','true' if UMRAH else 'false')
+    h=re.sub(r'__ic:([\w-]+?)(?::([^_]*?))?__',lambda m:f'<svg class="{m[2] or ""}" aria-hidden="true"><use href="#i-{m[1]}"/></svg>',h)
+    h=h.replace('__HOT__',HOT).replace('__SPRITE__',sp).replace('__LOGOS__',json.dumps(LG)).replace('__AGENTS__',json.dumps(agents,ensure_ascii=False)).replace('__IMAGES__',json.dumps(imgs))
+    open(OUT+name,'w',encoding='utf8').write(h);print(name,len(h)//1024,'KB')
+write('index.html',T,I,A)
+
+# ---------- Halaman lain: guna semula bahagian daripada template.html ----------
+def part(n): return re.search(r'<!-- =+ '+n+r' =+ -->.*?(?=<!-- =+ |</main>)',T,re.S)[0]
+def js(n): return re.search(r'/\* -+ '+n+r'.*?-+ \*/\n.*?(?=/\* -+ |\nconst hs=)',T,re.S)[0]
+def lines(p,k=1):
+    L=T.split('\n');i=next(i for i,l in enumerate(L) if l.startswith(p));return '\n'.join(L[i:i+k])
+def page(name,src,script,title,search,imgs,nav,light=False):
+    main=re.sub(r'\{\{part:(\w+)\}\}',lambda m:part(m[1]),open(src,encoding='utf8').read())
+    s=open(script,encoding='utf8').read()
+    s=re.sub(r'\{\{js:(\w+)\}\}',lambda m:js(m[1]),s);s=re.sub(r'\{\{lines:(.+):(\d+)\}\}',lambda m:lines(m[1],int(m[2])),s);s=re.sub(r'\{\{line:(.+)\}\}',lambda m:lines(m[1]),s)
+    pre=T[T.index('<script>\n{')+10:T.index('/* ---------- Data')]
+    head=T[:T.index('<!-- ============ HEADER')];hd=part('HEADER').split('<main>')[0];ft=T[T.index('<!-- ============ FOOTER'):T.index('<script id="images"')]
+    head=re.sub(r'<title>.*?</title>',f'<title>{title}</title>',head);head=re.sub(r'(<meta name="claude:search" content=")[^"]*',lambda m:m[1]+search,head)
+    ids=set(re.findall(r'\bid="([\w-]+)"',main))
+    def fix(x):
+        x=re.sub(r'href="#pakej" data-prog="(\w+)"',r'href="index.html#\1"',x)
+        x=x.replace('href="#utama" aria-current="page"','href="index.html"').replace('href="#utama"','href="index.html"')
+        return re.sub(r'href="#([\w-]+)"',lambda m:m[0] if m[1] in ids else f'href="index.html#{m[1]}"',x)
+    hd=fix(hd).replace(f'<button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">{nav} ',f'<button aria-current="true" class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">{nav} ')
+    hd=hd.replace(f'<a class="navl" href="{name}">',f'<a class="navl" href="{name}" aria-current="page">')
+    if light:
+        hd=re.sub(r'<header class="[^"]*" style="[^"]*">','<header class="hdw sticky top-0 z-50 bg-white text-ink shadow-[0_1px_0_rgba(201,162,75,.35),0_14px_30px_-26px_rgba(74,3,7,.5)]">',hd)
+        hd=hd.replace('border-white/45 bg-black/25','border-gold/50 bg-cream').replace('bg-white/95 text-[#740b15]','bg-maroon text-white').replace('hover:bg-white hover:-translate-y-px','hover:bg-[#61070f] hover:-translate-y-px').replace('bg-white/95 rounded-xl px-2.5 py-1.5','rounded-xl py-1.5')
+        head=head.replace('</head>','<style>html{scroll-padding-top:104px}</style>\n</head>')
+    write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script id="agents" type="application/json">[]</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,[])
+
+V={'logo':I['logo'],'hq':enc('tentang/krstravel-hq.webp',1100,q=78),'grp':enc('tentang/pejabat-krs-group.webp',900,q=78),'ceo':enc('tentang/ceo-hj-mohammad-ssunaibari.webp',520,q=84,alpha=True)}
+for k,f in dict(d1='director-mohammad-yusoff-khalili',d2='director-ahmad-ridhwan').items(): V[k]=enc(f'tentang/{f}.webp',260,crop=(.15,.14,.85,.84),q=82)
+for f in ('motac','pjh-1448h','pjh','pjh-1446h','iata','papuh','bumitra','mof','amal-1447h','usec-2022'): V['s-'+f]=enc(f'sijil/{f}.webp',900,q=66)
+for k,f in dict(n1='kosmo-ceo-mohammad-ssunaibari',n2='yt-bicara-pakej-umrah-haji',n3='yt-nlko-tv9',n4='kosmo-amal-program-umrah-glc',n5='yt-selamat-pagi-malaysia-tv1',n6='astroawani-konsortium-umrah',n7='utusan-krs-tanggung-80-mangsa-umrah',n8='yt-video-korporat-krs-travel-1447h').items(): V[k]=enc(f'media/{f}.webp',560,q=74)
+page('tentang-kami.html','tentang-kami.html','tentang-kami.js','Tentang KRS Travel','About page for KRS Travel, a Malaysian umrah and haji agency based in Seremban, in Bahasa Melayu. Company profile, vision and core values, history timeline, management team, licences and certificates to open, media coverage and branch offices with WhatsApp and map links.',V,'Tentang Kami',True)
+
+if UMRAH:
+    # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631
+    from PIL import ImageDraw,ImageFont
+    def poster(f,box=None,fill=None):
+        m=Image.open(R+f).convert('RGB').resize((900,1273))
+        if box:
+            d=ImageDraw.Draw(m);x0,y0,x1,y1=box;d.rounded_rectangle(box,8,fill=fill)
+            ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',14);d.text(((x0+x1)/2,(y0+y1)/2),'No. Siri Kelulusan MOTAC: IU00631',font=ft,fill='white',anchor='mm')
+        b=io.BytesIO();m.save(b,'WEBP',quality=70,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+    U={k:I[k] for k in ('logo','p1','p2','p3','p4','a1','a2','a3')}
+    U['hero']=enc('haji/istimewa-1448-ziarah.webp',1400,q=80)
+    for k,f in dict(p7='haji/galeri-1446-7.webp',p8='haji/galeri-1446-5.webp',p9='hotel/makkah-hotel-1.webp',p10='galeri/rombongan-jemaah-krs-travel.webp',p11='hotel/azka-al-safa-1.webp').items(): U[k]=enc(f,540,620)
+    for k,f in dict(h1='makkah-tower-1',h2='azka-al-safa-2',h3='anwar-deafah-1',h4='nusk-al-eiman-1').items(): U[k]=enc(f'hotel/{f}.webp',620,350)
+    for k,a in dict(o1=('jejak-kasih-haji-semua-pakej-1449h.png',),o2=('pakej-umrah-makkah-tower-1449h-jejak-kasih.png',),o3=('umrah-new-season-1449h.png',),o4=('umrah-bersama-1449h.png',),
+      o5=('pakej-umrah-sebulan-ramadhan-1448h.webp',(36,27,336,58),'#1d4a3c'),o6=('pakej-umrah-ramadhan-1448h.webp',(12,16,300,47),'#1d4a3c'),
+      o7=('pakej-umrah-syawal-1448h-fullboard-15-mac.png',),o8=('pakej-umrah-syawal-1448h-tanpa-makan-15-mac.png',),o9=('umrah-direct-flight-normal-season-1448h.webp',(0,30,346,62),'#e08a2c')).items(): U[k]=poster('umrah/'+a[0],*a[1:])
+    page('umrah.html','umrah.html','umrah.js','Pakej umrah KRS Travel','KRS Travel umrah packages page in Bahasa Melayu. Compare nine umrah packages by season with room price tables, hotel distances and official posters, filter departure dates, check what is included and send a WhatsApp enquiry. Cream, maroon and gold, matching the KRS Travel homepage.',U,'Umrah')

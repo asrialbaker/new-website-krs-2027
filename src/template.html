@@ -70,7 +70,9 @@
   .field label{@apply block text-[13px] font-medium mb-1.5}
   .field input,.field select{@apply w-full min-h-12 rounded-[14px] border border-gold/45 bg-white px-3.5 text-base text-ink}
   .field input::placeholder{color:#8a7f80}
+  .hdw .navl:hover,.hdw .navl[aria-current],.hdw .dd.open>.navl{color:var(--color-maroon)}
   .foot a{@apply transition hover:text-white}
+  @media (max-width:639px){.ptab,.ptab tbody{display:block}.ptab thead{display:none}.ptab tbody tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px 8px;padding:12px 0}.ptab tbody tr:first-child{border-top:0}.ptab td{padding:0!important;border:0!important;text-align:left!important}.ptab td:first-child{grid-column:1/-1;font-size:14.5px}.ptab td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--color-bronze)}}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -83,11 +85,12 @@
 <header class="absolute inset-x-0 top-0 z-50 text-white" style="background:linear-gradient(rgba(20,15,18,.6),rgba(20,15,18,0))">
   <div class="max-w-[1288px] mx-auto px-4 sm:px-6 h-[88px] flex items-center justify-between gap-4 relative">
     <a href="#utama" class="bg-white/95 rounded-xl px-2.5 py-1.5 flex-none" aria-label="KRS Travel, laman utama"><img data-i="logo" alt="KRS Travel" class="h-12 w-auto"></a>
-    <nav id="nav" aria-label="Menu utama" class="hidden max-xl:absolute max-xl:inset-x-4 max-xl:top-[92px] max-xl:bg-[#fffdf9] max-xl:text-ink max-xl:rounded-2xl max-xl:p-4 max-xl:shadow-2xl max-xl:max-h-[75vh] max-xl:overflow-y-auto xl:flex xl:gap-6">
+    <nav id="nav" aria-label="Menu utama" class="hidden max-xl:absolute max-xl:inset-x-4 max-xl:top-[92px] max-xl:bg-[#fffdf9] max-xl:text-ink max-xl:rounded-2xl max-xl:p-4 max-xl:shadow-2xl max-xl:max-h-[75vh] max-xl:overflow-y-auto xl:flex xl:gap-[22px]">
       <a class="navl" href="#utama" aria-current="page">Utama</a>
+      <a class="navl" href="tentang-kami.html">Tentang Kami</a>
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Umrah __ic:chevron-down__</button>
         <div class="sub xl:!w-[480px]">
-          <a href="#pakej" data-prog="umrah"><strong class="font-semibold text-ink">Semua pakej umrah</strong><br><span class="text-[12px] text-soft">Jejak Kasih Haji, Ramadhan, Syawal dan musim 1449H</span></a>
+          <a __UMRAH_LINK__><strong class="font-semibold text-ink">Semua pakej umrah</strong><br><span class="text-[12px] text-soft">Jejak Kasih Haji, Ramadhan, Syawal dan musim 1449H</span></a>
           <b>Jenis pakej</b><div class="grid grid-cols-2" id="navKind"></div>
           <b>Pilih bulan berlepas</b><div class="grid grid-cols-3" id="navMonth"></div>
         </div></div>
@@ -95,7 +98,7 @@
         <div class="sub"><a href="#pakej" data-prog="haji">Pakej Haji PJH 1448H</a><a href="https://krstravel.com.my/haji" target="_blank" rel="noopener">Lesen &amp; kelebihan haji</a><a data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295">WhatsApp unit haji</a></div></div>
       <a class="navl" href="#pakej" data-prog="pelancongan">Pelancongan</a>
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Info __ic:chevron-down__</button>
-        <div class="sub"><a href="#daftar">Cara mendaftar</a><a href="#galeri">Galeri jemaah</a><a href="#faq">Soalan lazim</a><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a><a href="https://krstravel.com.my/tentang-kami" target="_blank" rel="noopener">Tentang kami</a></div></div>
+        <div class="sub"><a href="#daftar">Cara mendaftar</a><a href="#galeri">Galeri jemaah</a><a href="#faq">Soalan lazim</a><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a></div></div>
       <a class="navl" href="#ejen">Ejen KRS</a>
       <a class="navl" href="#hubungi">Hubungi</a>
     </nav>
@@ -141,8 +144,8 @@
   <h2 class="h2 text-center max-w-[734px] mx-auto">Kami uruskan perjalanannya. Anda jaga niat dan ibadahnya.</h2></div>
   <div class="max-w-[1232px] mx-auto px-4 mt-10 relative">
     <div class="relative"><div id="slides" class="rail rounded-[18px] lg:rounded-[22px] shadow-[0_40px_70px_-45px_rgba(74,3,7,.6)]" tabindex="0" role="group" aria-label="Promosi semasa"></div>
-    <button id="sPrev" class="round max-sm:!hidden absolute left-0 -translate-x-1/2 top-1/2 -translate-y-1/2 !bg-white/85 hover:!bg-white hover:!text-maroon hover:scale-105 shadow-lg" aria-label="Promosi sebelumnya">__ic:chevron-left__</button>
-    <button id="sNext" class="round max-sm:!hidden absolute right-0 translate-x-1/2 top-1/2 -translate-y-1/2 !bg-white/85 hover:!bg-white hover:!text-maroon hover:scale-105 shadow-lg" aria-label="Promosi seterusnya">__ic:chevron-right__</button></div>
+    <button id="sPrev" class="round max-sm:!hidden absolute left-0 xl:-translate-x-1/2 top-1/2 -translate-y-1/2 !bg-white/85 hover:!bg-white hover:!text-maroon hover:scale-105 shadow-lg" aria-label="Promosi sebelumnya">__ic:chevron-left__</button>
+    <button id="sNext" class="round max-sm:!hidden absolute right-0 xl:translate-x-1/2 top-1/2 -translate-y-1/2 !bg-white/85 hover:!bg-white hover:!text-maroon hover:scale-105 shadow-lg" aria-label="Promosi seterusnya">__ic:chevron-right__</button></div>
     <div id="dots" class="flex justify-center mt-2"></div>
   </div>
   <ul class="wrap mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 [&>li]:p-[22px] [&_div]:flex [&_div]:items-center [&_div]:gap-3.5 [&_h3]:font-body [&_h3]:font-semibold [&_h3]:text-[15.5px] [&_h3]:leading-snug [&_p]:text-[13.8px] [&_p]:leading-[1.55] [&_p]:text-soft [&_p]:mt-3.5 [&_strong]:text-maroon [&_strong]:font-semibold">
@@ -211,7 +214,7 @@
   <div class="wrap">
     <div class="flex flex-wrap items-end justify-between gap-6"><div><p class="kick">Galeri jemaah</p><h2 class="h2 max-w-[612px]">Dari KLIA hingga ke hadapan Kaabah, bersama-sama.</h2></div><a class="btn btn-g" href="https://krstravel.com.my/galeri-foto" target="_blank" rel="noopener">Buka galeri penuh __ic:arrow-right__</a></div>
     <ul id="gal" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-9"></ul>
-    <div class="mt-5 rounded-2xl border border-gold/30 px-5 py-4 flex flex-wrap items-center gap-2.5"><p class="text-[11.8px] font-semibold tracking-[.14em] uppercase text-bronze mr-2">Liputan media</p><span class="contents [&>i]:not-italic [&>i]:rounded-full [&>i]:bg-white [&>i]:border [&>i]:border-maroon/12 [&>i]:px-3.5 [&>i]:py-1.5 [&>i]:text-[13.8px] [&>i]:font-medium"><i>Kosmo!</i><i>Utusan Malaysia</i><i>Astro Awani</i><i>TV1</i><i>TV9</i></span><a class="lg:ml-auto inline-flex items-center gap-2 min-h-11 text-maroon font-medium text-[14px] hover:gap-3 transition-all" href="https://krstravel.com.my/tentang-kami" target="_blank" rel="noopener">Baca liputan __ic:arrow-right:size-4__</a></div>
+    <div class="mt-5 rounded-2xl border border-gold/30 px-5 py-4 flex flex-wrap items-center gap-2.5"><p class="text-[11.8px] font-semibold tracking-[.14em] uppercase text-bronze mr-2">Liputan media</p><span class="contents [&>i]:not-italic [&>i]:rounded-full [&>i]:bg-white [&>i]:border [&>i]:border-maroon/12 [&>i]:px-3.5 [&>i]:py-1.5 [&>i]:text-[13.8px] [&>i]:font-medium"><i>Kosmo!</i><i>Utusan Malaysia</i><i>Astro Awani</i><i>TV1</i><i>TV9</i></span><a class="lg:ml-auto inline-flex items-center gap-2 min-h-11 text-maroon font-medium text-[14px] hover:gap-3 transition-all" href="tentang-kami.html#media">Baca liputan __ic:arrow-right:size-4__</a></div>
   </div>
 </section>
 
@@ -288,8 +291,8 @@
   <div class="wrap grid sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.35fr] gap-10 [&_h3]:text-white [&_h3]:text-[16px] [&_h3]:mb-2.5 [&_li>a]:inline-flex [&_li>a]:items-center [&_li>a]:min-h-9">
     <div><span class="inline-block bg-white rounded-xl px-3 py-2"><img data-i="logo" alt="KRS Travel" class="h-14 w-auto"></span><h2 class="text-white text-[18.9px] mt-5">KRS Travel Sdn Bhd</h2><p class="text-[12.5px] font-medium">477239-X, KPK/LKU 3590, PJH 22/1448H</p>
       <h3 class="mt-6">Maklumat hubungan</h3><p class="flex items-center gap-2 font-head font-bold text-[17.3px] text-[#e7dcc8]"><a class="inline-flex items-center gap-2 min-h-11" data-wa="Salam KRS Travel.">__ic:wa:size-5 text-goldlt__010-279 0458</a><button id="copy" class="size-11 grid place-items-center rounded-lg hover:bg-white/8 hover:text-white" aria-label="Salin nombor telefon">__ic:copy:size-4__</button><span id="copied" class="text-[12.5px] font-body font-normal" role="status"></span></p><p class="text-[13.4px]">Telefon <a href="tel:+6067613666">06-761 3666</a><br><a href="mailto:krstravelhq@gmail.com">krstravelhq@gmail.com</a></p></div>
-    <div><h3>Pakej</h3><ul><li><a href="#jadual">Semua tarikh</a></li><li><a href="#pakej" data-prog="umrah">Umrah</a></li><li><a href="#pakej" data-prog="haji">Haji PJH 1448H</a></li><li><a href="#pakej" data-prog="pelancongan">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a></li><li><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a></li></ul></div>
-    <div><h3>KRS Travel</h3><ul><li><a href="https://krstravel.com.my/tentang-kami" target="_blank" rel="noopener">Tentang kami</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#faq">Soalan lazim</a></li><li><a href="https://krstravel.com.my/ejen-krs" target="_blank" rel="noopener">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
+    <div><h3>Pakej</h3><ul><li><a href="#jadual">Semua tarikh</a></li><li><a __UMRAH_LINK__>Umrah</a></li><li><a href="#pakej" data-prog="haji">Haji PJH 1448H</a></li><li><a href="#pakej" data-prog="pelancongan">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a></li><li><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a></li></ul></div>
+    <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#faq">Soalan lazim</a></li><li><a href="https://krstravel.com.my/ejen-krs" target="_blank" rel="noopener">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
     <div class="[&_svg]:size-4 [&_svg]:text-goldlt [&_svg]:mt-1 [&_svg]:flex-none [&>p]:flex [&>p]:gap-2 [&>p]:mb-4 [&>p]:text-[13px] [&_b]:block [&_b]:font-head [&_b]:text-[14.7px] [&_b]:text-[#eadcc0]"><h3>Kunjungi pejabat kami</h3><p>__ic:map-pin__<span><b>Ibu pejabat Seremban</b>No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban, Negeri Sembilan</span></p><p>__ic:map-pin__<span><b>Cawangan Ampang</b>Block C-11-1, Pusat Perdagangan, Jalan Dagang Besar, Taman Dagang, 68000 Ampang</span></p><p>__ic:map-pin__<span><b>Cawangan Kota Bharu</b>Lot No. 841, Seksyen 11, Jalan Tok Hakim, 15000 Kota Bharu</span></p></div>
   </div>
   <div class="wrap mt-10"><div class="border-t border-goldlt/20 pt-5 flex flex-wrap justify-between gap-3 text-[12.5px]"><p>© 2026 KRS Travel Sdn Bhd. Hak cipta terpelihara.</p><p class="text-goldlt font-head font-bold text-[15px]">Dari Hati Untuk Ilahi</p></div></div>
@@ -308,6 +311,7 @@ const wa=(t,no='60102790458')=>`https://wa.me/${no}?text=${encodeURIComponent(t)
 const rm=n=>'RM'+n.toLocaleString('en-MY');
 const paint=(r=document)=>{ $$('img[data-i]',r).forEach(i=>{if(!i.src)i.src=IMG[i.dataset.i]});
   $$('a[data-wa]',r).forEach(a=>{a.href=wa(a.dataset.wa,a.dataset.no);a.target='_blank';a.rel='noopener'}) };
+const UMRAH=__UMRAH__;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, how=calm?'auto':'smooth';
 
 /* ---------- Data: harga dan tarikh pakej ---------- */
@@ -339,10 +343,10 @@ const MON=[...new Set(J.map(j=>j.d.slice(0,7)))], ms=m=>MS[+m.slice(5)-1]+(m[3]=
 const cnt=k=>J.filter(j=>j.k===k).length;
 const PROG={
  umrah:{l:'Umrah',items:[
-  {i:'p1',a:'Umrah',b:'Jejak Kasih Haji',t:'Umrah Jejak Kasih Haji',p:4955,r:['9, 12 & 19 hari','AMAL by Malaysia Airlines','Wahat Daefah ±650 m atau Makkah Tower ±50 m'],g:['3 Jun 2027'],k:'jejak'},
-  {i:'p2',a:'Umrah',b:'Ramadhan',t:'Umrah Ramadhan 1448H',p:9550,r:['12 & 31 hari','AMAL by Malaysia Airlines, Saudia','Snood Ajyad ±450 m, Nusk Al Eiman ±80 m'],g:['Fullboard'],k:'ramadhan'},
-  {i:'p3',a:'Umrah',b:'Syawal',t:'Umrah Syawal 1448H',p:6898,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±450 m hingga ±50 m'],g:['15 Mac 2027','Percuma Taif'],k:'syawal'},
-  {i:'p4',a:'Umrah',b:'Musim 1449H',t:'Umrah Musim 1449H',p:6850,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±650 m hingga ±50 m'],g:['Julai 2027 ke atas','Percuma Taif'],k:'musim',f:'Paling banyak tarikh'}],
+  {i:'p1',a:'Umrah',b:'Jejak Kasih Haji',t:'Umrah Jejak Kasih Haji',p:4955,r:['9, 12 & 19 hari','AMAL by Malaysia Airlines','Wahat Daefah ±650 m atau Makkah Tower ±50 m'],g:['3 Jun 2027'],k:'jejak',u:'jejak-kasih-haji'},
+  {i:'p2',a:'Umrah',b:'Ramadhan',t:'Umrah Ramadhan 1448H',p:9550,r:['12 & 31 hari','AMAL by Malaysia Airlines, Saudia','Snood Ajyad ±450 m, Nusk Al Eiman ±80 m'],g:['Fullboard'],k:'ramadhan',u:'ramadhan'},
+  {i:'p3',a:'Umrah',b:'Syawal',t:'Umrah Syawal 1448H',p:6898,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±450 m hingga ±50 m'],g:['15 Mac 2027','Percuma Taif'],k:'syawal',u:'syawal'},
+  {i:'p4',a:'Umrah',b:'Musim 1449H',t:'Umrah Musim 1449H',p:6850,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±650 m hingga ±50 m'],g:['Julai 2027 ke atas','Percuma Taif'],k:'musim',u:'umrah-bersama',f:'Paling banyak tarikh'}],
   n:['Belum pasti pakej mana yang sesuai?','Beritahu kami bajet, tarikh dan bilangan jemaah. Kami cadangkan pakej yang paling dekat.','Salam KRS Travel, saya perlukan cadangan pakej umrah.']},
  haji:{l:'Haji',no:'60145056295',items:[
   {i:'p4',a:'Haji',b:'Rotab',t:'Pakej Haji Rotab',p:54990,r:['30 hingga 45 hari','Penerbangan sewa khas TH','Makkah Towers ±50 m, Grand Millennium Al Haram ±50 m'],g:['Bilik ber-6','PJH 1448H']},
@@ -383,14 +387,14 @@ const prog=k=>{const v=PROG[k];$$('#progTabs button').forEach(b=>{const on=b.dat
   <div class="p-5 flex flex-col flex-1"><h3 class="text-[19px] leading-tight tracking-[-.02em]">${c.t}</h3><p class="mt-2.5"><span class="text-[12.5px] text-soft">dari</span> <b class="font-head font-extrabold text-[22px] text-maroon tracking-[-.02em]">${rm(c.p)}</b></p>
   <ul class="grid gap-2 mt-2.5 text-[13.5px] leading-snug text-soft">${['calendar-days','plane','building-2'].map((x,i)=>`<li class="flex gap-2.5">${ic(i===2&&k==='pelancongan'?'map-pin':x,'size-4 flex-none mt-0.5 text-bronze')}${c.r[i]}</li>`).join('')}</ul>
   <p class="flex flex-wrap gap-1.5 mt-3.5 mb-5">${c.g.map(g=>`<span class="rounded-full border border-maroon/12 bg-maroon/7 text-maroon text-[12px] font-medium px-2.5 py-1">${g}</span>`).join('')}</p>
-  ${c.k?`<a href="#jadual" data-kind="${c.k}" class="btn btn-sm btn-p mt-auto">Lihat ${cnt(c.k)} pilihan</a>`:`<a class="btn btn-sm btn-p mt-auto" data-wa="Salam, saya berminat dengan ${c.t}." ${v.no?`data-no="${v.no}"`:''}>Saya berminat</a>`}</div></article>`).join('');
+  ${c.u?(UMRAH?`<a href="umrah.html#${c.u}" class="btn btn-sm btn-p mt-auto">Lihat pakej</a>`:`<a href="#jadual" data-kind="${c.k}" class="btn btn-sm btn-p mt-auto">Lihat ${cnt(c.k)} pilihan</a>`):`<a class="btn btn-sm btn-p mt-auto" data-wa="Salam, saya berminat dengan ${c.t}." ${v.no?`data-no="${v.no}"`:''}>Saya berminat</a>`}</div></article>`).join('');
  $('#noteT').textContent=v.n[0];$('#noteD').textContent=v.n[1];const a=$('#noteA');a.dataset.wa=v.n[2];a.dataset.no=v.no||'60102790458';paint()};
 $('#progTabs').onclick=e=>{const b=e.target.closest('button');if(b)prog(b.dataset.k)};
 $('#progTabs').onkeydown=e=>{const ks=Object.keys(PROG),i=ks.indexOf(e.target.dataset.k),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const k=ks[(i+d+ks.length)%ks.length];prog(k);$('#tab-'+k).focus()}};
 
 /* ---------- Jadual ---------- */
 let kind='semua',mon='',all=false;const open=new Set();
-$('#usp').textContent=J.length+' pilihan berlepas';
+if($('#usp'))$('#usp').textContent=J.length+' pilihan berlepas';
 $('#jKinds').innerHTML=KINDS.map(([k,l])=>`<button class="jtab" data-k="${k}">${l}<small>${k==='semua'?J.length:cnt(k)}</small></button>`).join('');
 const jad=()=>{const L=J.map((j,i)=>({...j,i})).filter(j=>(kind==='semua'||j.k===kind)&&(!mon||j.d.startsWith(mon))),V=all?L:L.slice(0,6);
  $$('#jKinds button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
@@ -466,7 +470,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('a');
  if(a?.dataset.mon){kind='semua';mon=a.dataset.mon;all=false;jad()}
  if(a?.closest('#nav')||!e.target.closest('header')){shut();menu(false)}});
 
-prog('umrah');jad();step(0);team();paint();
+const hs=location.hash.slice(1);prog(PROG[hs]?hs:'umrah');jad();step(0);team();paint();
+if(PROG[hs])$('#pakej').scrollIntoView();
+if(hs.startsWith('jadual-')){const v=hs.slice(7);if(MON.includes(v))mon=v;else if(KINDS.some(k=>k[0]===v))kind=v;jad();$('#jadual').scrollIntoView()}
 }
 </script>
 <script type="module">__HOT__</script>
