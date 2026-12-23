@@ -27,6 +27,7 @@
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --font-weight-extrabold: 800;
+    --tracking-normal: 0em;
     --leading-tight: 1.25;
     --leading-snug: 1.375;
     --leading-normal: 1.5;
@@ -307,6 +308,9 @@
   }
   .my-auto {
     margin-block: auto;
+  }
+  .\!mt-0 {
+    margin-top: calc(var(--spacing) * 0) !important;
   }
   .\!mt-3 {
     margin-top: calc(var(--spacing) * 3) !important;
@@ -1709,6 +1713,10 @@
   .tracking-\[\.16em\] {
     --tw-tracking: .16em;
     letter-spacing: .16em;
+  }
+  .tracking-normal {
+    --tw-tracking: var(--tracking-normal);
+    letter-spacing: var(--tracking-normal);
   }
   .text-balance {
     text-wrap: balance;
@@ -4159,7 +4167,7 @@
     scale: 0 1;
   }
   .sub a:hover * {
-    color: #fff;
+    color: #fff !important;
   }
   .dd .navl svg {
     width: calc(var(--spacing) * 3.5);
@@ -4639,7 +4647,7 @@
   <div class="relative flex-1 flex flex-col items-center justify-center text-center px-4 pt-28 pb-10">
     <p class="inline-flex items-center gap-2 rounded-full border border-white/35 bg-[#072320]/40 px-3 py-1.5 text-[12px] font-semibold"><span class="size-1.5 rounded-full bg-[#f3ca58]" style="box-shadow:0 0 0 3px rgba(243,202,88,.2)"></span>Pemegang Lesen PJH 22/1448H</p>
     <h1 class="font-body font-bold text-[33px] sm:text-[44px] lg:text-[50.4px] leading-[1.12] tracking-[-.025em] mt-4 max-w-[680px] text-balance" style="text-shadow:0 4px 22px rgba(0,0,0,.5)">Umrah &amp; haji, dari hati untuk Ilahi, sejak 1999</h1>
-    <p class="mt-4 max-w-[570px] text-[15px] leading-[1.65] font-normal text-white/92">Penerbangan terus, hotel yang jaraknya dinyatakan dalam meter, dan mutawwif berpengalaman di sisi anda. Lebih 217,000 jemaah telah kami uruskan ke Tanah Suci.</p>
+    <p class="mt-4 max-w-[570px] text-[15px] leading-[1.65] font-normal text-white/92">Penerbangan terus, hotel yang jaraknya dinyatakan dalam meter, dan mutawwif berpengalaman di sisi anda. Lebih 300,000 jemaah telah kami santuni ke Tanah Suci.</p>
     <div class="flex flex-wrap justify-center gap-2.5 mt-6">
       <a href="#pakej" class="inline-flex items-center min-h-11 px-[18px] rounded-full bg-white text-maroon text-[13px] font-semibold shadow-xl transition hover:-translate-y-0.5 hover:bg-[#fff6f2]">Lihat pakej &amp; harga</a>
       <a data-wa="Salam KRS Travel, saya ingin berbincang tentang umrah." class="inline-flex items-center min-h-11 px-[18px] rounded-full border border-white/60 bg-[#072320]/35 text-[13px] font-semibold shadow-xl transition hover:-translate-y-0.5 hover:bg-[#072320]/55 hover:border-white">Bincang di WhatsApp</a>
@@ -4674,7 +4682,7 @@
     <li class="card"><div><span class="ibox"><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg></span><h3>Jarak dalam meter</h3></div><p>Setiap hotel disenaraikan dengan jaraknya, dari <strong>±50 m</strong> ke Masjidil Haram.</p></li>
     <li class="card"><div><span class="ibox"><svg class="" aria-hidden="true"><use href="#i-shield-check"/></svg></span><h3>Berlesen &amp; boleh disemak</h3></div><p>MOTAC, PJH, MOF, IATA, BUMITRA dan PAPUH.</p></li>
     <li class="card"><div><span class="ibox"><svg class="" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><h3>Banyak pilihan tarikh</h3></div><p><strong id="usp"></strong>, Februari 2027 hingga Februari 2028.</p></li>
-    <li class="card"><div><span class="ibox"><svg class="" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Ejen seluruh negara</h3></div><p>Ibu pejabat di Seremban, enam cawangan dan <strong>34 ejen</strong> untuk urusan bersemuka.</p></li>
+    <li class="card"><div><span class="ibox"><svg class="" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Ejen seluruh negara</h3></div><p>8 cawangan di Malaysia, 1 di Indonesia dan <strong>34 ejen</strong> untuk urusan bersemuka.</p></li>
   </ul>
 </section>
 

@@ -27,6 +27,7 @@
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
     --font-weight-extrabold: 800;
+    --tracking-normal: 0em;
     --leading-tight: 1.25;
     --leading-snug: 1.375;
     --leading-normal: 1.5;
@@ -307,6 +308,9 @@
   }
   .my-auto {
     margin-block: auto;
+  }
+  .\!mt-0 {
+    margin-top: calc(var(--spacing) * 0) !important;
   }
   .\!mt-3 {
     margin-top: calc(var(--spacing) * 3) !important;
@@ -1709,6 +1713,10 @@
   .tracking-\[\.16em\] {
     --tw-tracking: .16em;
     letter-spacing: .16em;
+  }
+  .tracking-normal {
+    --tw-tracking: var(--tracking-normal);
+    letter-spacing: var(--tracking-normal);
   }
   .text-balance {
     text-wrap: balance;
@@ -4159,7 +4167,7 @@
     scale: 0 1;
   }
   .sub a:hover * {
-    color: #fff;
+    color: #fff !important;
   }
   .dd .navl svg {
     width: calc(var(--spacing) * 3.5);
@@ -4641,7 +4649,7 @@
       <h1 class="font-head font-bold text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.06] tracking-[-.025em] text-balance max-w-[640px]">Menyantuni jemaah, dari hati untuk Ilahi.</h1>
       <p class="lede max-w-[600px]">KRS Travel Sdn Bhd ialah syarikat milik penuh Bumiputera yang berpusat di Seremban, Negeri Sembilan.</p>
       <p class="flex items-center gap-2 mt-5 text-[14px] text-soft"><svg class="size-[18px] text-bronze flex-none" aria-hidden="true"><use href="#i-shield-check"/></svg>MOTAC KPK/LKU 3590, Lesen PJH 22/1448H</p></div>
-      <dl class="grid grid-cols-2 gap-3 [&>div]:p-4 [&>div]:sm:px-5 [&_dt]:text-[12px] [&_dt]:font-semibold [&_dt]:text-bronze [&_dd]:font-head [&_dd]:font-extrabold [&_dd]:text-maroon [&_dd]:text-[22px] sm:[&_dd]:text-[25px] [&_dd]:tracking-[-.02em] [&_dd]:leading-tight [&_dd]:mt-1"><div class="card !bg-white/90"><dt>Ditubuhkan</dt><dd>1999</dd></div><div class="card !bg-white/90"><dt>Jemaah diuruskan</dt><dd>217,000+</dd></div><div class="card !bg-white/90"><dt>Cawangan</dt><dd>6</dd></div><div class="card !bg-white/90"><dt>Ejen di Malaysia</dt><dd>34</dd></div></dl></div>
+      <dl class="grid grid-cols-2 gap-3 [&>div]:p-4 [&>div]:sm:px-5 [&_dt]:text-[12px] [&_dt]:font-semibold [&_dt]:text-bronze [&_dd]:font-head [&_dd]:font-extrabold [&_dd]:text-maroon [&_dd]:text-[22px] sm:[&_dd]:text-[25px] [&_dd]:tracking-[-.02em] [&_dd]:leading-tight [&_dd]:mt-1"><div class="card !bg-white/90"><dt>Ditubuhkan</dt><dd>1999</dd></div><div class="card !bg-white/90"><dt>Jemaah telah disantuni</dt><dd>300,000+</dd></div><div class="card !bg-white/90"><dt>Cawangan</dt><dd>8 <span class="font-body font-medium text-[14px] text-ink tracking-normal">di Malaysia</span></dd><dd class="!mt-0">1 <span class="font-body font-medium text-[14px] text-ink tracking-normal">di Indonesia</span></dd></div><div class="card !bg-white/90"><dt>Ejen di Malaysia</dt><dd>34</dd></div></dl></div>
   </div></section>
 
 <!-- ============ PROFIL ============ -->
@@ -4651,7 +4659,7 @@
     <div class="p-5 sm:p-7 grid gap-4 text-[15.5px] sm:text-[16.5px] leading-[1.75] text-soft [&_b]:font-semibold [&_b]:text-ink [&>p]:max-w-[68ch]">
       <h3 class="text-[18px] text-ink">Siapa kami</h3>
       <p><b>KRS Travel Sdn Bhd</b> ditubuhkan pada <b>12 Februari 1999</b> dan berlesen di bawah Kementerian Pelancongan Malaysia. Selama hampir 30 tahun, kami membantu umat Islam menunaikan umrah dan haji dengan tenang, selesa dan penuh bimbingan.</p>
-      <p>Setakat ini, kami telah menguruskan <b>lebih 217,000 jemaah</b> dari seluruh Malaysia. Selain umrah dan haji, kami mengendalikan <b>visa, tiket penerbangan serta pelancongan</b> dalam dan luar negara.</p>
+      <p>Setakat ini, kami telah menyantuni <b>lebih 300,000 jemaah</b> dari seluruh Malaysia. Selain umrah dan haji, kami mengendalikan <b>visa, tiket penerbangan serta pelancongan</b> dalam dan luar negara.</p>
       <p>Kami berdaftar dengan Kementerian Kewangan (MOF), IATA, Persatuan Francais Malaysia (MFA), BUMITRA dan PAPUH. Rangkaian cawangan, anak syarikat KRS Group dan kerjasama dengan rakan konsortium memperkukuh khidmat kami.</p>
       <p>Matlamat kami mudah: pilihan pakej yang pelbagai, mutawwif berpengalaman, serta penginapan dan pengangkutan yang berkualiti pada <b>harga yang berpatutan</b>.</p>
       <p><a class="btn btn-sm btn-g text-ink" href="https://krstravel.com.my/downloads/krs-travel-company-profile-2025.pdf" target="_blank" rel="noopener"><svg class="" aria-hidden="true"><use href="#i-file-check"/></svg>Profil syarikat 2025 (PDF, 5.2 MB)</a></p></div></article>
