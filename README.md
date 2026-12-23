@@ -2,6 +2,8 @@
 
 New homepage for KRS Travel. `index.html` is the finished page: one file with its styles, fonts and images built in. Open it in a browser or upload it to any web host.
 
+Live preview: https://asrialbaker.github.io/new-website-krs-2027/
+
 ## Editing
 
 Edit `src/template.html` (text, prices, dates, layout) or `src/agents.json` (agent list), then rebuild. Do not edit `index.html` directly, because a rebuild overwrites it.
@@ -16,7 +18,10 @@ npm run build
 
 If `webkrs` is somewhere else: `WEBKRS=/path/to/webkrs npm run build`
 
+## MOTAC serial number
+
+The current approval is **IU00631**. Do not use IU00437. The Jejak Kasih Haji slide and the Ramadhan slide and poster in `webkrs` still have the old number printed in the artwork; the page covers it with an IU00631 label.
+
 ## Confirm before launch
 
-- MOTAC serial number: some banners print IU00437, while the current site says IU00631. The page covers the old number with an IU00631 label.
 - Umrah 1449H: confirm that Umrah Bersama and New Season both run on all 17 listed dates.
