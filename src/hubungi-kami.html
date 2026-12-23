@@ -1,0 +1,36 @@
+<!-- ============ TAJUK ============ -->
+<section id="atas" class="relative border-b border-gold/45 overflow-hidden" style="background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='66' fill='none' stroke='%23c9a24b' stroke-opacity='.17'%3E%3Cpath d='M21 21h24v24H21z'/%3E%3Cpath d='M33 16 50 33 33 50 16 33z'/%3E%3Ccircle cx='33' cy='33' r='6'/%3E%3C/svg%3E&quot;),linear-gradient(#f6efe2,#fbf7ef)">
+  <div class="wrap py-10 lg:py-14">
+    <nav aria-label="Laluan" class="flex items-center gap-2 text-[13.5px]"><a href="index.html" class="font-semibold text-maroon hover:underline underline-offset-4 min-h-9 inline-flex items-center">Utama</a>__ic:chevron-right:size-3.5 text-gold__<span class="text-soft" aria-current="page">Hubungi Kami</span></nav>
+    <div class="grid lg:grid-cols-[1fr_448px] gap-8 lg:gap-12 items-end mt-5"><div><p class="kick !mb-4">Hubungi kami</p>
+      <h1 class="font-head font-bold text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.06] tracking-[-.025em] text-balance max-w-[640px]">Tanya dahulu, baru buat keputusan.</h1>
+      <p class="lede max-w-[600px]">Isi borang ringkas di bawah. Mesej anda dibuka di WhatsApp dan dihantar ke pejabat KRS yang sesuai dengan negeri anda.</p></div>
+      <div class="card !bg-white/90 !rounded-[22px] p-5"><a class="btn btn-wa w-full" data-wa="Salam KRS Travel, saya ingin bertanya.">__ic:wa__WhatsApp sekarang</a>
+        <ul class="mt-2.5 text-[15px] font-medium [&_a]:flex [&_a]:items-center [&_a]:gap-3 [&_a]:min-h-11 [&_a]:px-2 [&_a]:rounded-lg [&_a]:transition [&_a:hover]:bg-maroon/6 [&_a:hover]:text-maroon [&_svg]:size-[18px] [&_svg]:flex-none [&_svg]:text-maroon"><li><a href="mailto:krstravelhq@gmail.com">__ic:mail__krstravelhq@gmail.com</a></li><li><a href="tel:+6067613666">__ic:phone__Telefon 06-761 3666</a></li><li><a href="https://www.instagram.com/krstravelofficial" target="_blank" rel="noopener">__ic:ig__Instagram</a></li><li><a href="https://www.tiktok.com/@krstravelofficial" target="_blank" rel="noopener">__ic:tt__TikTok</a></li></ul></div></div>
+  </div></section>
+
+<!-- ============ BORANG ============ -->
+<section id="borang" class="py-12 lg:py-15"><div class="wrap grid lg:grid-cols-[1.5fr_1fr] gap-6 lg:gap-8 items-start">
+  <form id="form" novalidate class="rounded-[26px] bg-white border border-gold/40 p-5 sm:p-9 shadow-[0_40px_60px_-50px_rgba(74,3,7,.5)]"><p class="kick !mb-3">Borang pertanyaan</p><h2 class="text-[26px] sm:text-[30px] leading-tight tracking-[-.02em]">Apa yang boleh kami bantu?</h2>
+    <ol class="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-[13.5px] text-soft [&>li]:flex [&>li]:items-center [&>li]:gap-2 [&_i]:not-italic [&_i]:size-6 [&_i]:rounded-lg [&_i]:bg-maroon [&_i]:text-white [&_i]:text-[12.5px] [&_i]:font-bold [&_i]:grid [&_i]:place-items-center"><li><i>1</i>Isi butiran</li><li><i>2</i>Pejabat dipadankan</li><li><i>3</i>WhatsApp dibuka</li></ol>
+    <div class="grid sm:grid-cols-2 gap-x-4 gap-y-5 mt-7">
+      <div class="field"><label for="qName">Nama penuh</label><input id="qName" autocomplete="name" placeholder="Nama anda"></div>
+      <div class="field"><label for="qPhone">Nombor telefon</label><input id="qPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01x-xxx xxxx"></div>
+      <div class="field sm:col-span-2"><label for="qProg">Jenis pertanyaan</label><select id="qProg"></select></div>
+      <div class="field"><label for="qState">Negeri</label><select id="qState"></select></div>
+      <div class="field"><label for="qPax">Bilangan jemaah</label><select id="qPax"><option>Belum pasti</option><option>1 orang</option><option>2 orang</option><option>3 hingga 5 orang</option><option>6 hingga 15 orang</option><option>Rombongan, lebih 15 orang</option></select></div>
+      <div class="field sm:col-span-2"><label for="qMsg">Pesanan <span class="font-light text-soft">(pilihan)</span></label><textarea id="qMsg" rows="4" placeholder="Contoh: ingin berangkat bulan Jun bersama ibu bapa"></textarea></div>
+    </div>
+    <p class="mt-5 rounded-[14px] bg-sand/70 border border-gold/30 px-4 py-3 text-[14px] flex gap-3 items-start" aria-live="polite">__ic:map-pin:size-[18px] text-maroon flex-none mt-0.5__<span id="qTo"></span></p>
+    <p id="qErr" role="alert" class="text-maroon font-medium text-[14px] mt-3 empty:hidden"></p>
+    <div class="grid sm:grid-cols-2 gap-3 mt-5"><button type="button" id="qGeo" class="btn btn-g">__ic:locate-fixed__Guna lokasi saya</button><a id="qSend" role="button" class="btn btn-p">__ic:wa__Hantar melalui WhatsApp</a></div>
+    <p class="flex gap-2 items-center text-[13px] text-soft mt-4">__ic:shield-check:size-4 text-bronze flex-none__Anda boleh semak mesej di WhatsApp sebelum menghantar.</p></form>
+  <aside class="khatam rounded-[26px] text-white p-6 sm:p-8 shadow-[0_40px_60px_-45px_rgba(42,2,4,.8)]"><h2 class="text-[20px]">Pejabat &amp; WhatsApp</h2><ul id="aside" class="mt-5 [&>li]:py-5 [&>li:first-child]:pt-0 [&>li+li]:border-t [&>li+li]:border-goldlt/18"></ul><a href="#lokasi" class="inline-flex items-center gap-2 min-h-11 text-goldlt text-[14.5px] font-medium hover:text-white">Lihat semua pejabat __ic:arrow-right:size-4__</a></aside>
+</div></section>
+
+<!-- ============ LOKASI ============ -->
+<section id="lokasi" class="py-12 lg:pt-15 lg:pb-27"><div class="wrap">
+  <div class="flex flex-wrap items-end justify-between gap-5"><div><p class="kick !mb-4">Lokasi pejabat</p><h2 class="h2 max-w-[560px]">Cari pejabat KRS yang dekat.</h2><p class="lede !mt-3">Pilih pejabat untuk melihat lokasinya di peta.</p></div><p id="ofN" class="rounded-full border border-gold/45 bg-sand px-4 py-2 text-[13.5px] font-medium text-bronze"></p></div>
+  <div class="grid lg:grid-cols-[400px_1fr] gap-5 mt-8 items-start"><ul id="ofList" class="grid sm:grid-cols-2 lg:grid-cols-1 gap-2.5"></ul>
+    <div class="max-lg:order-first lg:sticky lg:top-[112px] rounded-[22px] overflow-hidden border border-gold/40 bg-white shadow-[0_40px_60px_-45px_rgba(74,3,7,.5)]"><div id="map" class="h-[320px] sm:h-[460px] bg-sand"></div><div class="px-5 py-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-1"><p class="text-[14.5px] text-soft">Dipaparkan: <b id="mapN" class="font-semibold text-ink"></b></p><a id="mapA" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-11 text-[14.5px] font-semibold text-maroon hover:underline underline-offset-4">Buka di Google Maps __ic:arrow-right:size-4__</a></div></div></div>
+</div></section>

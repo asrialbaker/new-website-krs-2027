@@ -74,7 +74,8 @@
   .sub b{@apply block px-4 pt-3 pb-1 text-[11px] font-bold tracking-[.08em] uppercase text-[#69727d]}
   .field label{@apply block text-[13px] font-medium mb-1.5}
   .field input,.field select{@apply w-full min-h-12 rounded-[14px] border border-gold/45 bg-white px-3.5 text-base text-ink}
-  .field input::placeholder{color:#8a7f80}
+  .field textarea{@apply w-full min-h-28 rounded-[14px] border border-gold/45 bg-white px-3.5 py-3 text-base text-ink block}
+  .field textarea::placeholder,.field input::placeholder{color:#8a7f80}
   .foot a{@apply transition hover:text-white}
   @media (max-width:639px){.ptab,.ptab tbody{display:block}.ptab thead{display:none}.ptab tbody tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px 8px;padding:12px 0}.ptab tbody tr:first-child{border-top:0}.ptab td{padding:0!important;border:0!important;text-align:left!important}.ptab td:first-child{grid-column:1/-1;font-size:14.5px}.ptab td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--color-bronze)}}
 }
@@ -104,7 +105,7 @@
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Info __ic:chevron-down__</button>
         <div class="sub"><a href="#daftar">Cara mendaftar</a><a href="#galeri">Galeri jemaah</a><a href="#faq">Soalan lazim</a><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a></div></div>
       <a class="navl" href="#ejen">Ejen KRS</a>
-      <a class="navl" href="#hubungi">Hubungi</a>
+      <a class="navl" href="hubungi-kami.html">Hubungi</a>
     </nav>
     <div class="flex gap-2.5">
       <button id="burger" class="xl:hidden size-12 rounded-xl border border-white/45 bg-black/25 grid place-items-center" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">__ic:menu:size-6__</button>
@@ -296,7 +297,7 @@
     <div><span class="inline-block bg-white rounded-xl px-3 py-2"><img data-i="logo" alt="KRS Travel" class="h-14 w-auto"></span><h2 class="text-white text-[18.9px] mt-5">KRS Travel Sdn Bhd</h2><p class="text-[12.5px] font-medium">477239-X, KPK/LKU 3590, PJH 22/1448H</p>
       <h3 class="mt-6">Maklumat hubungan</h3><p class="flex items-center gap-2 font-head font-bold text-[17.3px] text-[#e7dcc8]"><a class="inline-flex items-center gap-2 min-h-11" data-wa="Salam KRS Travel.">__ic:wa:size-5 text-goldlt__010-279 0458</a><button id="copy" class="size-11 grid place-items-center rounded-lg hover:bg-white/8 hover:text-white" aria-label="Salin nombor telefon">__ic:copy:size-4__</button><span id="copied" class="text-[12.5px] font-body font-normal" role="status"></span></p><p class="text-[13.4px]">Telefon <a href="tel:+6067613666">06-761 3666</a><br><a href="mailto:krstravelhq@gmail.com">krstravelhq@gmail.com</a></p></div>
     <div><h3>Pakej</h3><ul><li><a href="#jadual">Semua tarikh</a></li><li><a __UMRAH_LINK__>Umrah</a></li><li><a href="#pakej" data-prog="haji">Haji PJH 1448H</a></li><li><a href="#pakej" data-prog="pelancongan">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a></li><li><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a></li></ul></div>
-    <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#faq">Soalan lazim</a></li><li><a href="https://krstravel.com.my/ejen-krs" target="_blank" rel="noopener">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
+    <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#faq">Soalan lazim</a></li><li><a href="https://krstravel.com.my/ejen-krs" target="_blank" rel="noopener">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
     <div class="[&_svg]:size-4 [&_svg]:text-goldlt [&_svg]:mt-1 [&_svg]:flex-none [&>p]:flex [&>p]:gap-2 [&>p]:mb-4 [&>p]:text-[13px] [&_b]:block [&_b]:font-head [&_b]:text-[14.7px] [&_b]:text-[#eadcc0]"><h3>Kunjungi pejabat kami</h3><p>__ic:map-pin__<span><b>Ibu pejabat Seremban</b>No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban, Negeri Sembilan</span></p><p>__ic:map-pin__<span><b>Cawangan Ampang</b>Block C-11-1, Pusat Perdagangan, Jalan Dagang Besar, Taman Dagang, 68000 Ampang</span></p><p>__ic:map-pin__<span><b>Cawangan Kota Bharu</b>Lot No. 841, Seksyen 11, Jalan Tok Hakim, 15000 Kota Bharu</span></p></div>
   </div>
   <div class="wrap mt-10"><div class="border-t border-goldlt/20 pt-5 flex flex-wrap justify-between gap-3 text-[12.5px]"><p>© 2026 KRS Travel Sdn Bhd. Hak cipta terpelihara.</p><p class="text-goldlt font-head font-bold text-[15px]">Dari Hati Untuk Ilahi</p></div></div>

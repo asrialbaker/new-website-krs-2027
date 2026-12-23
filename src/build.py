@@ -1,6 +1,6 @@
 import re,json,base64,io,os,glob
 from PIL import Image,ImageOps
-R=os.path.join(os.environ.get('WEBKRS','../../webkrs'),'site-live/images/')
+R=os.path.join(os.environ.get('WEBKRS','../../webkrs' if os.path.isdir('../../webkrs') else '../../asrialbaker/webkrs'),'site-live/images/')
 def enc(f,w,h=None,q=74,alpha=False,crop=None):
     m=Image.open(R+f)
     m=m.convert('RGBA' if alpha else 'RGB')
@@ -23,7 +23,7 @@ for i,(f,n) in enumerate(L): I[f'l{i}']=enc(f'rakan/{f}.webp',300,q=85,alpha=Tru
 A=[]
 for a in json.load(open('agents.json',encoding='utf8')):
     f,n,s,w=a['foto'],a['nama'],a['negeri'],a['telefon'];k=f'e{len(A)}';I[k]=enc(f'ejen/{f}.webp',200,q=74);A.append(dict(i=k,n=n,s=s,w='6'+re.sub(r'\D','',w)))
-names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x'.split()
+names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x mail phone locate-fixed'.split()
 sp=''
 for n in names:
     s=open(f'node_modules/lucide-static/icons/{n}.svg').read();b=re.search(r'<svg[^>]*>(.*)</svg>',s,re.S)[1]
@@ -53,6 +53,7 @@ def lines(p,k=1):
 def page(name,src,script,title,search,imgs,nav,light=False):
     main=re.sub(r'\{\{part:(\w+)\}\}',lambda m:part(m[1]),open(src,encoding='utf8').read())
     s=open(script,encoding='utf8').read()
+    s=re.sub(r'\{\{file:([\w.-]+)\}\}',lambda m:open(m[1],encoding='utf8').read(),s)
     s=re.sub(r'\{\{js:(\w+)\}\}',lambda m:js(m[1]),s);s=re.sub(r'\{\{lines:(.+):(\d+)\}\}',lambda m:lines(m[1],int(m[2])),s);s=re.sub(r'\{\{line:(.+)\}\}',lambda m:lines(m[1]),s)
     pre=T[T.index('<script>\n{')+10:T.index('/* ---------- Data')]
     head=T[:T.index('<!-- ============ HEADER')];hd=part('HEADER').split('<main>')[0];ft=T[T.index('<!-- ============ FOOTER'):T.index('<script id="images"')]
@@ -75,6 +76,8 @@ for k,f in dict(d1='director-mohammad-yusoff-khalili',d2='director-ahmad-ridhwan
 for f in ('motac','pjh-1448h','pjh','pjh-1446h','iata','papuh','bumitra','mof','amal-1447h','usec-2022'): V['s-'+f]=enc(f'sijil/{f}.webp',900,q=66)
 for k,f in dict(n1='kosmo-ceo-mohammad-ssunaibari',n2='yt-bicara-pakej-umrah-haji',n3='yt-nlko-tv9',n4='kosmo-amal-program-umrah-glc',n5='yt-selamat-pagi-malaysia-tv1',n6='astroawani-konsortium-umrah',n7='utusan-krs-tanggung-80-mangsa-umrah',n8='yt-video-korporat-krs-travel-1447h').items(): V[k]=enc(f'media/{f}.webp',560,q=74)
 page('tentang-kami.html','tentang-kami.html','tentang-kami.js','Tentang KRS Travel','About page for KRS Travel, a Malaysian umrah and haji agency based in Seremban, in Bahasa Melayu. Company profile, vision and core values, history timeline, management team, licences and certificates to open, media coverage and branch offices with WhatsApp and map links.',V,'Tentang Kami',True)
+
+page('hubungi-kami.html','hubungi-kami.html','hubungi-kami.js','Hubungi KRS Travel','Contact page for KRS Travel in Bahasa Melayu. Send an enquiry form that opens WhatsApp to the matching office, call or email the Seremban head office, and pick from eight offices to see each one on a map.',{'logo':I['logo'],'hq':V['hq'],'swjp':enc('tentang/swjp-balikpapan.webp',900,q=76)},'Hubungi',True)
 
 if UMRAH:
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631
