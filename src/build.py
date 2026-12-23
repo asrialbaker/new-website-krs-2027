@@ -44,7 +44,7 @@ def write(name,h,imgs,agents):
     h=re.sub(r'__ic:([\w-]+?)(?::([^_]*?))?__',lambda m:f'<svg class="{m[2] or ""}" aria-hidden="true"><use href="#i-{m[1]}"/></svg>',h)
     h=h.replace('__HOT__',HOT).replace('__SPRITE__',sp).replace('__LOGOS__',json.dumps(LG)).replace('__AGENTS__',json.dumps(agents,ensure_ascii=False)).replace('__IMAGES__',json.dumps(imgs))
     open(OUT+name,'w',encoding='utf8').write(h);print(name,len(h)//1024,'KB')
-write('index.html',T,I,A)
+write('index.html',T,{k:v for k,v in I.items() if not re.match(r'e\d+$',k)},[])
 
 # ---------- Halaman lain: guna semula bahagian daripada template.html ----------
 def part(n): return re.search(r'<!-- =+ '+n+r' =+ -->.*?(?=<!-- =+ |</main>)',T,re.S)[0]
@@ -70,7 +70,7 @@ def page(name,src,script,title,search,imgs,nav,light=False):
         hd=re.sub(r'<header class="[^"]*" style="[^"]*">','<header class="hdw sticky top-0 z-50 bg-white text-ink shadow-[0_1px_0_rgba(201,162,75,.35),0_14px_30px_-26px_rgba(74,3,7,.5)]">',hd)
         hd=hd.replace('border-white/45 bg-black/25','border-gold/50 bg-cream').replace('bg-white/95 text-[#740b15]','bg-maroon text-white').replace('hover:bg-white hover:-translate-y-px','hover:bg-[#61070f] hover:-translate-y-px').replace('bg-white/95 rounded-xl px-2.5 py-1.5','rounded-xl py-1.5')
         head=head.replace('</head>','<style>html{scroll-padding-top:104px}</style>\n</head>')
-    write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script id="agents" type="application/json">[]</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,[])
+    write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,[])
 
 V={'logo':I['logo'],'hq':enc('tentang/krstravel-hq.webp',1100,q=78),'grp':enc('tentang/pejabat-krs-group.webp',900,q=78),'ceo':enc('tentang/ceo-hj-mohammad-ssunaibari.webp',520,q=84,alpha=True)}
 for k,f in dict(d1='director-mohammad-yusoff-khalili',d2='director-ahmad-ridhwan').items(): V[k]=enc(f'tentang/{f}.webp',260,crop=(.15,.14,.85,.84),q=82)
