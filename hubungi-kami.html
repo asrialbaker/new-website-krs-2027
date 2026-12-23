@@ -377,6 +377,9 @@
   .\!mb-4 {
     margin-bottom: calc(var(--spacing) * 4) !important;
   }
+  .mb-1 {
+    margin-bottom: calc(var(--spacing) * 1);
+  }
   .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
   }
@@ -433,9 +436,6 @@
   }
   .aspect-\[241\/277\] {
     aspect-ratio: 241/277;
-  }
-  .aspect-\[388\/691\] {
-    aspect-ratio: 388/691;
   }
   .aspect-\[1131\/1600\] {
     aspect-ratio: 1131/1600;
@@ -531,9 +531,6 @@
   }
   .h-\[3\.2\%\] {
     height: 3.2%;
-  }
-  .h-\[8\%\] {
-    height: 8%;
   }
   .h-\[62\%\] {
     height: 62%;
@@ -996,6 +993,12 @@
   .border-\[\#e7d9cb\] {
     border-color: #e7d9cb;
   }
+  .border-black\/10 {
+    border-color: color-mix(in srgb, #000 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-black) 10%, transparent);
+    }
+  }
   .border-gold {
     border-color: var(--color-gold);
   }
@@ -1142,6 +1145,9 @@
   }
   .bg-\[\#0e1c22\]\/50 {
     background-color: color-mix(in oklab, #0e1c22 50%, transparent);
+  }
+  .bg-\[\#0f0f0f\] {
+    background-color: #0f0f0f;
   }
   .bg-\[\#161e1e\]\/82 {
     background-color: color-mix(in oklab, #161e1e 82%, transparent);
@@ -1362,6 +1368,9 @@
   .px-1 {
     padding-inline: calc(var(--spacing) * 1);
   }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
   .px-2\.5 {
     padding-inline: calc(var(--spacing) * 2.5);
   }
@@ -1473,6 +1482,9 @@
   .pb-1\.5 {
     padding-bottom: calc(var(--spacing) * 1.5);
   }
+  .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
+  }
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
   }
@@ -1516,14 +1528,11 @@
   .\!text-\[30px\] {
     font-size: 30px !important;
   }
-  .text-\[8\.5px\] {
-    font-size: 8.5px;
-  }
   .text-\[8px\] {
     font-size: 8px;
   }
-  .text-\[9px\] {
-    font-size: 9px;
+  .text-\[9\.5px\] {
+    font-size: 9.5px;
   }
   .text-\[10\.5px\] {
     font-size: 10.5px;
@@ -1834,6 +1843,9 @@
   }
   .text-\[\#332127\] {
     color: #332127;
+  }
+  .text-\[\#c4001a\] {
+    color: #c4001a;
   }
   .text-\[\#cdbb9c\] {
     color: #cdbb9c;
@@ -2479,6 +2491,16 @@
       grid-column: span 2 / span 2;
     }
   }
+  .sm\:mt-2 {
+    @media (width >= 40rem) {
+      margin-top: calc(var(--spacing) * 2);
+    }
+  }
+  .sm\:mt-2\.5 {
+    @media (width >= 40rem) {
+      margin-top: calc(var(--spacing) * 2.5);
+    }
+  }
   .sm\:inline {
     @media (width >= 40rem) {
       display: inline;
@@ -2505,6 +2527,12 @@
     @media (width >= 40rem) {
       width: 42px;
       height: 42px;
+    }
+  }
+  .sm\:size-\[68px\] {
+    @media (width >= 40rem) {
+      width: 68px;
+      height: 68px;
     }
   }
   .sm\:h-4 {
@@ -2633,6 +2661,11 @@
       padding: calc(var(--spacing) * 10);
     }
   }
+  .sm\:px-3 {
+    @media (width >= 40rem) {
+      padding-inline: calc(var(--spacing) * 3);
+    }
+  }
   .sm\:px-5 {
     @media (width >= 40rem) {
       padding-inline: calc(var(--spacing) * 5);
@@ -2643,9 +2676,19 @@
       padding-inline: calc(var(--spacing) * 6);
     }
   }
+  .sm\:py-1\.5 {
+    @media (width >= 40rem) {
+      padding-block: calc(var(--spacing) * 1.5);
+    }
+  }
   .sm\:py-\[22px\] {
     @media (width >= 40rem) {
       padding-block: 22px;
+    }
+  }
+  .sm\:pt-5 {
+    @media (width >= 40rem) {
+      padding-top: calc(var(--spacing) * 5);
     }
   }
   .sm\:pt-7 {
@@ -2658,9 +2701,19 @@
       padding-right: calc(var(--spacing) * 5);
     }
   }
+  .sm\:pb-3 {
+    @media (width >= 40rem) {
+      padding-bottom: calc(var(--spacing) * 3);
+    }
+  }
   .sm\:pb-8 {
     @media (width >= 40rem) {
       padding-bottom: calc(var(--spacing) * 8);
+    }
+  }
+  .sm\:text-\[10\.5px\] {
+    @media (width >= 40rem) {
+      font-size: 10.5px;
     }
   }
   .sm\:text-\[10px\] {
@@ -2668,14 +2721,9 @@
       font-size: 10px;
     }
   }
-  .sm\:text-\[11\.5px\] {
+  .sm\:text-\[11px\] {
     @media (width >= 40rem) {
-      font-size: 11.5px;
-    }
-  }
-  .sm\:text-\[12px\] {
-    @media (width >= 40rem) {
-      font-size: 12px;
+      font-size: 11px;
     }
   }
   .sm\:text-\[13px\] {
