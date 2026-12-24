@@ -422,14 +422,14 @@
   .inline-flex {
     display: inline-flex;
   }
-  .aspect-\[3\/4\] {
-    aspect-ratio: 3/4;
-  }
   .aspect-\[4\/3\] {
     aspect-ratio: 4/3;
   }
   .aspect-\[4\/5\] {
     aspect-ratio: 4/5;
+  }
+  .aspect-\[9\/16\] {
+    aspect-ratio: 9/16;
   }
   .aspect-\[9\/18\.6\] {
     aspect-ratio: 9/18.6;
@@ -491,6 +491,10 @@
     width: calc(var(--spacing) * 6);
     height: calc(var(--spacing) * 6);
   }
+  .size-7 {
+    width: calc(var(--spacing) * 7);
+    height: calc(var(--spacing) * 7);
+  }
   .size-8 {
     width: calc(var(--spacing) * 8);
     height: calc(var(--spacing) * 8);
@@ -514,6 +518,10 @@
   .size-14 {
     width: calc(var(--spacing) * 14);
     height: calc(var(--spacing) * 14);
+  }
+  .size-16 {
+    width: calc(var(--spacing) * 16);
+    height: calc(var(--spacing) * 16);
   }
   .size-\[18px\] {
     width: 18px;
@@ -642,9 +650,6 @@
   .w-\[74px\] {
     width: 74px;
   }
-  .w-\[96px\] {
-    width: 96px;
-  }
   .w-\[150px\] {
     width: 150px;
   }
@@ -680,6 +685,9 @@
   }
   .max-w-\[330px\] {
     max-width: 330px;
+  }
+  .max-w-\[420px\] {
+    max-width: 420px;
   }
   .max-w-\[440px\] {
     max-width: 440px;
@@ -836,6 +844,9 @@
   .justify-center {
     justify-content: center;
   }
+  .justify-items-center {
+    justify-items: center;
+  }
   .gap-0\.5 {
     gap: calc(var(--spacing) * 0.5);
   }
@@ -958,6 +969,9 @@
   }
   .rounded-\[14px\] {
     border-radius: 14px;
+  }
+  .rounded-\[16px\] {
+    border-radius: 16px;
   }
   .rounded-\[18px\] {
     border-radius: 18px;
@@ -1527,6 +1541,9 @@
   .pt-3 {
     padding-top: calc(var(--spacing) * 3);
   }
+  .pt-3\.5 {
+    padding-top: calc(var(--spacing) * 3.5);
+  }
   .pt-5 {
     padding-top: calc(var(--spacing) * 5);
   }
@@ -1999,6 +2016,9 @@
   }
   .underline-offset-4 {
     text-underline-offset: 4px;
+  }
+  .opacity-60 {
+    opacity: 60%;
   }
   .mix-blend-multiply {
     mix-blend-mode: multiply;
@@ -2871,6 +2891,11 @@
       width: 178px;
     }
   }
+  .sm\:w-\[190px\] {
+    @media (width >= 40rem) {
+      width: 190px;
+    }
+  }
   .sm\:w-full {
     @media (width >= 40rem) {
       width: 100%;
@@ -2916,6 +2941,11 @@
       gap: calc(var(--spacing) * 5);
     }
   }
+  .sm\:gap-7 {
+    @media (width >= 40rem) {
+      gap: calc(var(--spacing) * 7);
+    }
+  }
   .sm\:rounded-\[34px\] {
     @media (width >= 40rem) {
       border-radius: 34px;
@@ -2945,6 +2975,11 @@
   .sm\:p-3\.5 {
     @media (width >= 40rem) {
       padding: calc(var(--spacing) * 3.5);
+    }
+  }
+  .sm\:p-5 {
+    @media (width >= 40rem) {
+      padding: calc(var(--spacing) * 5);
     }
   }
   .sm\:p-6 {
@@ -3241,11 +3276,6 @@
       grid-template-columns: 1.15fr 1fr;
     }
   }
-  .lg\:grid-cols-\[1\.25fr_1fr\] {
-    @media (width >= 64rem) {
-      grid-template-columns: 1.25fr 1fr;
-    }
-  }
   .lg\:grid-cols-\[1\.35fr_1fr\] {
     @media (width >= 64rem) {
       grid-template-columns: 1.35fr 1fr;
@@ -3259,6 +3289,11 @@
   .lg\:grid-cols-\[1fr_400px\] {
     @media (width >= 64rem) {
       grid-template-columns: 1fr 400px;
+    }
+  }
+  .lg\:grid-cols-\[1fr_420px\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 420px;
     }
   }
   .lg\:grid-cols-\[1fr_440px\] {
@@ -5788,10 +5823,10 @@
 <section id="biometrik" class="py-12 lg:py-15 sandy"><div class="wrap"><p class="kick !mb-3">Biometrik visa umrah</p><h2 class="h2 !text-[30px] lg:!text-[36px] md:whitespace-nowrap">Muat turun aplikasi Saudi Visa Bio.</h2><p class="lede !mt-3 !max-w-[720px]">Pasang aplikasi rasmi Kementerian Luar Negeri Arab Saudi sebelum menyerahkan dokumen, supaya pendaftaran biometrik siap lebih awal.</p>
   <div class="grid md:grid-cols-2 gap-5 mt-7"><article class="card !rounded-[24px] !bg-white/90 p-5 sm:p-6 flex max-sm:flex-col gap-5 sm:items-center"><img data-i="qr1" alt="Kod QR Saudi Visa Bio di App Store" class="size-[150px] flex-none rounded-[12px] border border-gold/30"><div><h3 class="text-[19px]">iPhone dan iPad</h3><p class="text-[14.5px] leading-[1.6] text-soft mt-1">Memerlukan iOS 13.0 ke atas. Buka aplikasi Kamera, halakan pada kod QR dan tekan pautan yang muncul.</p><a class="btn btn-sm btn-p mt-4" href="https://apps.apple.com/my/app/saudi-visa-bio/id1530028975" target="_blank" rel="noopener">Buka App Store</a></div></article>
   <article class="card !rounded-[24px] !bg-white/90 p-5 sm:p-6 flex max-sm:flex-col gap-5 sm:items-center"><img data-i="qr2" alt="Kod QR Saudi Visa Bio di Google Play" class="size-[150px] flex-none rounded-[12px] border border-gold/30"><div><h3 class="text-[19px]">Telefon Android</h3><p class="text-[14.5px] leading-[1.6] text-soft mt-1">Memerlukan Android 6.0 ke atas. Buka aplikasi Kamera atau Google Lens, halakan pada kod QR dan tekan pautan yang muncul.</p><a class="btn btn-sm btn-p mt-4" href="https://play.google.com/store/apps/details?id=sa.gov.mofa.saudivisabio" target="_blank" rel="noopener">Buka Google Play</a></div></article></div>
-  <article class="card !rounded-[24px] !bg-white/90 mt-5 p-5 sm:p-8 grid lg:grid-cols-[1.25fr_1fr] gap-8 lg:gap-12 items-start"><div><h3 class="text-[21px]">Langkah permohonan visa umrah (biometrik)</h3>
+  <article class="card !rounded-[24px] !bg-white/90 mt-5 p-5 sm:p-8 grid lg:grid-cols-[1fr_420px] gap-8 lg:gap-12 items-center"><div><h3 class="text-[21px]">Langkah permohonan visa umrah (biometrik)</h3>
     <ol id="bio" class="grid mt-6"></ol><a class="btn btn-wa mt-6" data-wa="Salam KRS Travel, saya perlukan bantuan pendaftaran biometrik Saudi Visa Bio."><svg class="" aria-hidden="true"><use href="#i-wa"/></svg>Minta bantuan biometrik</a></div>
-    <div class="grid gap-5 lg:sticky lg:top-[112px]"><button data-z="bioP" data-t="Poster panduan biometrik" class="group text-left rounded-[18px] border border-gold/35 bg-white p-3 transition hover:-translate-y-1 hover:shadow-xl"><img data-i="bioP" alt="Poster panduan biometrik visa umrah: imbasan pasport, tangkap muka dan imbasan cap jari" class="w-full rounded-[10px]"><b class="block font-head text-[16.5px] mt-3 px-1 group-hover:text-maroon">Poster panduan biometrik</b><span class="block text-[14px] leading-[1.55] text-soft px-1 pb-1 mt-1">Tiga langkah dalam satu muka surat, sesuai dicetak atau dikongsi kepada jemaah rombongan. Tekan untuk besarkan.</span></button>
-    <a href="https://www.tiktok.com/@krstravelofficial/video/7683008158234594567" target="_blank" rel="noopener" class="group khatam rounded-[18px] text-white p-3 flex gap-4 items-center transition hover:-translate-y-1"><span class="relative flex-none w-[96px]"><img data-i="tt" alt="" class="w-full aspect-[3/4] object-cover rounded-[10px]"><span class="absolute inset-0 grid place-items-center"><span class="size-10 rounded-full bg-white text-maroon grid place-items-center"><svg class="size-5" aria-hidden="true"><use href="#i-play"/></svg></span></span></span><span class="pr-2"><span class="flex items-center gap-1.5 text-[13px] text-goldlt"><svg class="size-4" aria-hidden="true"><use href="#i-tt"/></svg>@krstravelofficial</span><b class="block font-head text-[16.5px] leading-snug mt-1 group-hover:text-goldlt">Tonton video panduan Saudi Visa Bio</b><span class="block text-[13.5px] leading-[1.5] text-[#d9c9ae] mt-1">Permohonan biometrik langkah demi langkah.</span></span></a></div></article>
+    <figure class="khatam rounded-[24px] p-3 text-white w-full max-w-[420px] mx-auto lg:mr-0 shadow-[0_40px_60px_-40px_rgba(42,2,4,.8)]"><div id="yt" class="relative aspect-[9/16] rounded-[16px] overflow-hidden bg-black"></div><figcaption class="px-2 pt-3.5 pb-2"><span class="flex items-center gap-1.5 text-[13.5px] text-goldlt"><svg class="size-[18px]" aria-hidden="true"><use href="#i-yt"/></svg>KRS Travel, 3 minit</span><b class="block font-head text-[18px] leading-snug mt-1">Tonton panduan permohonan biometrik</b></figcaption></figure></article>
+  <article class="card !rounded-[24px] !bg-white/90 mt-5 p-4 sm:p-5 flex max-sm:flex-col gap-5 sm:gap-7 sm:items-center"><button data-z="bioP" data-t="Poster panduan biometrik" aria-label="Besarkan poster panduan biometrik" class="flex-none w-full sm:w-[190px] rounded-[14px] border border-gold/35 overflow-hidden transition hover:-translate-y-1 hover:shadow-xl"><img data-i="bioP" alt="Poster panduan biometrik visa umrah: imbasan pasport, tangkap muka dan imbasan cap jari" class="block w-full"></button><div><h3 class="text-[20px]">Poster panduan biometrik</h3><p class="text-[15px] leading-[1.65] text-soft mt-1.5 max-w-[56ch]">Tiga langkah pendaftaran biometrik dalam satu muka surat, sesuai dicetak atau dikongsi kepada jemaah rombongan.</p><button data-z="bioP" data-t="Poster panduan biometrik" class="btn btn-sm btn-g mt-4">Besarkan poster</button></div></article>
 </div></section>
 
 <!-- ============ ASEAN ============ -->
@@ -5888,7 +5923,10 @@ $('#ps').innerHTML=[['luggage','Serah dokumen','Hantar salinan pasport, gambar d
 const B=['Muat turun dan pasang aplikasi <b>Saudi Visa Bio</b> melalui Google Play atau App Store.','Buka aplikasi, masukkan alamat e-mel anda dan buat pengesahan melalui e-mel yang diterima.','Pilih jenis visa <b>Umrah</b> dan tetapkan kedutaan pengeluaran visa, contohnya Kuala Lumpur, Malaysia.','Imbas halaman biodata pasport menggunakan kamera telefon.','Letakkan telefon pada muka hadapan pasport untuk pengesahan cip NFC, jika telefon menyokongnya.','Ambil gambar muka dengan latar belakang cerah atau putih mengikut panduan aplikasi, sehingga bulatan imbasan bertukar hijau.','Lakukan imbasan cap jari bagi kedua-dua belah tangan mengikut arahan paparan.','Semak butiran maklumat anda dan tekan hantar.','Simpan atau tangkap layar e-mel pengesahan <b>“application submitted successfully”</b> dan serahkan kepada agensi umrah anda.'];
 $('#bio').innerHTML=B.map((t,i)=>`<li class="relative pl-12 ${i<B.length-1?'pb-6 before:absolute before:left-[15px] before:top-9 before:bottom-1 before:w-0.5 before:bg-gold/40':''}"><span class="absolute left-0 top-0 size-8 rounded-full bg-maroon text-white font-head font-bold text-[14px] grid place-items-center">${i+1}</span><p class="text-[15.5px] leading-[1.65] text-soft pt-0.5 [&_b]:font-semibold [&_b]:text-ink">${t}</p></li>`).join('');
 $('#as').innerHTML=['Malaysia','Singapura','Indonesia','Brunei','Thailand','Kemboja','Filipina'].map(n=>`<li>${n}</li>`).join('');
-const dg=$('#zoom');$$('[data-z]').forEach(b=>b.onclick=()=>{$('#zT').textContent=b.dataset.t;$('#zI').src=IMG[b.dataset.z];$('#zI').alt=$('img',b).alt;dg.showModal();dg.scrollTop=0});$('#zX').onclick=()=>dg.close();dg.onclick=e=>{if(e.target===dg)dg.close()};
+/* Pemain YouTube. Pratonton Claude menyekat pemain, jadi pautan dipaparkan di sana */
+const VID='F2m5jZxjFUA',ytL=()=>{$('#yt').innerHTML=`<a href="https://www.youtube.com/watch?v=${VID}" target="_blank" rel="noopener" class="absolute inset-0 grid place-items-center text-center"><img data-i="tt" alt="" class="absolute inset-0 size-full object-cover opacity-60"><span class="relative grid justify-items-center gap-3 font-semibold"><span class="size-16 rounded-full bg-white text-maroon grid place-items-center">${ic('play','size-7')}</span>Tonton di YouTube</span></a>`;paint($('#yt'))};
+if(/claude/.test(location.hostname))ytL();else{$('#yt').innerHTML=`<iframe class="absolute inset-0 size-full border-0" src="https://www.youtube-nocookie.com/embed/${VID}?start=2&rel=0&playsinline=1&hl=ms" title="Panduan permohonan biometrik untuk visa umrah" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;document.addEventListener('securitypolicyviolation',e=>{if(/frame|child/.test(e.effectiveDirective))ytL()})}
+const dg=$('#zoom');$$('[data-z]').forEach(b=>b.onclick=()=>{$('#zT').textContent=b.dataset.t;$('#zI').src=IMG[b.dataset.z];$('#zI').alt=$(`img[data-i=${b.dataset.z}]`).alt;dg.showModal();dg.scrollTop=0});$('#zX').onclick=()=>dg.close();dg.onclick=e=>{if(e.target===dg)dg.close()};
 /* ---------- Menu ---------- */
 $('#navKind').innerHTML=KINDS.slice(1).map(([k,l])=>`<a href="#jadual" data-kind="${k}">${l}</a>`).join('');
 $('#navMonth').innerHTML=MON.map(m=>`<a href="#jadual" data-mon="${m}">${ms(m)}</a>`).join('');
