@@ -1,7 +1,7 @@
 import re,base64,subprocess
 import os
 OUT=os.environ.get('OUT','..')+'/'
-PAGES=[p for p in ('index.html','tentang-kami.html','hubungi-kami.html','haji.html','umrah.html') if os.path.exists(OUT+p)]
+PAGES=[p for p in ('index.html','tentang-kami.html','hubungi-kami.html','haji.html','visa.html','umrah.html') if os.path.exists(OUT+p)]
 t=open('template.html',encoding='utf8').read()
 m=re.search(r'<style type="text/tailwindcss">(.*?)</style>',t,re.S)
 open('scan.html','w').write(re.sub(r'base64,[^"]*','',''.join(open(OUT+p,encoding='utf8').read() for p in PAGES)))

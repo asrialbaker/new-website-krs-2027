@@ -72,6 +72,8 @@ def page(name,src,script,title,search,imgs,nav,light=False):
         head=head.replace('</head>','<style>html{scroll-padding-top:104px}</style>\n</head>')
     if name=='haji.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295" class="fixed').replace('Tanya pakej umrah','Tanya pakej haji')
+    if name=='visa.html':
+        ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin bertanya tentang urusan visa." class="fixed').replace('Tanya pakej umrah','Tanya urusan visa').replace('Tanya pakej di WhatsApp','Tanya urusan visa di WhatsApp')
     write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,[])
 
 V={'logo':I['logo'],'hq':enc('tentang/krstravel-hq.webp',1100,q=78),'grp':enc('tentang/pejabat-krs-group.webp',900,q=78),'ceo':enc('tentang/ceo-hj-mohammad-ssunaibari.webp',520,q=84,alpha=True)}
@@ -87,6 +89,13 @@ Hj={'logo':I['logo'],'arafah':enc('haji/istimewa-1448-masyair.webp',900,q=78),'c
 for k,f in dict(mt1='makkah-tower-8',mt2='makkah-tower-9',mt3='makkah-tower-10',mv1='movenpick-hajar-tower-1',mv2='movenpick-hajar-tower-2',mv3='movenpick-hajar-tower-3',mh1='makkah-hotel-1',mh2='makkah-hotel-2',mh3='makkah-hotel-3',gm1='grand-millennium-al-haram-1',gm2='grand-millennium-al-haram-2',gm3='grand-millennium-al-haram-3',ds1='dar-al-salah-1',ds2='dar-al-salah-2').items(): Hj[k]=enc(f'hotel/{f}.webp',800,540,q=74)
 for k,f in dict(k1='kursus',k2='pembimbing',k3='kelengkapan',k4='ziarah',k5='kuliah').items(): Hj[k]=enc(f'haji/istimewa-1448-{f}.webp',1000 if k=='k1' else 700,q=76)
 page('haji.html','haji.html','haji.js','Pakej haji KRS Travel 1448H','Haji packages page for KRS Travel in Bahasa Melayu. Compare the Rotab, Ajwa and Ajwa Gold packages, switch room size to see each price, browse hotel photos, follow the haji journey day by day, read registration and cancellation terms, view the licence and message the haji unit on WhatsApp.',Hj,'Haji',True)
+
+def qr(f):  # kod QR: satukan petak SVG menjadi satu laluan
+    s=open(R+f'qr/{f}.svg').read();n=int(re.search(r'viewBox="0 0 (\d+)',s)[1])
+    d=''.join(f'M{int(x)+1} {int(y)+1}h1v1h-1z' for x,y in re.findall(r'<rect x="(\d+)" y="(\d+)" width="1" height="1"',s))
+    return 'data:image/svg+xml;base64,'+base64.b64encode(f'<svg xmlns="http://www.w3.org/2000/svg" width="350" height="350" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h{n}v{n}H0z"/><path fill="#0e1c22" d="{d}"/></svg>'.encode()).decode()
+Vi={'logo':I['logo'],'hero':enc('visa/visa-hero.webp',1100,q=78),'bioP':enc('visa/panduan-biometrik-visa-umrah.webp',1000,q=78),'asP':enc('visa/visa-umrah-7-asean-1448h.webp',1100,q=78),'tt':enc('galeri/tiktok-panduan-visa-umrah-pengimbasan.webp',300,q=76),'qr1':qr('saudi-visa-bio-app-store'),'qr2':qr('saudi-visa-bio-google-play')}
+page('visa.html','visa.html','visa.js','Urusan visa KRS Travel','Visa services page for KRS Travel in Bahasa Melayu. Umrah, tourist and business visas, the document checklist, common reasons for rejection, a four step application process, Saudi Visa Bio download codes with a biometric guide, and umrah visas for seven ASEAN countries, with WhatsApp contact.',Vi,'Info',True)
 
 if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631
