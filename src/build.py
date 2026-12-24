@@ -38,7 +38,7 @@ own=dict(
 for n,b in own.items(): sp+=f'<symbol id="i-{n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{b}</symbol>'
 T=open('template.html',encoding='utf8').read();HOT=open('hot.js').read()
 # UMRAH=1 memasukkan halaman Umrah (ditangguhkan); OUT menukar folder hasil
-UMRAH=os.environ.get('UMRAH')=='1' and os.path.exists('umrah.html');OUT=os.environ.get('OUT','..')+'/'
+UMRAH=os.environ.get('UMRAH')=='1';OUT=os.environ.get('OUT','..')+'/'
 def write(name,h,imgs,agents):
     h=h.replace('__UMRAH_LINK__','href="umrah.html"' if UMRAH else 'href="#pakej" data-prog="umrah"' if name=='index.html' else 'href="index.html#umrah"').replace('__UMRAH__','true' if UMRAH else 'false')
     h=re.sub(r'__ic:([\w-]+?)(?::([^_]*?))?__',lambda m:f'<svg class="{m[2] or ""}" aria-hidden="true"><use href="#i-{m[1]}"/></svg>',h)
@@ -70,6 +70,8 @@ def page(name,src,script,title,search,imgs,nav,light=False):
         hd=re.sub(r'<header class="[^"]*" style="[^"]*">','<header class="hdw sticky top-0 z-50 bg-white text-ink shadow-[0_1px_0_rgba(201,162,75,.35),0_14px_30px_-26px_rgba(74,3,7,.5)]">',hd)
         hd=hd.replace('border-white/45 bg-black/25','border-gold/50 bg-cream').replace('bg-white/95 text-[#740b15]','bg-maroon text-white').replace('hover:bg-white hover:-translate-y-px','hover:bg-[#61070f] hover:-translate-y-px').replace('bg-white/95 rounded-xl px-2.5 py-1.5','rounded-xl py-1.5')
         head=head.replace('</head>','<style>html{scroll-padding-top:104px}</style>\n</head>')
+    if name=='haji.html':
+        ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295" class="fixed').replace('Tanya pakej umrah','Tanya pakej haji')
     write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,[])
 
 V={'logo':I['logo'],'hq':enc('tentang/krstravel-hq.webp',1100,q=78),'grp':enc('tentang/pejabat-krs-group.webp',900,q=78),'ceo':enc('tentang/ceo-hj-mohammad-ssunaibari.webp',520,q=84,alpha=True)}
@@ -80,7 +82,13 @@ page('tentang-kami.html','tentang-kami.html','tentang-kami.js','Tentang KRS Trav
 
 page('hubungi-kami.html','hubungi-kami.html','hubungi-kami.js','Hubungi KRS Travel','Contact page for KRS Travel in Bahasa Melayu. Send an enquiry form that opens WhatsApp to the matching office, call or email the Seremban head office, and pick from eight offices to see each one on a map.',{'logo':I['logo'],'hq':V['hq'],'swjp':enc('tentang/swjp-balikpapan.webp',900,q=76)},'Hubungi',True)
 
-if UMRAH:
+Hj={'logo':I['logo'],'hero':enc('haji/hero-haji-1447.webp',1200,900,q=80),'arafah':enc('haji/istimewa-1448-masyair.webp',900,q=78),'cert':enc('sijil/pjh-1448h.webp',1000,q=74),'majlis':enc('haji/lesen-1448-majlis-3.png',1100,q=78),
+ 'u1':enc('haji/pembimbing-shuhadak-mahmud-potret.webp',432,q=82,alpha=True),'u2':enc('haji/pembimbing-abu-huzaifa-potret.webp',432,q=82,alpha=True)}
+for k,f in dict(mt1='makkah-tower-8',mt2='makkah-tower-9',mt3='makkah-tower-10',mv1='movenpick-hajar-tower-1',mv2='movenpick-hajar-tower-2',mv3='movenpick-hajar-tower-3',mh1='makkah-hotel-1',mh2='makkah-hotel-2',mh3='makkah-hotel-3',gm1='grand-millennium-al-haram-1',gm2='grand-millennium-al-haram-2',gm3='grand-millennium-al-haram-3',ds1='dar-al-salah-1',ds2='dar-al-salah-2').items(): Hj[k]=enc(f'hotel/{f}.webp',800,540,q=74)
+for k,f in dict(k1='kursus',k2='pembimbing',k3='kelengkapan',k4='ziarah',k5='kuliah').items(): Hj[k]=enc(f'haji/istimewa-1448-{f}.webp',1000 if k=='k1' else 700,q=76)
+page('haji.html','haji.html','haji.js','Pakej haji KRS Travel 1448H','Haji packages page for KRS Travel in Bahasa Melayu. Compare the Rotab, Ajwa and Ajwa Gold packages, switch room size to see each price, browse hotel photos, follow the haji journey day by day, read registration and cancellation terms, view the licence and message the haji unit on WhatsApp.',Hj,'Haji',True)
+
+if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631
     from PIL import ImageDraw,ImageFont
     def poster(f,box=None,fill=None):
