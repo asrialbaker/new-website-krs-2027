@@ -230,6 +230,9 @@
   .top-0 {
     top: calc(var(--spacing) * 0);
   }
+  .top-1 {
+    top: calc(var(--spacing) * 1);
+  }
   .top-1\/2 {
     top: calc(1/2 * 100%);
   }
@@ -254,6 +257,9 @@
   .right-0 {
     right: calc(var(--spacing) * 0);
   }
+  .right-2\.5 {
+    right: calc(var(--spacing) * 2.5);
+  }
   .right-4 {
     right: calc(var(--spacing) * 4);
   }
@@ -265,6 +271,9 @@
   }
   .bottom-0\.5 {
     bottom: calc(var(--spacing) * 0.5);
+  }
+  .bottom-2\.5 {
+    bottom: calc(var(--spacing) * 2.5);
   }
   .bottom-4 {
     bottom: calc(var(--spacing) * 4);
@@ -380,6 +389,9 @@
   .mb-5 {
     margin-bottom: calc(var(--spacing) * 5);
   }
+  .mb-6 {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
   .ml-1\.5 {
     margin-left: calc(var(--spacing) * 1.5);
   }
@@ -427,6 +439,9 @@
   }
   .aspect-\[16\/10\] {
     aspect-ratio: 16/10;
+  }
+  .aspect-\[16\/11\] {
+    aspect-ratio: 16/11;
   }
   .aspect-\[241\/277\] {
     aspect-ratio: 241/277;
@@ -511,6 +526,9 @@
   .h-1\.5 {
     height: calc(var(--spacing) * 1.5);
   }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
   .h-3 {
     height: calc(var(--spacing) * 3);
   }
@@ -552,6 +570,9 @@
   }
   .max-h-\[340px\] {
     max-height: 340px;
+  }
+  .min-h-0 {
+    min-height: calc(var(--spacing) * 0);
   }
   .min-h-9 {
     min-height: calc(var(--spacing) * 9);
@@ -607,6 +628,9 @@
   .w-\[72\%\] {
     width: 72%;
   }
+  .w-\[74px\] {
+    width: 74px;
+  }
   .w-\[150px\] {
     width: 150px;
   }
@@ -624,6 +648,18 @@
   }
   .w-max {
     width: max-content;
+  }
+  .max-w-\[56ch\] {
+    max-width: 56ch;
+  }
+  .max-w-\[62ch\] {
+    max-width: 62ch;
+  }
+  .max-w-\[80ch\] {
+    max-width: 80ch;
+  }
+  .max-w-\[320px\] {
+    max-width: 320px;
   }
   .max-w-\[440px\] {
     max-width: 440px;
@@ -691,6 +727,9 @@
   .flex-none {
     flex: none;
   }
+  .grow {
+    flex-grow: 1;
+  }
   .origin-left {
     transform-origin: left;
   }
@@ -755,6 +794,9 @@
   }
   .content-start {
     align-content: flex-start;
+  }
+  .items-baseline {
+    align-items: baseline;
   }
   .items-center {
     align-items: center;
@@ -828,6 +870,9 @@
   .gap-x-5 {
     column-gap: calc(var(--spacing) * 5);
   }
+  .gap-x-6 {
+    column-gap: calc(var(--spacing) * 6);
+  }
   .gap-y-0\.5 {
     row-gap: calc(var(--spacing) * 0.5);
   }
@@ -885,6 +930,9 @@
   .rounded-\[10px\] {
     border-radius: 10px;
   }
+  .rounded-\[12px\] {
+    border-radius: 12px;
+  }
   .rounded-\[14px\] {
     border-radius: 14px;
   }
@@ -922,8 +970,14 @@
   .rounded-tr-\[56px\] {
     border-top-right-radius: 56px;
   }
+  .rounded-tr-\[84px\] {
+    border-top-right-radius: 84px;
+  }
   .rounded-bl-\[56px\] {
     border-bottom-left-radius: 56px;
+  }
+  .rounded-bl-\[84px\] {
+    border-bottom-left-radius: 84px;
   }
   .border {
     border-style: var(--tw-border-style);
@@ -936,6 +990,10 @@
   .border-2 {
     border-style: var(--tw-border-style);
     border-width: 2px;
+  }
+  .border-4 {
+    border-style: var(--tw-border-style);
+    border-width: 4px;
   }
   .border-\[5px\] {
     border-style: var(--tw-border-style);
@@ -971,6 +1029,9 @@
   }
   .border-\[\#e7d9cb\] {
     border-color: #e7d9cb;
+  }
+  .border-\[\#ecd9a9\] {
+    border-color: #ecd9a9;
   }
   .border-black\/10 {
     border-color: color-mix(in srgb, #000 10%, transparent);
@@ -1068,6 +1129,12 @@
       border-color: color-mix(in oklab, var(--color-white) 35%, transparent);
     }
   }
+  .border-white\/40 {
+    border-color: color-mix(in srgb, #fff 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 40%, transparent);
+    }
+  }
   .border-white\/45 {
     border-color: color-mix(in srgb, #fff 45%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1078,6 +1145,12 @@
     border-color: color-mix(in srgb, #fff 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-white) 60%, transparent);
+    }
+  }
+  .border-white\/70 {
+    border-color: color-mix(in srgb, #fff 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 70%, transparent);
     }
   }
   .border-white\/95 {
@@ -1245,6 +1318,12 @@
   .bg-white {
     background-color: var(--color-white);
   }
+  .bg-white\/10 {
+    background-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
   .bg-white\/60 {
     background-color: color-mix(in srgb, #fff 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1293,8 +1372,8 @@
   .object-\[50\%_25\%\] {
     object-position: 50% 25%;
   }
-  .object-\[50\%_40\%\] {
-    object-position: 50% 40%;
+  .object-\[82\%_100\%\] {
+    object-position: 82% 100%;
   }
   .object-bottom {
     object-position: bottom;
@@ -1458,11 +1537,17 @@
   .pb-5 {
     padding-bottom: calc(var(--spacing) * 5);
   }
+  .pb-7 {
+    padding-bottom: calc(var(--spacing) * 7);
+  }
   .pb-8 {
     padding-bottom: calc(var(--spacing) * 8);
   }
   .pb-10 {
     padding-bottom: calc(var(--spacing) * 10);
+  }
+  .pb-14 {
+    padding-bottom: calc(var(--spacing) * 14);
   }
   .pb-18 {
     padding-bottom: calc(var(--spacing) * 18);
@@ -1472,6 +1557,9 @@
   }
   .pl-5 {
     padding-left: calc(var(--spacing) * 5);
+  }
+  .pl-10 {
+    padding-left: calc(var(--spacing) * 10);
   }
   .text-center {
     text-align: center;
@@ -1615,6 +1703,9 @@
   .text-\[24px\] {
     font-size: 24px;
   }
+  .text-\[25px\] {
+    font-size: 25px;
+  }
   .text-\[26px\] {
     font-size: 26px;
   }
@@ -1739,6 +1830,10 @@
     --tw-tracking: -.02em;
     letter-spacing: -.02em;
   }
+  .tracking-\[-\.03em\] {
+    --tw-tracking: -.03em;
+    letter-spacing: -.03em;
+  }
   .tracking-\[-\.022em\] {
     --tw-tracking: -.022em;
     letter-spacing: -.022em;
@@ -1812,6 +1907,9 @@
   }
   .text-\[\#d9c9ae\] {
     color: #d9c9ae;
+  }
+  .text-\[\#e6d9c2\] {
+    color: #e6d9c2;
   }
   .text-\[\#e7dcc8\] {
     color: #e7dcc8;
@@ -1887,6 +1985,14 @@
   }
   .shadow-\[0_40px_60px_-25px_rgba\(42\,2\,4\,\.55\)\] {
     --tw-shadow: 0 40px 60px -25px var(--tw-shadow-color, rgba(42,2,4,.55));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_40px_60px_-40px_rgba\(42\,2\,4\,\.8\)\] {
+    --tw-shadow: 0 40px 60px -40px var(--tw-shadow-color, rgba(42,2,4,.8));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_40px_60px_-40px_rgba\(74\,3\,7\,\.7\)\] {
+    --tw-shadow: 0 40px 60px -40px var(--tw-shadow-color, rgba(74,3,7,.7));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-\[0_40px_60px_-45px_rgba\(42\,2\,4\,\.8\)\] {
@@ -2055,16 +2161,49 @@
       top: calc(1/2 * 100%);
     }
   }
+  .before\:top-6 {
+    &::before {
+      content: var(--tw-content);
+      top: calc(var(--spacing) * 6);
+    }
+  }
+  .before\:-bottom-1 {
+    &::before {
+      content: var(--tw-content);
+      bottom: calc(var(--spacing) * -1);
+    }
+  }
+  .before\:left-\[9px\] {
+    &::before {
+      content: var(--tw-content);
+      left: 9px;
+    }
+  }
   .before\:h-0\.5 {
     &::before {
       content: var(--tw-content);
       height: calc(var(--spacing) * 0.5);
     }
   }
+  .before\:w-0\.5 {
+    &::before {
+      content: var(--tw-content);
+      width: calc(var(--spacing) * 0.5);
+    }
+  }
   .before\:bg-current {
     &::before {
       content: var(--tw-content);
       background-color: currentcolor;
+    }
+  }
+  .before\:bg-gold\/40 {
+    &::before {
+      content: var(--tw-content);
+      background-color: color-mix(in srgb, #c9a24b 40%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-gold) 40%, transparent);
+      }
     }
   }
   .after\:absolute {
@@ -2201,6 +2340,13 @@
       }
     }
   }
+  .hover\:border-goldlt {
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--color-goldlt);
+      }
+    }
+  }
   .hover\:border-white {
     &:hover {
       @media (hover: hover) {
@@ -2260,6 +2406,26 @@
       }
     }
   }
+  .hover\:bg-white\/10 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(in srgb, #fff 10%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+        }
+      }
+    }
+  }
+  .hover\:bg-white\/70 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(in srgb, #fff 70%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-white) 70%, transparent);
+        }
+      }
+    }
+  }
   .hover\:bg-white\/85 {
     &:hover {
       @media (hover: hover) {
@@ -2314,14 +2480,39 @@
       }
     }
   }
+  .aria-pressed\:border-goldlt {
+    &[aria-pressed="true"] {
+      border-color: var(--color-goldlt);
+    }
+  }
   .aria-pressed\:border-maroon {
     &[aria-pressed="true"] {
       border-color: var(--color-maroon);
     }
   }
+  .aria-pressed\:bg-goldlt {
+    &[aria-pressed="true"] {
+      background-color: var(--color-goldlt);
+    }
+  }
+  .aria-pressed\:bg-maroon {
+    &[aria-pressed="true"] {
+      background-color: var(--color-maroon);
+    }
+  }
   .aria-pressed\:bg-white {
     &[aria-pressed="true"] {
       background-color: var(--color-white);
+    }
+  }
+  .aria-pressed\:text-deepest {
+    &[aria-pressed="true"] {
+      color: var(--color-deepest);
+    }
+  }
+  .aria-pressed\:text-white {
+    &[aria-pressed="true"] {
+      color: var(--color-white);
     }
   }
   .aria-pressed\:shadow-lg {
@@ -2401,9 +2592,19 @@
       grid-column: span 2 / span 2;
     }
   }
+  .max-sm\:-mx-4 {
+    @media (width < 40rem) {
+      margin-inline: calc(var(--spacing) * -4);
+    }
+  }
   .max-sm\:\!hidden {
     @media (width < 40rem) {
       display: none !important;
+    }
+  }
+  .max-sm\:flex {
+    @media (width < 40rem) {
+      display: flex;
     }
   }
   .max-sm\:grid {
@@ -2414,6 +2615,21 @@
   .max-sm\:hidden {
     @media (width < 40rem) {
       display: none;
+    }
+  }
+  .max-sm\:snap-x {
+    @media (width < 40rem) {
+      scroll-snap-type: x var(--tw-scroll-snap-strictness);
+    }
+  }
+  .max-sm\:snap-mandatory {
+    @media (width < 40rem) {
+      --tw-scroll-snap-strictness: mandatory;
+    }
+  }
+  .max-sm\:scroll-px-4 {
+    @media (width < 40rem) {
+      scroll-padding-inline: calc(var(--spacing) * 4);
     }
   }
   .max-sm\:grid-cols-\[120px_1fr\] {
@@ -2431,14 +2647,39 @@
       gap: calc(var(--spacing) * 2);
     }
   }
+  .max-sm\:gap-3 {
+    @media (width < 40rem) {
+      gap: calc(var(--spacing) * 3);
+    }
+  }
+  .max-sm\:overflow-x-auto {
+    @media (width < 40rem) {
+      overflow-x: auto;
+    }
+  }
   .max-sm\:\!px-3 {
     @media (width < 40rem) {
       padding-inline: calc(var(--spacing) * 3) !important;
     }
   }
+  .max-sm\:px-4 {
+    @media (width < 40rem) {
+      padding-inline: calc(var(--spacing) * 4);
+    }
+  }
+  .max-sm\:pb-3 {
+    @media (width < 40rem) {
+      padding-bottom: calc(var(--spacing) * 3);
+    }
+  }
   .max-sm\:text-\[8\.5px\] {
     @media (width < 40rem) {
       font-size: 8.5px;
+    }
+  }
+  .max-sm\:\[scrollbar-width\:none\] {
+    @media (width < 40rem) {
+      scrollbar-width: none;
     }
   }
   .sm\:top-\[4\.5\%\] {
@@ -2469,6 +2710,11 @@
   .sm\:mt-2\.5 {
     @media (width >= 40rem) {
       margin-top: calc(var(--spacing) * 2.5);
+    }
+  }
+  .sm\:grid {
+    @media (width >= 40rem) {
+      display: grid;
     }
   }
   .sm\:inline {
@@ -2611,6 +2857,11 @@
       border-width: 7px;
     }
   }
+  .sm\:object-\[50\%_100\%\] {
+    @media (width >= 40rem) {
+      object-position: 50% 100%;
+    }
+  }
   .sm\:p-3\.5 {
     @media (width >= 40rem) {
       padding: calc(var(--spacing) * 3.5);
@@ -2746,6 +2997,11 @@
       font-size: 27px;
     }
   }
+  .sm\:text-\[28px\] {
+    @media (width >= 40rem) {
+      font-size: 28px;
+    }
+  }
   .sm\:text-\[30px\] {
     @media (width >= 40rem) {
       font-size: 30px;
@@ -2778,6 +3034,18 @@
       }
     }
   }
+  .sm\:max-lg\:col-span-2 {
+    @media (width >= 40rem) {
+      @media (width < 64rem) {
+        grid-column: span 2 / span 2;
+      }
+    }
+  }
+  .md\:grid-cols-2 {
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   .md\:grid-cols-3 {
     @media (width >= 48rem) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2793,9 +3061,29 @@
       top: 112px;
     }
   }
+  .lg\:col-span-2 {
+    @media (width >= 64rem) {
+      grid-column: span 2 / span 2;
+    }
+  }
+  .lg\:col-span-3 {
+    @media (width >= 64rem) {
+      grid-column: span 3 / span 3;
+    }
+  }
   .lg\:ml-auto {
     @media (width >= 64rem) {
       margin-left: auto;
+    }
+  }
+  .lg\:aspect-\[2\.12\/1\] {
+    @media (width >= 64rem) {
+      aspect-ratio: 2.12/1;
+    }
+  }
+  .lg\:aspect-\[16\/9\] {
+    @media (width >= 64rem) {
+      aspect-ratio: 16/9;
     }
   }
   .lg\:min-h-\[max\(100svh\,760px\)\] {
@@ -2826,6 +3114,11 @@
   .lg\:grid-cols-5 {
     @media (width >= 64rem) {
       grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .lg\:grid-cols-6 {
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
   .lg\:grid-cols-\[\.8fr_1fr\] {
@@ -2873,9 +3166,19 @@
       grid-template-columns: 1fr 448px;
     }
   }
+  .lg\:grid-cols-\[1fr_500px\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 500px;
+    }
+  }
   .lg\:grid-cols-\[64px_238px_1fr_auto_190px\] {
     @media (width >= 64rem) {
       grid-template-columns: 64px 238px 1fr auto 190px;
+    }
+  }
+  .lg\:grid-cols-\[320px_1fr\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 320px 1fr;
     }
   }
   .lg\:grid-cols-\[400px_1fr\] {
@@ -2891,6 +3194,11 @@
   .lg\:gap-12 {
     @media (width >= 64rem) {
       gap: calc(var(--spacing) * 12);
+    }
+  }
+  .lg\:gap-14 {
+    @media (width >= 64rem) {
+      gap: calc(var(--spacing) * 14);
     }
   }
   .lg\:gap-16 {
@@ -2933,6 +3241,11 @@
       padding-block: calc(var(--spacing) * 15);
     }
   }
+  .lg\:py-18 {
+    @media (width >= 64rem) {
+      padding-block: calc(var(--spacing) * 18);
+    }
+  }
   .lg\:pt-15 {
     @media (width >= 64rem) {
       padding-top: calc(var(--spacing) * 15);
@@ -2951,6 +3264,16 @@
   .lg\:\!text-\[36px\] {
     @media (width >= 64rem) {
       font-size: 36px !important;
+    }
+  }
+  .lg\:\!text-\[38px\] {
+    @media (width >= 64rem) {
+      font-size: 38px !important;
+    }
+  }
+  .lg\:\!text-\[40px\] {
+    @media (width >= 64rem) {
+      font-size: 40px !important;
     }
   }
   .lg\:text-\[17\.6px\] {
@@ -2976,6 +3299,11 @@
   .lg\:text-\[51\.2px\] {
     @media (width >= 64rem) {
       font-size: 51.2px;
+    }
+  }
+  .lg\:text-\[52px\] {
+    @media (width >= 64rem) {
+      font-size: 52px;
     }
   }
   .lg\:text-\[54px\] {
@@ -3246,6 +3574,11 @@
       font-size: 16px;
     }
   }
+  .\[\&_dd\]\:text-\[17px\] {
+    & dd {
+      font-size: 17px;
+    }
+  }
   .\[\&_dd\]\:text-\[22px\] {
     & dd {
       font-size: 22px;
@@ -3255,6 +3588,12 @@
     & dd {
       --tw-leading: var(--leading-tight);
       line-height: var(--leading-tight);
+    }
+  }
+  .\[\&_dd\]\:font-bold {
+    & dd {
+      --tw-font-weight: var(--font-weight-bold);
+      font-weight: var(--font-weight-bold);
     }
   }
   .\[\&_dd\]\:font-extrabold {
@@ -3307,6 +3646,23 @@
       gap: calc(var(--spacing) * 3.5);
     }
   }
+  .\[\&_div\]\:self-center {
+    & div {
+      align-self: center;
+    }
+  }
+  .\[\&_div\]\:p-4 {
+    & div {
+      padding: calc(var(--spacing) * 4);
+    }
+  }
+  .sm\:\[\&_div\]\:p-6 {
+    @media (width >= 40rem) {
+      & div {
+        padding: calc(var(--spacing) * 6);
+      }
+    }
+  }
   .\[\&_dt\]\:text-\[12px\] {
     & dt {
       font-size: 12px;
@@ -3315,6 +3671,11 @@
   .\[\&_dt\]\:text-\[13\.5px\] {
     & dt {
       font-size: 13.5px;
+    }
+  }
+  .\[\&_dt\]\:text-\[13px\] {
+    & dt {
+      font-size: 13px;
     }
   }
   .\[\&_dt\]\:font-semibold {
@@ -3341,6 +3702,11 @@
   .\[\&_h3\]\:mt-0\.5 {
     & h3 {
       margin-top: calc(var(--spacing) * 0.5);
+    }
+  }
+  .\[\&_h3\]\:mt-1 {
+    & h3 {
+      margin-top: calc(var(--spacing) * 1);
     }
   }
   .\[\&_h3\]\:mb-2\.5 {
@@ -3388,6 +3754,13 @@
   .\[\&_h3\]\:text-white {
     & h3 {
       color: var(--color-white);
+    }
+  }
+  .sm\:\[\&_h3\]\:text-\[21px\] {
+    @media (width >= 40rem) {
+      & h3 {
+        font-size: 21px;
+      }
     }
   }
   .\[\&_i\]\:grid {
@@ -3470,6 +3843,21 @@
       height: 104px;
     }
   }
+  .\[\&_img\]\:h-full {
+    & img {
+      height: 100%;
+    }
+  }
+  .\[\&_img\]\:min-h-\[180px\] {
+    & img {
+      min-height: 180px;
+    }
+  }
+  .\[\&_img\]\:w-full {
+    & img {
+      width: 100%;
+    }
+  }
   .\[\&_img\]\:flex-none {
     & img {
       flex: none;
@@ -3494,6 +3882,23 @@
       }
     }
   }
+  .\[\&_img\]\:object-cover {
+    & img {
+      object-fit: cover;
+    }
+  }
+  .\[\&_img\]\:object-top {
+    & img {
+      object-position: top;
+    }
+  }
+  .sm\:\[\&_img\]\:h-\[236px\] {
+    @media (width >= 40rem) {
+      & img {
+        height: 236px;
+      }
+    }
+  }
   .\[\&_li\>a\]\:inline-flex {
     & li>a {
       display: inline-flex;
@@ -3514,6 +3919,11 @@
       margin-top: calc(var(--spacing) * 1);
     }
   }
+  .\[\&_p\]\:mt-1\.5 {
+    & p {
+      margin-top: calc(var(--spacing) * 1.5);
+    }
+  }
   .\[\&_p\]\:mt-3\.5 {
     & p {
       margin-top: calc(var(--spacing) * 3.5);
@@ -3529,6 +3939,11 @@
       font-size: 13.8px;
     }
   }
+  .\[\&_p\]\:text-\[14\.5px\] {
+    & p {
+      font-size: 14.5px;
+    }
+  }
   .\[\&_p\]\:text-\[14px\] {
     & p {
       font-size: 14px;
@@ -3539,10 +3954,21 @@
       font-size: 15px;
     }
   }
+  .\[\&_p\]\:leading-\[1\.6\] {
+    & p {
+      --tw-leading: 1.6;
+      line-height: 1.6;
+    }
+  }
   .\[\&_p\]\:leading-\[1\.55\] {
     & p {
       --tw-leading: 1.55;
       line-height: 1.55;
+    }
+  }
+  .\[\&_p\]\:text-\[\#d9c9ae\] {
+    & p {
+      color: #d9c9ae;
     }
   }
   .\[\&_p\]\:text-soft {
@@ -3854,6 +4280,16 @@
       display: flex;
     }
   }
+  .\[\&\>li\]\:grid {
+    &>li {
+      display: grid;
+    }
+  }
+  .\[\&\>li\]\:grid-cols-\[130px_1fr\] {
+    &>li {
+      grid-template-columns: 130px 1fr;
+    }
+  }
   .\[\&\>li\]\:items-center {
     &>li {
       align-items: center;
@@ -3884,9 +4320,19 @@
       gap: calc(var(--spacing) * 5);
     }
   }
+  .\[\&\>li\]\:overflow-hidden {
+    &>li {
+      overflow: hidden;
+    }
+  }
   .\[\&\>li\]\:rounded-\[14px\] {
     &>li {
       border-radius: 14px;
+    }
+  }
+  .\[\&\>li\]\:rounded-\[24px\] {
+    &>li {
+      border-radius: 24px;
     }
   }
   .\[\&\>li\]\:rounded-full {
@@ -3967,6 +4413,11 @@
   .\[\&\>li\]\:text-\[\#eadcc0\] {
     &>li {
       color: #eadcc0;
+    }
+  }
+  .\[\&\>li\]\:text-white {
+    &>li {
+      color: var(--color-white);
     }
   }
   .\[\&\>li\]\:before\:absolute {
@@ -4083,6 +4534,34 @@
         @supports (color: color-mix(in lab, red, red)) {
           background-color: color-mix(in oklab, var(--color-gold) 35%, transparent);
         }
+      }
+    }
+  }
+  .max-sm\:\[\&\>li\]\:w-\[84\%\] {
+    @media (width < 40rem) {
+      &>li {
+        width: 84%;
+      }
+    }
+  }
+  .max-sm\:\[\&\>li\]\:flex-none {
+    @media (width < 40rem) {
+      &>li {
+        flex: none;
+      }
+    }
+  }
+  .max-sm\:\[\&\>li\]\:snap-start {
+    @media (width < 40rem) {
+      &>li {
+        scroll-snap-align: start;
+      }
+    }
+  }
+  .sm\:\[\&\>li\]\:grid-cols-\[190px_1fr\] {
+    @media (width >= 40rem) {
+      &>li {
+        grid-template-columns: 190px 1fr;
       }
     }
   }
@@ -5040,7 +5519,7 @@
           <b>Pilih bulan berlepas</b><div class="grid grid-cols-3" id="navMonth"></div>
         </div></div>
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Haji <svg class="" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-        <div class="sub"><a href="index.html#haji">Pakej Haji PJH 1448H</a><a href="https://krstravel.com.my/haji" target="_blank" rel="noopener">Lesen &amp; kelebihan haji</a><a data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295">WhatsApp unit haji</a></div></div>
+        <div class="sub"><a href="haji.html#pakej">Pakej Haji PJH 1448H</a><a href="haji.html#perjalanan">Perjalanan haji</a><a href="haji.html#kelebihan">Kelebihan haji bersama KRS</a><a href="haji.html#syarat">Syarat &amp; pendaftaran</a><a href="haji.html#lesen">Lesen PJH</a><a data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295">WhatsApp unit haji</a></div></div>
       <a class="navl" href="index.html#pelancongan">Pelancongan</a>
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Info <svg class="" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
         <div class="sub"><a href="index.html#daftar">Cara mendaftar</a><a href="index.html#galeri">Galeri jemaah</a><a href="index.html#faq">Soalan lazim</a><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a></div></div>
@@ -5101,7 +5580,7 @@
   <div class="wrap grid sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.35fr] gap-10 [&_h3]:text-white [&_h3]:text-[16px] [&_h3]:mb-2.5 [&_li>a]:inline-flex [&_li>a]:items-center [&_li>a]:min-h-9">
     <div><span class="inline-block bg-white rounded-xl px-3 py-2"><img data-i="logo" alt="KRS Travel" class="h-14 w-auto"></span><h2 class="text-white text-[18.9px] mt-5">KRS Travel Sdn Bhd</h2><p class="text-[12.5px] font-medium">477239-X, KPK/LKU 3590, PJH 22/1448H</p>
       <h3 class="mt-6">Maklumat hubungan</h3><p class="flex items-center gap-2 font-head font-bold text-[17.3px] text-[#e7dcc8]"><a class="inline-flex items-center gap-2 min-h-11" data-wa="Salam KRS Travel."><svg class="size-5 text-goldlt" aria-hidden="true"><use href="#i-wa"/></svg>010-279 0458</a><button id="copy" class="size-11 grid place-items-center rounded-lg hover:bg-white/8 hover:text-white" aria-label="Salin nombor telefon"><svg class="size-4" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="copied" class="text-[12.5px] font-body font-normal" role="status"></span></p><p class="text-[13.4px]">Telefon <a href="tel:+6067613666">06-761 3666</a><br><a href="mailto:krstravelhq@gmail.com">krstravelhq@gmail.com</a></p></div>
-    <div><h3>Pakej</h3><ul><li><a href="index.html#jadual">Semua tarikh</a></li><li><a href="index.html#umrah">Umrah</a></li><li><a href="index.html#haji">Haji PJH 1448H</a></li><li><a href="index.html#pelancongan">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a></li><li><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a></li></ul></div>
+    <div><h3>Pakej</h3><ul><li><a href="index.html#jadual">Semua tarikh</a></li><li><a href="index.html#umrah">Umrah</a></li><li><a href="haji.html">Haji PJH 1448H</a></li><li><a href="index.html#pelancongan">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="https://krstravel.com.my/visa" target="_blank" rel="noopener">Visa</a></li><li><a href="https://krstravel.com.my/ticketing" target="_blank" rel="noopener">Tiket penerbangan</a></li></ul></div>
     <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="index.html#galeri">Galeri</a></li><li><a href="index.html#faq">Soalan lazim</a></li><li><a href="https://krstravel.com.my/ejen-krs" target="_blank" rel="noopener">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
     <div class="[&_svg]:size-4 [&_svg]:text-goldlt [&_svg]:mt-1 [&_svg]:flex-none [&>p]:flex [&>p]:gap-2 [&>p]:mb-4 [&>p]:text-[13px] [&_b]:block [&_b]:font-head [&_b]:text-[14.7px] [&_b]:text-[#eadcc0]"><h3>Kunjungi pejabat kami</h3><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Ibu pejabat Seremban</b>No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban, Negeri Sembilan</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Ampang</b>Block C-11-1, Pusat Perdagangan, Jalan Dagang Besar, Taman Dagang, 68000 Ampang</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Kota Bharu</b>Lot No. 841, Seksyen 11, Jalan Tok Hakim, 15000 Kota Bharu</span></p></div>
   </div>
@@ -5158,9 +5637,9 @@ const PROG={
   {i:'p4',a:'Umrah',b:'Musim 1449H',t:'Umrah Musim 1449H',p:6850,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±650 m hingga ±50 m'],g:['Julai 2027 ke atas','Percuma Taif'],k:'musim',u:'umrah-bersama',f:'Paling banyak tarikh'}],
   n:['Belum pasti pakej mana yang sesuai?','Beritahu kami bajet, tarikh dan bilangan jemaah. Kami cadangkan pakej yang paling dekat.','Salam KRS Travel, saya perlukan cadangan pakej umrah.']},
  haji:{l:'Haji',no:'60145056295',items:[
-  {i:'p4',a:'Haji',b:'Rotab',t:'Pakej Haji Rotab',p:54990,r:['30 hingga 45 hari','Penerbangan sewa khas TH','Makkah Towers ±50 m, Grand Millennium Al Haram ±50 m'],g:['Bilik ber-6','PJH 1448H']},
-  {i:'p5',a:'Haji',b:'Ajwa',t:'Pakej Haji Ajwa',p:65900,r:['30 hingga 45 hari','Penerbangan sewa khas TH','Mövenpick ±50 m, Grand Millennium Al Haram ±50 m'],g:['Bilik ber-4','PJH 1448H']},
-  {i:'p6',a:'Haji',b:'Ajwa Gold',t:'Pakej Haji Ajwa Gold',p:136000,r:['20 hingga 24 hari','Komersial, kelas perniagaan','Makkah Hotel ±50 m, Grand Millennium Al Haram (Suite) ±50 m'],g:['Bilik ber-4','PJH 1448H']}],
+  {i:'p4',a:'Haji',b:'Rotab',t:'Pakej Haji Rotab',p:54990,r:['30 hingga 45 hari','Penerbangan sewa khas TH','Makkah Towers ±50 m, Grand Millennium Al Haram ±50 m'],g:['Bilik ber-6','PJH 1448H'],hj:'rotab'},
+  {i:'p5',a:'Haji',b:'Ajwa',t:'Pakej Haji Ajwa',p:65900,r:['30 hingga 45 hari','Penerbangan sewa khas TH','Mövenpick ±50 m, Grand Millennium Al Haram ±50 m'],g:['Bilik ber-4','PJH 1448H'],hj:'ajwa'},
+  {i:'p6',a:'Haji',b:'Ajwa Gold',t:'Pakej Haji Ajwa Gold',p:136000,r:['20 hingga 24 hari','Komersial, kelas perniagaan','Makkah Hotel ±50 m, Grand Millennium Al Haram (Suite) ±50 m'],g:['Bilik ber-4','PJH 1448H'],hj:'ajwa-gold'}],
   n:['Harga sudah termasuk Bayaran Haji PJH RM23,398','Pakej ini untuk bakal haji yang menerima surat tawaran Tabung Haji bagi musim 1448H / 2027. Hotel di Aziziyah adalah bilik berkumpulan.','Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H.']},
  pelancongan:{l:'Pelancongan',items:[
   {i:'t1',a:'Jelajah',b:'Uzbekistan',t:'Uzbekistan',p:7388,r:['8 hari 6 malam','Uzbekistan Airways','Tashkent, Bukhara, Samarkand'],g:['Fullboard']},
