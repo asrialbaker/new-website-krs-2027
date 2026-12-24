@@ -82,7 +82,7 @@ page('tentang-kami.html','tentang-kami.html','tentang-kami.js','Tentang KRS Trav
 
 page('hubungi-kami.html','hubungi-kami.html','hubungi-kami.js','Hubungi KRS Travel','Contact page for KRS Travel in Bahasa Melayu. Send an enquiry form that opens WhatsApp to the matching office, call or email the Seremban head office, and pick from eight offices to see each one on a map.',{'logo':I['logo'],'hq':V['hq'],'swjp':enc('tentang/swjp-balikpapan.webp',900,q=76)},'Hubungi',True)
 
-Hj={'logo':I['logo'],'hero':enc('haji/hero-haji-1447.webp',1200,900,q=80),'arafah':enc('haji/istimewa-1448-masyair.webp',900,q=78),'cert':enc('sijil/pjh-1448h.webp',1000,q=74),'majlis':enc('haji/lesen-1448-majlis-3.png',1100,q=78),
+Hj={'logo':I['logo'],'arafah':enc('haji/istimewa-1448-masyair.webp',900,q=78),'cert':enc('sijil/pjh-1448h.webp',1000,q=74),'majlis':enc('haji/lesen-1448-majlis-3.png',1100,q=78),
  'u1':enc('haji/pembimbing-shuhadak-mahmud-potret.webp',432,q=82,alpha=True),'u2':enc('haji/pembimbing-abu-huzaifa-potret.webp',432,q=82,alpha=True)}
 for k,f in dict(mt1='makkah-tower-8',mt2='makkah-tower-9',mt3='makkah-tower-10',mv1='movenpick-hajar-tower-1',mv2='movenpick-hajar-tower-2',mv3='movenpick-hajar-tower-3',mh1='makkah-hotel-1',mh2='makkah-hotel-2',mh3='makkah-hotel-3',gm1='grand-millennium-al-haram-1',gm2='grand-millennium-al-haram-2',gm3='grand-millennium-al-haram-3',ds1='dar-al-salah-1',ds2='dar-al-salah-2').items(): Hj[k]=enc(f'hotel/{f}.webp',800,540,q=74)
 for k,f in dict(k1='kursus',k2='pembimbing',k3='kelengkapan',k4='ziarah',k5='kuliah').items(): Hj[k]=enc(f'haji/istimewa-1448-{f}.webp',1000 if k=='k1' else 700,q=76)
