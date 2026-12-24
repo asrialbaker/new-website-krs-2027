@@ -72,6 +72,8 @@ def page(name,src,script,title,search,imgs,nav,light=False):
         head=head.replace('</head>','<style>html{scroll-padding-top:104px}</style>\n</head>')
     if name=='haji.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295" class="fixed').replace('Tanya pakej umrah','Tanya pakej haji')
+    if name=='ticketing.html':
+        ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin minta sebut harga tiket penerbangan." data-no="60192903867" class="fixed').replace('Tanya pakej umrah','Tanya harga tiket').replace('Tanya pakej di WhatsApp','Tanya harga tiket di WhatsApp')
     if name=='visa.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin bertanya tentang urusan visa." class="fixed').replace('Tanya pakej umrah','Tanya urusan visa').replace('Tanya pakej di WhatsApp','Tanya urusan visa di WhatsApp')
     write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,[])
@@ -96,6 +98,10 @@ def qr(f):  # kod QR: satukan petak SVG menjadi satu laluan
     return 'data:image/svg+xml;base64,'+base64.b64encode(f'<svg xmlns="http://www.w3.org/2000/svg" width="350" height="350" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h{n}v{n}H0z"/><path fill="#0e1c22" d="{d}"/></svg>'.encode()).decode()
 Vi={'logo':I['logo'],'hero':enc('visa/visa-hero.webp',1100,q=78),'bioP':enc('visa/panduan-biometrik-visa-umrah.webp',1000,q=78),'asP':enc('visa/visa-umrah-7-asean-1448h.webp',1100,q=78),'tt':enc('galeri/tiktok-panduan-visa-umrah-pengimbasan.webp',300,q=76),'qr1':qr('saudi-visa-bio-app-store'),'qr2':qr('saudi-visa-bio-google-play')}
 page('visa.html','visa.html','visa.js','Urusan visa KRS Travel','Visa services page for KRS Travel in Bahasa Melayu. Umrah, tourist and business visas, the document checklist, common reasons for rejection, a four step application process, Saudi Visa Bio download codes with a biometric guide, and umrah visas for seven ASEAN countries, with WhatsApp contact.',Vi,'Info',True)
+
+Tk={'logo':I['logo'],'hero':enc('ticketing/hero-ticketing-malaysia-airlines.webp',1200,q=80),'pA':enc('rakan/ticketing-amal-malaysia-airlines-umrah-1448h-promo.webp',904,q=80),'pO':enc('rakan/ticketing-oman-air-flight-details.webp',904,q=80),'am1':enc('rakan/rakan-amal-sijil-strategic-umrah-partners-1448h.webp',900,q=78),'am2':enc('rakan/rakan-amal-menandatangani-kontrak-1448h.webp',900,q=78)}
+for f in ('malaysia-airlines','saudia','oman-air','flynas','emirates','skyteam','iata'): Tk['r-'+f]=enc(f'rakan/{f}.webp',300,q=85,alpha=True)
+page('ticketing.html','ticketing.html','ticketing.js','Ticketing KRS Travel','Flight ticket and hotel booking page for KRS Travel in Bahasa Melayu. Domestic, international and group tickets, hotels and corporate travel, umrah flight posters, the AMAL by Malaysia Airlines partnership, passenger details needed and four booking steps, with a WhatsApp quote request.',Tk,'Info',True)
 
 if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631
