@@ -1,7 +1,8 @@
 import re,base64,subprocess
-import os
+import os,json
 OUT=os.environ.get('OUT','..')+'/'
-PAGES=[p for p in ('index.html','tentang-kami.html','hubungi-kami.html','haji.html','visa.html','ticketing.html','ejen.html','ejen/_profil.html','umrah.html') if os.path.exists(OUT+p)]
+DEST=['destinasi/'+d['id']+'.html' for d in json.load(open('destinasi.json',encoding='utf8'))]
+PAGES=[p for p in ('index.html','tentang-kami.html','hubungi-kami.html','haji.html','visa.html','ticketing.html','ejen.html','ejen/_profil.html','pelancongan.html',*DEST,'umrah.html') if os.path.exists(OUT+p)]
 t=open('template.html',encoding='utf8').read()
 m=re.search(r'<style type="text/tailwindcss">(.*?)</style>',t,re.S)
 open('scan.html','w').write(re.sub(r'base64,[^"]*','',''.join(open(OUT+p,encoding='utf8').read() for p in PAGES)))
@@ -36,3 +37,12 @@ os.remove(P)
 for f in os.listdir(OUT+'ejen'):
     if f.endswith('.html') and f not in keep: os.remove(OUT+'ejen/'+f)
 print(len(A),'profil ejen;',len(h)//1024,'KB setiap satu')
+
+# Halaman destinasi: CSS dikongsi dalam destinasi/aset
+for p in DEST:
+    h=open(OUT+p,encoding='utf8').read();css=[]
+    h=re.sub(r'<style>(.*?)</style>\n?',lambda m:css.append(m[1]) or '',h,flags=re.S).replace('</head>','<link rel="stylesheet" href="aset/destinasi.css">\n</head>')
+    h=re.sub(r'href="(?=[a-z-]+\.html)','href="../',h).replace('href="./','href="')
+    open(OUT+'destinasi/aset/destinasi.css','w',encoding='utf8').write('\n'.join(css));open(OUT+p,'w',encoding='utf8').write(h);print(p,len(h)//1024,'KB')
+for f in os.listdir(OUT+'destinasi'):
+    if f.endswith('.html') and 'destinasi/'+f not in DEST: os.remove(OUT+'destinasi/'+f)

@@ -24,7 +24,7 @@ for i,(f,n) in enumerate(L): I[f'l{i}']=enc(f'rakan/{f}.webp',300,q=85,alpha=Tru
 A=[]
 for a in json.load(open('agents.json',encoding='utf8')):
     f,n,s,w=a['foto'],a['nama'],a['negeri'],a['telefon'];k=f'e{len(A)}';I[k]=enc(f'ejen/{f}.webp',200,q=74);A.append(dict(i=k,n=n,s=s,w='6'+re.sub(r'\D','',w),t=w,f=f))
-names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x mail phone at-sign'.split()
+names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x mail phone at-sign wallet bed-double list-checks compass circle-x'.split()
 sp=''
 for n in names:
     s=open(f'node_modules/lucide-static/icons/{n}.svg').read();b=re.search(r'<svg[^>]*>(.*)</svg>',s,re.S)[1]
@@ -51,8 +51,8 @@ def part(n): return re.search(r'<!-- =+ '+n+r' =+ -->.*?(?=<!-- =+ |</main>)',T,
 def js(n): return re.search(r'/\* -+ '+n+r'.*?-+ \*/\n.*?(?=/\* -+ |\nconst hs=)',T,re.S)[0]
 def lines(p,k=1):
     L=T.split('\n');i=next(i for i,l in enumerate(L) if l.startswith(p));return '\n'.join(L[i:i+k])
-def page(name,src,script,title,search,imgs,nav,light=False):
-    main=re.sub(r'\{\{part:(\w+)\}\}',lambda m:part(m[1]),open(src,encoding='utf8').read())
+def page(name,src,script,title,search,imgs,nav,light=False,data=None):
+    main=re.sub(r'\{\{part:(\w+)\}\}',lambda m:part(m[1]),src if '\n' in src else open(src,encoding='utf8').read())
     s=open(script,encoding='utf8').read()
     s=re.sub(r'\{\{file:([\w.-]+)\}\}',lambda m:open(m[1],encoding='utf8').read(),s)
     s=s.replace('{{haji:PK}}',re.search(r'const PK=\[.*?\}\];',open('haji.js',encoding='utf8').read(),re.S)[0]) if '{{haji:PK}}' in s else s
@@ -79,11 +79,14 @@ def page(name,src,script,title,search,imgs,nav,light=False):
         hd,n=re.subn(r'data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej\."',ej,hd);assert n==1,n
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed',ej+' class="fixed').replace('Tanya pakej umrah','WhatsApp ejen').replace('Tanya pakej di WhatsApp','WhatsApp ejen')
         head=head.replace('</title>','</title>\n<meta name="description" content="@@N@@, ejen sah KRS Travel di @@S@@. Pakej umrah, haji, tiket penerbangan dan pelancongan. WhatsApp @@T@@.">\n<meta property="og:title" content="@@N@@, ejen KRS Travel @@S@@">\n<meta property="og:description" content="Pakej umrah, haji, tiket penerbangan dan pelancongan. WhatsApp @@T@@.">',1)
+    if name=='pelancongan.html' or name.startswith('destinasi/'):
+        hd=hd.replace('<a class="navl" href="pelancongan.html">','<a class="navl" href="pelancongan.html" aria-current="page">')
+        ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej pelancongan." data-no="60177775401" class="fixed').replace('Tanya pakej umrah','Tanya pakej pelancongan').replace('Tanya pakej di WhatsApp','Tanya pakej pelancongan di WhatsApp')
     if name=='ticketing.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin minta sebut harga tiket penerbangan." data-no="60192903867" class="fixed').replace('Tanya pakej umrah','Tanya harga tiket').replace('Tanya pakej di WhatsApp','Tanya harga tiket di WhatsApp')
     if name=='visa.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin bertanya tentang urusan visa." class="fixed').replace('Tanya pakej umrah','Tanya urusan visa').replace('Tanya pakej di WhatsApp','Tanya urusan visa di WhatsApp')
-    write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,A if name=='ejen.html' else [])
+    write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,data or (A if name=='ejen.html' else []))
 
 V={'logo':I['logo'],'hq':enc('tentang/krstravel-hq.webp',1100,q=78),'grp':enc('tentang/pejabat-krs-group.webp',900,q=78),'ceo':enc('tentang/ceo-hj-mohammad-ssunaibari.webp',520,q=84,alpha=True)}
 for k,f in dict(d1='director-mohammad-yusoff-khalili',d2='director-ahmad-ridhwan').items(): V[k]=enc(f'tentang/{f}.webp',260,crop=(.15,.14,.85,.84),q=82)
@@ -117,11 +120,50 @@ page('ejen.html','ejen.html','ejen.js','Ejen KRS Travel','Agent directory page f
 os.makedirs(OUT+'ejen/aset',exist_ok=True)
 Pf={'logo':I['logo'],**{k:I[k] for k in ('p1','p2','p3','p4')}}
 for k,f in dict(mt1='makkah-tower-8',mv1='movenpick-hajar-tower-1',mh1='makkah-hotel-1').items(): Pf[k]=enc(f'hotel/{f}.webp',800,500,q=74)
-def fail(k,u):  # simpan imej sebagai fail kongsi
-    e,b=re.match(r'data:image/([\w+]+);base64,(.*)',u,re.S).groups();p=f'aset/{k}.{e.split("+")[0]}';open(OUT+'ejen/'+p,'wb').write(base64.b64decode(b));return p
+def fail(k,u,di='ejen/'):  # simpan imej sebagai fail kongsi
+    e,b=re.match(r'data:image/([\w+]+);base64,(.*)',u,re.S).groups();p=f'aset/{k}.{e.split("+")[0]}';open(OUT+di+p,'wb').write(base64.b64decode(b));return p
 Pf={k:fail(k,u) for k,u in Pf.items()}
 for a in A: fail(a['f'],I[a['i']])
 page('ejen/_profil.html','profil-ejen.html','profil-ejen.js','@@N@@, ejen KRS Travel @@S@@','Profile page of a KRS Travel agent in Bahasa Melayu. Shows the agent photo, state and WhatsApp number, the area covered, upcoming umrah packages with prices and dates, and the three haji packages with room prices.',{**Pf,'foto':'aset/@@F@@.webp'},'Ejen KRS',True)
+
+# Pelancongan: halaman utama dan satu halaman bagi setiap destinasi dalam destinasi.json
+D=json.load(open('destinasi.json',encoding='utf8'));wang=lambda n:f'RM{n:,}'
+ALT={'uzbekistan':'Kubah biru madrasah di Dataran Registan, Samarkand','yunnan':'Rumah tradisional di lereng gunung Yunnan','turkiye':'Masjid Biru di Istanbul ketika senja','balkan':'Teluk berbatu dengan kayak di pantai Balkan','south-korea':'Bendera Korea Selatan di taman bandar','pulau-redang':'Pantai pasir putih dan laut biru Pulau Redang','pulau-perhentian':'Masjid terapung di Pulau Perhentian'}
+def kad(d,to,big=False):  # kad destinasi
+    lama='<span class="tag tag-hot absolute top-3.5 left-3.5 !text-[12px] !normal-case !tracking-normal !px-2.5 !py-1 shadow">Tanya tarikh baharu</span>' if d.get('x') else ''
+    ci=''.join(f'<li class="flex gap-2.5">__ic:{i}:size-4 flex-none mt-0.5 text-bronze__<span>{t}</span></li>' for i,t in [('map-pin',d['b']),*([d['f'][0]] if not d.get('d') else []),*[('check',c) for c in d['c']]])
+    return f'<li class="card !bg-white !rounded-[22px] overflow-hidden flex flex-col relative transition hover:-translate-y-1"><img data-i="{d["id"]}" alt="{ALT[d["id"]]}" loading="lazy" class="w-full aspect-[16/9] object-cover">{lama}<div class="p-5 sm:p-6 flex flex-col flex-1"><p class="text-[13.5px] font-semibold text-bronze">{d["h"].capitalize()}</p><h3 class="text-[21px] leading-snug mt-0.5">{d["n"]}</h3><ul class="grid gap-2 mt-3 mb-5 text-[14.2px] leading-snug text-soft">{ci}</ul><div class="mt-auto pt-4 border-t border-dashed border-gold/40 flex flex-wrap items-end justify-between gap-3"><p><span class="block text-[13px] text-soft">dari</span><b class="font-head font-extrabold text-[24px] leading-tight text-maroon tracking-[-.02em]">{wang(d["p"])}</b></p><a class="btn btn-sm btn-p" href="{to(d["id"])}" aria-label="Lihat pakej {d["n"]}">Lihat pakej</a></div></div></li>'
+os.makedirs(OUT+'destinasi/aset',exist_ok=True)
+foto={d['id']:enc(f'pelancongan/{d["id"]}.webp',1040,q=76) for d in D}
+Pl={'logo':I['logo'],'hero':enc('pelancongan/pelancongan-hero.webp',1040,q=78),**{k:enc(f'pelancongan/domestik-{f}-full.webp',620,360,q=76) for k,f in dict(pantai='pulau-pantai',tinggi='tanah-tinggi',warisan='warisan-bandar').items()},**{k:'destinasi/'+fail(k,u,'destinasi/') for k,u in foto.items()}}
+s=open('pelancongan.html',encoding='utf8').read()
+for k,v in dict(luar=0,dalam=1).items(): s=s.replace(f'@@{k}@@',''.join(kad(d,lambda i:f'destinasi/{i}.html') for d in D if d.get('d',0)==v))
+page('pelancongan.html',s,'pelancongan.js','Pakej pelancongan KRS Travel','Travel packages page for KRS Travel in Bahasa Melayu. Five overseas packages to Uzbekistan, Yunnan, Turkiye, the Balkans and South Korea, two island packages in Terengganu, custom group tours, what is usually included, booking steps and an enquiry form.',Pl,'Pelancongan',True,[[d['id'],d['n']] for d in D])
+
+AC=open('destinasi.html',encoding='utf8').read();KS='<style>\n'+open('destinasi.css',encoding='utf8').read()+'</style>\n'
+IK=dict(tentang='book-open',kenapa='check',aturcara='calendar-days',harga='wallet',penerbangan='plane',hotel='bed-double',termasuk='list-checks',pembatalan='circle-x',destinasi='compass',aktiviti='compass');IK['k-eta']='file-check'
+for d in D:
+    isi=pau='';lama=d.get('x')
+    for i,h,f in d['s']:
+        if i=='daftar':
+            L=re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>',f,re.S);assert len(L)==4,(d['id'],len(L));continue
+        f=re.sub(r'<table class="k-tb">(?=(?:(?!</table>).)*colspan)','<table class="k-tb k-w">',f,flags=re.S)
+        f=re.sub(r'<div class="k-tw">(?=\s*<table class="k-tb k-w">)','<div class="k-tw" tabindex="0" role="region" aria-label="Jadual harga">',f)
+        if lama and i=='penerbangan': f=f'<div class="k-n"><strong>Untuk rujukan</strong>Jadual ini bagi keberangkatan {lama} yang telah berlepas. Penerbangan dan waktu bagi tarikh baharu akan disahkan semasa tempahan.</div>'+f
+        if lama and i=='harga': f=f'<div class="k-n"><strong>Harga boleh berubah</strong>Harga di bawah ialah harga bagi keberangkatan {lama}. Tanya kami untuk harga tarikh baharu.</div>'+f
+        bt='<button id="buka" type="button" class="ml-auto min-h-10 text-[14px] font-semibold text-maroon hover:underline underline-offset-4 whitespace-nowrap">Buka semua hari</button>' if i=='aturcara' else ''
+        isi+=f'<section id="{i}" class="card !rounded-[24px] !bg-white/85 overflow-hidden min-w-0"><header class="flex items-center gap-3.5 px-5 sm:px-6 py-3.5 border-b border-gold/25"><span class="ibox !size-9 !rounded-[10px] [&_svg]:!size-[18px]">__ic:{IK[i]}__</span><h2 class="text-[18px] sm:text-[19px]">{h}</h2>{bt}</header><div class="k">{f}</div></section>\n'
+        pau+=f'<a href="#{i}">{h}</a>'
+    lang=''.join(f'<li class="card !bg-white/90 !rounded-[20px] p-6"><b class="font-head font-extrabold text-[34px] leading-none text-gold" aria-hidden="true">{n}</b><h3 class="text-[17.5px] mt-3">{a}</h3><p class="text-[14.8px] leading-[1.6] text-soft mt-1">{b}</p></li>' for n,(a,b) in enumerate(L,1))
+    q=[x for x in D if x is not d];q=sorted(q,key=lambda x:(x.get('d',0)!=d.get('d',0),bool(x.get('x'))))[:3]
+    V2=dict(id=d['id'],n=d['n'],h=d['h'],l=d['l'],alt=ALT[d['id']],p=wang(d['p']),pn=d['pn'],isi=isi,pautan=pau,langkah=lang,jenis='Dalam negara' if d.get('d') else 'Luar negara',
+      lain=''.join(kad(x,lambda i:f'./{i}.html') for x in q),
+      fakta=''.join(f'<li class="card !bg-white/90"><span class="ibox !size-10 !rounded-[11px] flex-none [&_svg]:!size-5">__ic:{i}__</span><b>{t}</b></li>' for i,t in d['f']),
+      status=f'<div class="rounded-[14px] bg-[#f6ecd6] border border-gold/40 px-4 py-3 mb-4 text-[14px] leading-[1.5]"><b class="block font-semibold text-maroon">Tarikh {lama} telah berlepas</b>Hubungi kami untuk tarikh seterusnya.</div>' if lama else '')
+    h=KS+AC
+    for k,v in V2.items(): h=h.replace(f'@@{k}@@',v)
+    assert '@@' not in h,re.findall('@@.{20}',h)
+    page(f'destinasi/{d["id"]}.html',h,'destinasi.js',f'Pakej {d["n"]}, {d["h"]} | KRS Travel',f'{d["n"]} travel package page for KRS Travel in Bahasa Melayu, with the day by day itinerary, prices, hotels, what is included and how to register.',{'logo':fail('logo',I['logo'],'destinasi/'),**{x['id']:f'aset/{x["id"]}.webp' for x in [d,*q]}},'Pelancongan',True)
 
 if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631

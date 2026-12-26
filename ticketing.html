@@ -203,6 +203,17 @@
   }
 }
 @layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
   .absolute {
     position: absolute;
   }
@@ -427,6 +438,9 @@
   }
   .inline-flex {
     display: inline-flex;
+  }
+  .aspect-\[3\/2\] {
+    aspect-ratio: 3/2;
   }
   .aspect-\[4\/3\] {
     aspect-ratio: 4/3;
@@ -684,6 +698,9 @@
   .\!max-w-\[720px\] {
     max-width: 720px !important;
   }
+  .\!max-w-\[760px\] {
+    max-width: 760px !important;
+  }
   .max-w-\[52ch\] {
     max-width: 52ch;
   }
@@ -767,6 +784,9 @@
   }
   .max-w-full {
     max-width: 100%;
+  }
+  .min-w-0 {
+    min-width: calc(var(--spacing) * 0);
   }
   .flex-1 {
     flex: 1;
@@ -941,6 +961,9 @@
   .gap-y-2 {
     row-gap: calc(var(--spacing) * 2);
   }
+  .gap-y-3\.5 {
+    row-gap: calc(var(--spacing) * 3.5);
+  }
   .gap-y-4 {
     row-gap: calc(var(--spacing) * 4);
   }
@@ -964,6 +987,9 @@
   }
   .\!rounded-\[10px\] {
     border-radius: 10px !important;
+  }
+  .\!rounded-\[11px\] {
+    border-radius: 11px !important;
   }
   .\!rounded-\[18px\] {
     border-radius: 18px !important;
@@ -1082,6 +1108,10 @@
   .border-b {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
+  }
+  .border-dashed {
+    --tw-border-style: dashed;
+    border-style: dashed;
   }
   .border-\[\#2d2a2e\] {
     border-color: #2d2a2e;
@@ -1307,6 +1337,9 @@
   }
   .bg-\[\#f5ecea\] {
     background-color: #f5ecea;
+  }
+  .bg-\[\#f6ecd6\] {
+    background-color: #f6ecd6;
   }
   .bg-\[\#f9f1e6\] {
     background-color: #f9f1e6;
@@ -1611,6 +1644,9 @@
   .pt-3\.5 {
     padding-top: calc(var(--spacing) * 3.5);
   }
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
   .pt-5 {
     padding-top: calc(var(--spacing) * 5);
   }
@@ -1759,6 +1795,9 @@
   .text-\[13px\] {
     font-size: 13px;
   }
+  .text-\[14\.2px\] {
+    font-size: 14.2px;
+  }
   .text-\[14\.4px\] {
     font-size: 14.4px;
   }
@@ -1776,6 +1815,9 @@
   }
   .text-\[14px\] {
     font-size: 14px;
+  }
+  .text-\[15\.2px\] {
+    font-size: 15.2px;
   }
   .text-\[15\.5px\] {
     font-size: 15.5px;
@@ -2132,6 +2174,10 @@
   .mix-blend-multiply {
     mix-blend-mode: multiply;
   }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-2xl {
     --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2162,6 +2208,10 @@
   }
   .shadow-\[0_40px_60px_-45px_rgba\(74\,3\,7\,\.5\)\] {
     --tw-shadow: 0 40px 60px -45px var(--tw-shadow-color, rgba(74,3,7,.5));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_40px_60px_-45px_rgba\(74\,3\,7\,\.7\)\] {
+    --tw-shadow: 0 40px 60px -45px var(--tw-shadow-color, rgba(74,3,7,.7));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-\[0_40px_60px_-50px_rgba\(74\,3\,7\,\.5\)\] {
@@ -2800,6 +2850,11 @@
       grid-column: span 2 / span 2;
     }
   }
+  .max-lg\:hidden {
+    @media (width < 64rem) {
+      display: none;
+    }
+  }
   .max-lg\:border {
     @media (width < 64rem) {
       border-style: var(--tw-border-style);
@@ -3282,6 +3337,11 @@
       font-size: 17px;
     }
   }
+  .sm\:text-\[19px\] {
+    @media (width >= 40rem) {
+      font-size: 19px;
+    }
+  }
   .sm\:text-\[23px\] {
     @media (width >= 40rem) {
       font-size: 23px;
@@ -3371,9 +3431,24 @@
       position: sticky;
     }
   }
+  .lg\:top-\[104px\] {
+    @media (width >= 64rem) {
+      top: 104px;
+    }
+  }
   .lg\:top-\[112px\] {
     @media (width >= 64rem) {
       top: 112px;
+    }
+  }
+  .lg\:order-1 {
+    @media (width >= 64rem) {
+      order: 1;
+    }
+  }
+  .lg\:order-2 {
+    @media (width >= 64rem) {
+      order: 2;
     }
   }
   .lg\:col-span-2 {
@@ -3501,6 +3576,11 @@
       grid-template-columns: 1fr 1.15fr;
     }
   }
+  .lg\:grid-cols-\[1fr_1\.25fr\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 1.25fr;
+    }
+  }
   .lg\:grid-cols-\[1fr_340px\] {
     @media (width >= 64rem) {
       grid-template-columns: 1fr 340px;
@@ -3531,6 +3611,11 @@
       grid-template-columns: 1fr 500px;
     }
   }
+  .lg\:grid-cols-\[1fr_520px\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 520px;
+    }
+  }
   .lg\:grid-cols-\[64px_238px_1fr_auto_190px\] {
     @media (width >= 64rem) {
       grid-template-columns: 64px 238px 1fr auto 190px;
@@ -3559,6 +3644,11 @@
   .lg\:gap-8 {
     @media (width >= 64rem) {
       gap: calc(var(--spacing) * 8);
+    }
+  }
+  .lg\:gap-10 {
+    @media (width >= 64rem) {
+      gap: calc(var(--spacing) * 10);
     }
   }
   .lg\:gap-12 {
@@ -3599,6 +3689,11 @@
   .lg\:px-\[54px\] {
     @media (width >= 64rem) {
       padding-inline: 54px;
+    }
+  }
+  .lg\:py-12 {
+    @media (width >= 64rem) {
+      padding-block: calc(var(--spacing) * 12);
     }
   }
   .lg\:py-14 {
@@ -3852,9 +3947,20 @@
       padding-inline: calc(var(--spacing) * 2);
     }
   }
+  .\[\&_a\]\:font-medium {
+    & a {
+      --tw-font-weight: var(--font-weight-medium);
+      font-weight: var(--font-weight-medium);
+    }
+  }
   .\[\&_a\]\:text-maroon {
     & a {
       color: var(--color-maroon);
+    }
+  }
+  .\[\&_a\]\:underline-offset-4 {
+    & a {
+      text-underline-offset: 4px;
     }
   }
   .\[\&_a\]\:transition {
@@ -3927,6 +4033,12 @@
     & b {
       --tw-leading: var(--leading-tight);
       line-height: var(--leading-tight);
+    }
+  }
+  .\[\&_b\]\:font-bold {
+    & b {
+      --tw-font-weight: var(--font-weight-bold);
+      font-weight: var(--font-weight-bold);
     }
   }
   .\[\&_b\]\:font-extrabold {
@@ -4071,6 +4183,13 @@
       padding: calc(var(--spacing) * 4);
     }
   }
+  .\[\&_div\]\:sm\:p-5 {
+    & div {
+      @media (width >= 40rem) {
+        padding: calc(var(--spacing) * 5);
+      }
+    }
+  }
   .sm\:\[\&_div\]\:p-6 {
     @media (width >= 40rem) {
       & div {
@@ -4179,6 +4298,11 @@
       font-size: 17.5px;
     }
   }
+  .\[\&_h3\]\:text-\[17px\] {
+    & h3 {
+      font-size: 17px;
+    }
+  }
   .\[\&_h3\]\:text-\[18px\] {
     & h3 {
       font-size: 18px;
@@ -4225,6 +4349,12 @@
       height: calc(var(--spacing) * 9);
     }
   }
+  .\[\&_i\]\:size-10 {
+    & i {
+      width: calc(var(--spacing) * 10);
+      height: calc(var(--spacing) * 10);
+    }
+  }
   .\[\&_i\]\:flex-none {
     & i {
       flex: none;
@@ -4240,6 +4370,11 @@
       border-radius: 10px;
     }
   }
+  .\[\&_i\]\:rounded-\[12px\] {
+    & i {
+      border-radius: 12px;
+    }
+  }
   .\[\&_i\]\:rounded-lg {
     & i {
       border-radius: var(--radius-lg);
@@ -4248,6 +4383,11 @@
   .\[\&_i\]\:bg-maroon {
     & i {
       background-color: var(--color-maroon);
+    }
+  }
+  .\[\&_i\]\:font-head {
+    & i {
+      font-family: var(--font-head);
     }
   }
   .\[\&_i\]\:text-\[12\.5px\] {
@@ -4311,6 +4451,11 @@
   .\[\&_img\]\:min-h-\[180px\] {
     & img {
       min-height: 180px;
+    }
+  }
+  .\[\&_img\]\:w-\[118px\] {
+    & img {
+      width: 118px;
     }
   }
   .\[\&_img\]\:w-auto {
@@ -4384,6 +4529,36 @@
       }
     }
   }
+  .md\:\[\&_img\]\:aspect-\[16\/9\] {
+    @media (width >= 48rem) {
+      & img {
+        aspect-ratio: 16/9;
+      }
+    }
+  }
+  .md\:\[\&_img\]\:w-full {
+    @media (width >= 48rem) {
+      & img {
+        width: 100%;
+      }
+    }
+  }
+  .\[\&_li\]\:flex {
+    & li {
+      display: flex;
+    }
+  }
+  .\[\&_li\]\:gap-3 {
+    & li {
+      gap: calc(var(--spacing) * 3);
+    }
+  }
+  .\[\&_li\]\:leading-\[1\.55\] {
+    & li {
+      --tw-leading: 1.55;
+      line-height: 1.55;
+    }
+  }
   .\[\&_li\>a\]\:inline-flex {
     & li>a {
       display: inline-flex;
@@ -4397,6 +4572,11 @@
   .\[\&_li\>a\]\:items-center {
     & li>a {
       align-items: center;
+    }
+  }
+  .\[\&_p\]\:mt-0\.5 {
+    & p {
+      margin-top: calc(var(--spacing) * 0.5);
     }
   }
   .\[\&_p\]\:mt-1 {
@@ -4432,6 +4612,11 @@
   .\[\&_p\]\:text-\[14\.5px\] {
     & p {
       font-size: 14.5px;
+    }
+  }
+  .\[\&_p\]\:text-\[14\.6px\] {
+    & p {
+      font-size: 14.6px;
     }
   }
   .\[\&_p\]\:text-\[14\.8px\] {
@@ -4570,6 +4755,12 @@
       margin-top: calc(var(--spacing) * 1);
     }
   }
+  .\[\&_svg\]\:\!size-5 {
+    & svg {
+      width: calc(var(--spacing) * 5) !important;
+      height: calc(var(--spacing) * 5) !important;
+    }
+  }
   .\[\&_svg\]\:\!size-\[18px\] {
     & svg {
       width: 18px !important;
@@ -4600,6 +4791,12 @@
       height: 18px;
     }
   }
+  .\[\&_svg\]\:size-\[20px\] {
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
   .\[\&_svg\]\:flex-none {
     & svg {
       flex: none;
@@ -4613,6 +4810,11 @@
   .\[\&_svg\]\:text-\[\#f3ca58\] {
     & svg {
       color: #f3ca58;
+    }
+  }
+  .\[\&_svg\]\:text-bronze {
+    & svg {
+      color: var(--color-bronze);
     }
   }
   .\[\&_svg\]\:text-goldlt {
@@ -4951,6 +5153,11 @@
       padding: calc(var(--spacing) * 3.5);
     }
   }
+  .\[\&\>li\]\:p-4 {
+    &>li {
+      padding: calc(var(--spacing) * 4);
+    }
+  }
   .\[\&\>li\]\:p-5 {
     &>li {
       padding: calc(var(--spacing) * 5);
@@ -5187,10 +5394,24 @@
       }
     }
   }
+  .\[\&\>li\]\:max-sm\:flex-col {
+    &>li {
+      @media (width < 40rem) {
+        flex-direction: column;
+      }
+    }
+  }
   .sm\:\[\&\>li\]\:grid-cols-\[190px_1fr\] {
     @media (width >= 40rem) {
       &>li {
         grid-template-columns: 190px 1fr;
+      }
+    }
+  }
+  .\[\&\>li\]\:sm\:items-center {
+    &>li {
+      @media (width >= 40rem) {
+        align-items: center;
       }
     }
   }
@@ -5205,6 +5426,20 @@
     @media (width >= 40rem) {
       &>li {
         font-size: 15.5px;
+      }
+    }
+  }
+  .\[\&\>li\]\:md\:flex-col {
+    &>li {
+      @media (width >= 48rem) {
+        flex-direction: column;
+      }
+    }
+  }
+  .lg\:\[\&\>li\]\:col-span-2 {
+    @media (width >= 64rem) {
+      &>li {
+        grid-column: span 2 / span 2;
       }
     }
   }
@@ -5234,6 +5469,14 @@
       border-color: color-mix(in srgb, #c9a24b 25%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
         border-color: color-mix(in oklab, var(--color-gold) 25%, transparent);
+      }
+    }
+  }
+  .\[\&\>li\+li\]\:border-gold\/30 {
+    &>li+li {
+      border-color: color-mix(in srgb, #c9a24b 30%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-gold) 30%, transparent);
       }
     }
   }
@@ -5271,11 +5514,27 @@
       }
     }
   }
+  .\[\&\>li\:last-child\]\:max-lg\:sm\:col-span-2 {
+    &>li:last-child {
+      @media (width < 64rem) {
+        @media (width >= 40rem) {
+          grid-column: span 2 / span 2;
+        }
+      }
+    }
+  }
   .sm\:\[\&\>li\:nth-child\(2\)\]\:border-t-0 {
     @media (width >= 40rem) {
       &>li:nth-child(2) {
         border-top-style: var(--tw-border-style);
         border-top-width: 0px;
+      }
+    }
+  }
+  .lg\:\[\&\>li\:nth-child\(n\+4\)\]\:col-span-3 {
+    @media (width >= 64rem) {
+      &>li:nth-child(n+4) {
+        grid-column: span 3 / span 3;
       }
     }
   }
@@ -6172,7 +6431,7 @@
 <style>html{scroll-padding-top:104px}</style>
 </head>
 <body>
-<svg class="hidden" aria-hidden="true"><symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></symbol><symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></symbol><symbol id="i-plane-takeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h20" /><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></symbol><symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6" /><path d="M15 6v6" /><path d="M2 12h19.6" /><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /><circle cx="7" cy="18" r="2" /><path d="M9 18h5" /><circle cx="16" cy="18" r="2" /></symbol><symbol id="i-luggage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2" /><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14" /><path d="M10 20h4" /><circle cx="16" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></symbol><symbol id="i-droplets" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" /><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></symbol><symbol id="i-file-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m9 15 2 2 4-4" /></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-at-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></symbol><symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/></symbol><symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></symbol><symbol id="i-yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="m10 9.200 5 2.800-5 2.800z"/></symbol><symbol id="i-tt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11.500a4 4 0 1 0 4 4V3.500c.4 2.700 2.200 4.300 5 4.500"/></symbol><symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 20.500 4.800 16A8.700 8.700 0 1 1 8 19.200z"/><path d="M9 8.300c-.6.7-.7 1.600-.2 2.600a9 9 0 0 0 4.300 4.200c1 .4 1.900.3 2.500-.4l.3-.6-2-1.200-.9.8a6 6 0 0 1-2.700-2.600l.8-1-1.200-2z" fill="currentColor" stroke-width=".6"/></symbol></svg>
+<svg class="hidden" aria-hidden="true"><symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></symbol><symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></symbol><symbol id="i-plane-takeoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h20" /><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></symbol><symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6" /><path d="M15 6v6" /><path d="M2 12h19.6" /><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /><circle cx="7" cy="18" r="2" /><path d="M9 18h5" /><circle cx="16" cy="18" r="2" /></symbol><symbol id="i-luggage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2" /><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14" /><path d="M10 20h4" /><circle cx="16" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></symbol><symbol id="i-droplets" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" /><path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></symbol><symbol id="i-file-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m9 15 2 2 4-4" /></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-at-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-bed-double" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></symbol><symbol id="i-list-checks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></symbol><symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol><symbol id="i-circle-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></symbol><symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/></symbol><symbol id="i-fb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></symbol><symbol id="i-yt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="m10 9.200 5 2.800-5 2.800z"/></symbol><symbol id="i-tt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11.500a4 4 0 1 0 4 4V3.500c.4 2.700 2.200 4.300 5 4.500"/></symbol><symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 20.500 4.800 16A8.700 8.700 0 1 1 8 19.200z"/><path d="M9 8.300c-.6.7-.7 1.600-.2 2.600a9 9 0 0 0 4.300 4.200c1 .4 1.900.3 2.500-.4l.3-.6-2-1.200-.9.8a6 6 0 0 1-2.700-2.600l.8-1-1.200-2z" fill="currentColor" stroke-width=".6"/></symbol></svg>
 
 <!-- ============ HEADER ============ -->
 <header class="hdw sticky top-0 z-50 bg-white text-ink shadow-[0_1px_0_rgba(201,162,75,.35),0_14px_30px_-26px_rgba(74,3,7,.5)]">
@@ -6189,7 +6448,7 @@
         </div></div>
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Haji <svg class="" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
         <div class="sub"><a href="haji.html#pakej">Pakej Haji PJH 1448H</a><a href="haji.html#perjalanan">Perjalanan haji</a><a href="haji.html#kelebihan">Kelebihan haji bersama KRS</a><a href="haji.html#syarat">Syarat &amp; pendaftaran</a><a href="haji.html#lesen">Lesen PJH</a><a data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295">WhatsApp unit haji</a></div></div>
-      <a class="navl" href="index.html#pelancongan">Pelancongan</a>
+      <a class="navl" href="pelancongan.html">Pelancongan</a>
       <div class="dd relative"><button aria-current="true" class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Info <svg class="" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
         <div class="sub"><a href="index.html#daftar">Cara mendaftar</a><a href="index.html#galeri">Galeri jemaah</a><a href="index.html#faq">Soalan lazim</a><a href="visa.html">Visa</a><a href="ticketing.html">Tiket penerbangan</a></div></div>
       <a class="navl" href="ejen.html">Ejen KRS</a>
@@ -6259,7 +6518,7 @@
   <div class="wrap grid sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.35fr] gap-10 [&_h3]:text-white [&_h3]:text-[16px] [&_h3]:mb-2.5 [&_li>a]:inline-flex [&_li>a]:items-center [&_li>a]:min-h-9">
     <div><span class="inline-block bg-white rounded-xl px-3 py-2"><img data-i="logo" alt="KRS Travel" class="h-14 w-auto"></span><h2 class="text-white text-[18.9px] mt-5">KRS Travel Sdn Bhd</h2><p class="text-[12.5px] font-medium">477239-X, KPK/LKU 3590, PJH 22/1448H</p>
       <h3 class="mt-6">Maklumat hubungan</h3><p class="flex items-center gap-2 font-head font-bold text-[17.3px] text-[#e7dcc8]"><a class="inline-flex items-center gap-2 min-h-11" data-wa="Salam KRS Travel."><svg class="size-5 text-goldlt" aria-hidden="true"><use href="#i-wa"/></svg>010-279 0458</a><button id="copy" class="size-11 grid place-items-center rounded-lg hover:bg-white/8 hover:text-white" aria-label="Salin nombor telefon"><svg class="size-4" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="copied" class="text-[12.5px] font-body font-normal" role="status"></span></p><p class="text-[13.4px]">Telefon <a href="tel:+6067613666">06-761 3666</a><br><a href="mailto:krstravelhq@gmail.com">krstravelhq@gmail.com</a></p></div>
-    <div><h3>Pakej</h3><ul><li><a href="index.html#jadual">Semua tarikh</a></li><li><a href="index.html#umrah">Umrah</a></li><li><a href="haji.html">Haji PJH 1448H</a></li><li><a href="index.html#pelancongan">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="visa.html">Visa</a></li><li><a href="ticketing.html">Tiket penerbangan</a></li></ul></div>
+    <div><h3>Pakej</h3><ul><li><a href="index.html#jadual">Semua tarikh</a></li><li><a href="index.html#umrah">Umrah</a></li><li><a href="haji.html">Haji PJH 1448H</a></li><li><a href="pelancongan.html">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="visa.html">Visa</a></li><li><a href="ticketing.html">Tiket penerbangan</a></li></ul></div>
     <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="index.html#galeri">Galeri</a></li><li><a href="index.html#faq">Soalan lazim</a></li><li><a href="ejen.html#jadi-ejen">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
     <div class="[&_svg]:size-4 [&_svg]:text-goldlt [&_svg]:mt-1 [&_svg]:flex-none [&>p]:flex [&>p]:gap-2 [&>p]:mb-4 [&>p]:text-[13px] [&_b]:block [&_b]:font-head [&_b]:text-[14.7px] [&_b]:text-[#eadcc0]"><h3>Kunjungi pejabat kami</h3><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Ibu pejabat Seremban</b>No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban, Negeri Sembilan</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Ampang</b>Block C-11-1, Pusat Perdagangan, Jalan Dagang Besar, Taman Dagang, 68000 Ampang</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Kota Bharu</b>Lot No. 841, Seksyen 11, Jalan Tok Hakim, 15000 Kota Bharu</span></p></div>
   </div>
@@ -6321,10 +6580,10 @@ const PROG={
   {i:'p6',a:'Haji',b:'Ajwa Gold',t:'Pakej Haji Ajwa Gold',p:136000,r:['20 hingga 24 hari','Komersial, kelas perniagaan','Makkah Hotel ±50 m, Grand Millennium Al Haram (Suite) ±50 m'],g:['Bilik ber-4','PJH 1448H'],hj:'ajwa-gold'}],
   n:['Harga sudah termasuk Bayaran Haji PJH RM23,398','Pakej ini untuk bakal haji yang menerima surat tawaran Tabung Haji bagi musim 1448H / 2027. Hotel di Aziziyah adalah bilik berkumpulan.','Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H.']},
  pelancongan:{l:'Pelancongan',items:[
-  {i:'t1',a:'Jelajah',b:'Uzbekistan',t:'Uzbekistan',p:7388,r:['8 hari 6 malam','Uzbekistan Airways','Tashkent, Bukhara, Samarkand'],g:['Fullboard']},
-  {i:'t2',a:'Jelajah',b:'Balkan',t:'Balkan 4 Negara',p:8588,r:['9 hari 7 malam','Turkish, Qatar atau Emirates','Turkiye, Bulgaria, Macedonia Utara, Greece'],g:['Fullboard']},
-  {i:'t3',a:'Jelajah',b:'Yunnan',t:'Yunnan China',p:4688,r:['9 hari 7 malam','Batik Air dari Subang','Kunming, Dali, Lijiang, Shangri-La'],g:['Mesra Muslim']},
-  {i:'t4',a:'Jelajah',b:'Korea',t:'Korea Selatan',p:4100,r:['6 hari 4 malam','Malaysia Airlines','Seoul, Incheon, Pulau Nami'],g:['Mesra Muslim']}],
+  {i:'t1',a:'Jelajah',b:'Uzbekistan',t:'Uzbekistan',p:7388,r:['8 hari 6 malam','Uzbekistan Airways','Tashkent, Bukhara, Samarkand'],g:['Fullboard'],ds:'uzbekistan'},
+  {i:'t2',a:'Jelajah',b:'Balkan',t:'Balkan 4 Negara',p:8588,r:['9 hari 7 malam','Turkish, Qatar atau Emirates','Turkiye, Bulgaria, Macedonia Utara, Greece'],g:['Fullboard'],ds:'balkan'},
+  {i:'t3',a:'Jelajah',b:'Yunnan',t:'Yunnan China',p:4688,r:['9 hari 7 malam','Batik Air dari Subang','Kunming, Dali, Lijiang, Shangri-La'],g:['Mesra Muslim'],ds:'yunnan'},
+  {i:'t4',a:'Jelajah',b:'Korea',t:'Korea Selatan',p:4100,r:['6 hari 4 malam','Malaysia Airlines','Seoul, Incheon, Pulau Nami'],g:['Mesra Muslim'],ds:'south-korea'}],
   n:['Ada rombongan keluarga, sekolah atau syarikat?','Kami susun itinerari dalam dan luar negara mengikut bajet anda. Pulau Redang dari RM555, Pulau Perhentian dari RM550.','Salam KRS Travel, saya ingin sebut harga pelancongan.']}};
 
 /* ---------- Halaman Ticketing: kandungan daripada krstravel.com.my/ticketing ---------- */
