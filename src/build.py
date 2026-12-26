@@ -23,7 +23,7 @@ LG=[]
 for i,(f,n) in enumerate(L): I[f'l{i}']=enc(f'rakan/{f}.webp',300,q=85,alpha=True);LG.append([f'l{i}',n])
 A=[]
 for a in json.load(open('agents.json',encoding='utf8')):
-    f,n,s,w=a['foto'],a['nama'],a['negeri'],a['telefon'];k=f'e{len(A)}';I[k]=enc(f'ejen/{f}.webp',200,q=74);A.append(dict(i=k,n=n,s=s,w='6'+re.sub(r'\D','',w)))
+    f,n,s,w=a['foto'],a['nama'],a['negeri'],a['telefon'];k=f'e{len(A)}';I[k]=enc(f'ejen/{f}.webp',200,q=74);A.append(dict(i=k,n=n,s=s,w='6'+re.sub(r'\D','',w),t=w,f=f))
 names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x mail phone at-sign'.split()
 sp=''
 for n in names:
@@ -76,7 +76,7 @@ def page(name,src,script,title,search,imgs,nav,light=False):
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin minta sebut harga tiket penerbangan." data-no="60192903867" class="fixed').replace('Tanya pakej umrah','Tanya harga tiket').replace('Tanya pakej di WhatsApp','Tanya harga tiket di WhatsApp')
     if name=='visa.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin bertanya tentang urusan visa." class="fixed').replace('Tanya pakej umrah','Tanya urusan visa').replace('Tanya pakej di WhatsApp','Tanya urusan visa di WhatsApp')
-    write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,[])
+    write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,A if name=='ejen.html' else [])
 
 V={'logo':I['logo'],'hq':enc('tentang/krstravel-hq.webp',1100,q=78),'grp':enc('tentang/pejabat-krs-group.webp',900,q=78),'ceo':enc('tentang/ceo-hj-mohammad-ssunaibari.webp',520,q=84,alpha=True)}
 for k,f in dict(d1='director-mohammad-yusoff-khalili',d2='director-ahmad-ridhwan').items(): V[k]=enc(f'tentang/{f}.webp',260,crop=(.15,.14,.85,.84),q=82)
@@ -102,6 +102,9 @@ page('visa.html','visa.html','visa.js','Urusan visa KRS Travel','Visa services p
 Tk={'logo':I['logo'],'hero':enc('ticketing/hero-ticketing-malaysia-airlines.webp',1200,q=80),'pA':enc('rakan/ticketing-amal-malaysia-airlines-umrah-1448h-promo.webp',904,q=80),'pO':enc('rakan/ticketing-oman-air-flight-details.webp',904,q=80),'am1':enc('rakan/rakan-amal-sijil-strategic-umrah-partners-1448h.webp',900,q=78),'am2':enc('rakan/rakan-amal-menandatangani-kontrak-1448h.webp',900,q=78)}
 for f in ('malaysia-airlines','saudia','oman-air','flynas','emirates','skyteam','iata'): Tk['r-'+f]=enc(f'rakan/{f}.webp',300,q=85,alpha=True)
 page('ticketing.html','ticketing.html','ticketing.js','Ticketing KRS Travel','Flight ticket and hotel booking page for KRS Travel in Bahasa Melayu. Domestic, international and group tickets, hotels and corporate travel, umrah flight posters, the AMAL by Malaysia Airlines partnership, passenger details needed and four booking steps, with a WhatsApp quote request.',Tk,'Info',True)
+
+Ej={'logo':I['logo'],'qr':enc('qr/pendaftaran-ejen-umrah.webp',450,q=88),'poster':enc('ejen/kempen-ejen-umrah-2026.webp',1200,q=76),**{a['i']:I[a['i']] for a in A}}
+page('ejen.html','ejen.html','ejen.js','Ejen KRS Travel','Agent directory page for KRS Travel in Bahasa Melayu. Filter registered umrah agents by state, see each photo and WhatsApp number, and read the offer for becoming an umrah agent, with commission, a free umrah target and a registration code.',Ej,'Ejen KRS',True)
 
 if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631
