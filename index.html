@@ -34,6 +34,8 @@
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --aspect-video: 16 / 9;
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -203,6 +205,9 @@
   }
 }
 @layer utilities {
+  .\[container-type\:size\] {
+    container-type: size;
+  }
   .sr-only {
     position: absolute;
     width: 1px;
@@ -277,6 +282,9 @@
   .right-2\.5 {
     right: calc(var(--spacing) * 2.5);
   }
+  .right-3 {
+    right: calc(var(--spacing) * 3);
+  }
   .right-4 {
     right: calc(var(--spacing) * 4);
   }
@@ -292,6 +300,9 @@
   .bottom-2\.5 {
     bottom: calc(var(--spacing) * 2.5);
   }
+  .bottom-3 {
+    bottom: calc(var(--spacing) * 3);
+  }
   .bottom-4 {
     bottom: calc(var(--spacing) * 4);
   }
@@ -303,6 +314,9 @@
   }
   .left-3\.5 {
     left: calc(var(--spacing) * 3.5);
+  }
+  .left-4 {
+    left: calc(var(--spacing) * 4);
   }
   .left-\[\.8\%\] {
     left: .8%;
@@ -324,6 +338,9 @@
   }
   .z-50 {
     z-index: 50;
+  }
+  .m-0 {
+    margin: calc(var(--spacing) * 0);
   }
   .m-auto {
     margin: auto;
@@ -384,6 +401,9 @@
   }
   .mt-12 {
     margin-top: calc(var(--spacing) * 12);
+  }
+  .mt-14 {
+    margin-top: calc(var(--spacing) * 14);
   }
   .mt-auto {
     margin-top: auto;
@@ -484,6 +504,9 @@
   .aspect-square {
     aspect-ratio: 1 / 1;
   }
+  .aspect-video {
+    aspect-ratio: var(--aspect-video);
+  }
   .\!size-9 {
     width: calc(var(--spacing) * 9) !important;
     height: calc(var(--spacing) * 9) !important;
@@ -520,6 +543,10 @@
     width: calc(var(--spacing) * 6);
     height: calc(var(--spacing) * 6);
   }
+  .size-6\.5 {
+    width: calc(var(--spacing) * 6.5);
+    height: calc(var(--spacing) * 6.5);
+  }
   .size-7 {
     width: calc(var(--spacing) * 7);
     height: calc(var(--spacing) * 7);
@@ -544,6 +571,10 @@
     width: calc(var(--spacing) * 12);
     height: calc(var(--spacing) * 12);
   }
+  .size-12\.5 {
+    width: calc(var(--spacing) * 12.5);
+    height: calc(var(--spacing) * 12.5);
+  }
   .size-14 {
     width: calc(var(--spacing) * 14);
     height: calc(var(--spacing) * 14);
@@ -559,6 +590,10 @@
   .size-\[46px\] {
     width: 46px;
     height: 46px;
+  }
+  .size-\[72px\] {
+    width: 72px;
+    height: 72px;
   }
   .size-\[104px\] {
     width: 104px;
@@ -602,6 +637,9 @@
   .h-\[88px\] {
     height: 88px;
   }
+  .h-\[230px\] {
+    height: 230px;
+  }
   .h-\[320px\] {
     height: 320px;
   }
@@ -610,6 +648,9 @@
   }
   .h-auto {
     height: auto;
+  }
+  .h-dvh {
+    height: 100dvh;
   }
   .h-full {
     height: 100%;
@@ -622,6 +663,9 @@
   }
   .max-h-\[340px\] {
     max-height: 340px;
+  }
+  .max-h-none {
+    max-height: none;
   }
   .\!min-h-11 {
     min-height: calc(var(--spacing) * 11) !important;
@@ -641,6 +685,9 @@
   .min-h-11 {
     min-height: calc(var(--spacing) * 11);
   }
+  .min-h-11\.5 {
+    min-height: calc(var(--spacing) * 11.5);
+  }
   .min-h-12 {
     min-height: calc(var(--spacing) * 12);
   }
@@ -649,6 +696,9 @@
   }
   .min-h-28 {
     min-height: calc(var(--spacing) * 28);
+  }
+  .min-h-\[60px\] {
+    min-height: 60px;
   }
   .min-h-\[300px\] {
     min-height: 300px;
@@ -689,6 +739,12 @@
   .w-\[74px\] {
     width: 74px;
   }
+  .w-\[78px\] {
+    width: 78px;
+  }
+  .w-\[126px\] {
+    width: 126px;
+  }
   .w-\[150px\] {
     width: 150px;
   }
@@ -706,6 +762,9 @@
   }
   .w-max {
     width: max-content;
+  }
+  .w-screen {
+    width: 100vw;
   }
   .\!max-w-\[720px\] {
     max-width: 720px !important;
@@ -803,6 +862,9 @@
   .max-w-full {
     max-width: 100%;
   }
+  .max-w-none {
+    max-width: none;
+  }
   .min-w-0 {
     min-width: calc(var(--spacing) * 0);
   }
@@ -843,6 +905,10 @@
   }
   .cursor-pointer {
     cursor: pointer;
+  }
+  .touch-pan-y {
+    --tw-pan-y: pan-y;
+    touch-action: var(--tw-pan-x,) var(--tw-pan-y,) var(--tw-pinch-zoom,);
   }
   .snap-x {
     scroll-snap-type: x var(--tw-scroll-snap-strictness);
@@ -894,6 +960,9 @@
   }
   .items-stretch {
     align-items: stretch;
+  }
+  .\[justify-content\:safe_center\] {
+    justify-content: safe center;
   }
   .justify-between {
     justify-content: space-between;
@@ -990,6 +1059,9 @@
   }
   .gap-y-7 {
     row-gap: calc(var(--spacing) * 7);
+  }
+  .gap-y-8 {
+    row-gap: calc(var(--spacing) * 8);
   }
   .self-center {
     align-self: center;
@@ -1106,6 +1178,10 @@
     border-style: var(--tw-border-style);
     border-width: 2px;
   }
+  .border-3 {
+    border-style: var(--tw-border-style);
+    border-width: 3px;
+  }
   .border-4 {
     border-style: var(--tw-border-style);
     border-width: 4px;
@@ -1207,6 +1283,12 @@
     border-color: color-mix(in srgb, #c9a24b 55%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-gold) 55%, transparent);
+    }
+  }
+  .border-gold\/60 {
+    border-color: color-mix(in srgb, #c9a24b 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-gold) 60%, transparent);
     }
   }
   .border-goldlt {
@@ -1326,6 +1408,9 @@
   .bg-\[\#0f0f0f\] {
     background-color: #0f0f0f;
   }
+  .bg-\[\#5c0309\] {
+    background-color: #5c0309;
+  }
   .bg-\[\#25d366\] {
     background-color: #25d366;
   }
@@ -1350,6 +1435,9 @@
   .bg-\[\#efdcdc\] {
     background-color: #efdcdc;
   }
+  .bg-\[\#f1e6cd\] {
+    background-color: #f1e6cd;
+  }
   .bg-\[\#f1f1f2\] {
     background-color: #f1f1f2;
   }
@@ -1370,6 +1458,9 @@
   }
   .bg-\[\#fffdfa\] {
     background-color: #fffdfa;
+  }
+  .bg-\[rgba\(28\,5\,7\,\.93\)\] {
+    background-color: rgba(28,5,7,.93);
   }
   .bg-bar {
     background-color: var(--color-bar);
@@ -1422,6 +1513,9 @@
       background-color: color-mix(in oklab, var(--color-gold) 30%, transparent);
     }
   }
+  .bg-ink {
+    background-color: var(--color-ink);
+  }
   .bg-maroon {
     background-color: var(--color-maroon);
   }
@@ -1468,6 +1562,12 @@
     background-color: color-mix(in srgb, #fff 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+  .bg-white\/15 {
+    background-color: color-mix(in srgb, #fff 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 15%, transparent);
     }
   }
   .bg-white\/60 {
@@ -1523,6 +1623,9 @@
   }
   .object-\[50\%_25\%\] {
     object-position: 50% 25%;
+  }
+  .object-\[55\%_62\%\] {
+    object-position: 55% 62%;
   }
   .object-\[82\%_100\%\] {
     object-position: 82% 100%;
@@ -1604,6 +1707,9 @@
   }
   .px-\[21\.5px\] {
     padding-inline: 21.5px;
+  }
+  .px-\[72px\] {
+    padding-inline: 72px;
   }
   .\!py-1 {
     padding-block: calc(var(--spacing) * 1) !important;
@@ -2138,6 +2244,9 @@
   .text-\[\#d9c9ae\] {
     color: #d9c9ae;
   }
+  .text-\[\#e6d3ae\] {
+    color: #e6d3ae;
+  }
   .text-\[\#e6d9c2\] {
     color: #e6d9c2;
   }
@@ -2146,6 +2255,12 @@
   }
   .text-\[\#eadcc0\] {
     color: #eadcc0;
+  }
+  .text-\[\#ecd08c\] {
+    color: #ecd08c;
+  }
+  .text-\[\#f0dfb8\] {
+    color: #f0dfb8;
   }
   .text-\[\#f3ca58\] {
     color: #f3ca58;
@@ -2226,6 +2341,10 @@
     --tw-shadow: 0 18px 34px -26px var(--tw-shadow-color, rgba(74,3,7,.6));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .shadow-\[0_30px_80px_-20px_rgba\(0\,0\,0\,\.7\)\] {
+    --tw-shadow: 0 30px 80px -20px var(--tw-shadow-color, rgba(0,0,0,.7));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-\[0_40px_60px_-25px_rgba\(42\,2\,4\,\.55\)\] {
     --tw-shadow: 0 40px 60px -25px var(--tw-shadow-color, rgba(42,2,4,.55));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2281,6 +2400,11 @@
   .filter {
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
   }
+  .backdrop-blur-\[14px\] {
+    --tw-backdrop-blur: blur(14px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
   .transition {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -2307,6 +2431,17 @@
   .duration-700 {
     --tw-duration: 700ms;
     transition-duration: 700ms;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .\[scrollbar-width\:none\] {
+    scrollbar-width: none;
   }
   .group-hover\:scale-105 {
     &:is(:where(.group):hover *) {
@@ -2395,6 +2530,11 @@
       @supports (color: color-mix(in lab, red, red)) {
         background-color: color-mix(in oklab, var(--color-black) 75%, transparent);
       }
+    }
+  }
+  .backdrop\:bg-transparent {
+    &::backdrop {
+      background-color: transparent;
     }
   }
   .before\:absolute {
@@ -2940,6 +3080,11 @@
       display: none;
     }
   }
+  .max-sm\:w-full {
+    @media (width < 40rem) {
+      width: 100%;
+    }
+  }
   .max-sm\:snap-x {
     @media (width < 40rem) {
       scroll-snap-type: x var(--tw-scroll-snap-strictness);
@@ -3022,6 +3167,11 @@
       }
     }
   }
+  .sm\:absolute {
+    @media (width >= 40rem) {
+      position: absolute;
+    }
+  }
   .sm\:top-\[4\.5\%\] {
     @media (width >= 40rem) {
       top: 4.5%;
@@ -3037,6 +3187,11 @@
       bottom: calc(var(--spacing) * 6);
     }
   }
+  .sm\:left-6 {
+    @media (width >= 40rem) {
+      left: calc(var(--spacing) * 6);
+    }
+  }
   .sm\:col-span-2 {
     @media (width >= 40rem) {
       grid-column: span 2 / span 2;
@@ -3050,6 +3205,16 @@
   .sm\:mt-2\.5 {
     @media (width >= 40rem) {
       margin-top: calc(var(--spacing) * 2.5);
+    }
+  }
+  .sm\:mt-4 {
+    @media (width >= 40rem) {
+      margin-top: calc(var(--spacing) * 4);
+    }
+  }
+  .sm\:block {
+    @media (width >= 40rem) {
+      display: block;
     }
   }
   .sm\:grid {
@@ -3096,6 +3261,12 @@
       height: 68px;
     }
   }
+  .sm\:size-\[84px\] {
+    @media (width >= 40rem) {
+      width: 84px;
+      height: 84px;
+    }
+  }
   .sm\:size-\[118px\] {
     @media (width >= 40rem) {
       width: 118px;
@@ -3115,6 +3286,11 @@
   .sm\:h-\[70\%\] {
     @media (width >= 40rem) {
       height: 70%;
+    }
+  }
+  .sm\:h-\[340px\] {
+    @media (width >= 40rem) {
+      height: 340px;
     }
   }
   .sm\:h-\[460px\] {
@@ -3155,6 +3331,11 @@
   .sm\:w-\[230px\] {
     @media (width >= 40rem) {
       width: 230px;
+    }
+  }
+  .sm\:w-\[430px\] {
+    @media (width >= 40rem) {
+      width: 430px;
     }
   }
   .sm\:w-full {
@@ -3215,6 +3396,11 @@
   .sm\:gap-7 {
     @media (width >= 40rem) {
       gap: calc(var(--spacing) * 7);
+    }
+  }
+  .sm\:rounded-\[20px\] {
+    @media (width >= 40rem) {
+      border-radius: 20px;
     }
   }
   .sm\:rounded-\[34px\] {
@@ -3293,6 +3479,11 @@
       padding-inline: calc(var(--spacing) * 6);
     }
   }
+  .sm\:px-7 {
+    @media (width >= 40rem) {
+      padding-inline: calc(var(--spacing) * 7);
+    }
+  }
   .sm\:px-8 {
     @media (width >= 40rem) {
       padding-inline: calc(var(--spacing) * 8);
@@ -3301,6 +3492,11 @@
   .sm\:py-1\.5 {
     @media (width >= 40rem) {
       padding-block: calc(var(--spacing) * 1.5);
+    }
+  }
+  .sm\:py-6 {
+    @media (width >= 40rem) {
+      padding-block: calc(var(--spacing) * 6);
     }
   }
   .sm\:py-\[22px\] {
@@ -3378,6 +3574,11 @@
       font-size: 17px;
     }
   }
+  .sm\:text-\[18px\] {
+    @media (width >= 40rem) {
+      font-size: 18px;
+    }
+  }
   .sm\:text-\[19px\] {
     @media (width >= 40rem) {
       font-size: 19px;
@@ -3391,6 +3592,11 @@
   .sm\:text-\[25\.6px\] {
     @media (width >= 40rem) {
       font-size: 25.6px;
+    }
+  }
+  .sm\:text-\[26px\] {
+    @media (width >= 40rem) {
+      font-size: 26px;
     }
   }
   .sm\:text-\[27px\] {
@@ -3532,6 +3738,11 @@
       aspect-ratio: 16/9;
     }
   }
+  .lg\:h-\[440px\] {
+    @media (width >= 64rem) {
+      height: 440px;
+    }
+  }
   .lg\:min-h-\[max\(100svh\,760px\)\] {
     @media (width >= 64rem) {
       min-height: max(100svh, 760px);
@@ -3640,6 +3851,11 @@
   .lg\:grid-cols-\[1fr_360px\] {
     @media (width >= 64rem) {
       grid-template-columns: 1fr 360px;
+    }
+  }
+  .lg\:grid-cols-\[1fr_380px\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 380px;
     }
   }
   .lg\:grid-cols-\[1fr_400px\] {
@@ -5200,6 +5416,66 @@
       display: none;
     }
   }
+  .\[\&\>button\]\:min-h-12 {
+    &>button {
+      min-height: calc(var(--spacing) * 12);
+    }
+  }
+  .\[\&\>button\]\:rounded-\[13px\] {
+    &>button {
+      border-radius: 13px;
+    }
+  }
+  .\[\&\>button\]\:px-8 {
+    &>button {
+      padding-inline: calc(var(--spacing) * 8);
+    }
+  }
+  .\[\&\>button\]\:text-\[16px\] {
+    &>button {
+      font-size: 16px;
+    }
+  }
+  .\[\&\>button\]\:font-semibold {
+    &>button {
+      --tw-font-weight: var(--font-weight-semibold);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+  .\[\&\>button\]\:text-soft {
+    &>button {
+      color: var(--color-soft);
+    }
+  }
+  .\[\&\>button\]\:transition {
+    &>button {
+      transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+      transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+      transition-duration: var(--tw-duration, var(--default-transition-duration));
+    }
+  }
+  .\[\&\>button\]\:max-sm\:flex-1 {
+    &>button {
+      @media (width < 40rem) {
+        flex: 1;
+      }
+    }
+  }
+  .\[\&\>button\:hover\]\:text-maroon {
+    &>button:hover {
+      color: var(--color-maroon);
+    }
+  }
+  .\[\&\>button\[aria-pressed\=true\]\]\:bg-maroon {
+    &>button[aria-pressed=true] {
+      background-color: var(--color-maroon);
+    }
+  }
+  .\[\&\>button\[aria-pressed\=true\]\]\:text-white {
+    &>button[aria-pressed=true] {
+      color: var(--color-white);
+    }
+  }
   .\[\&\>dd\]\:font-medium {
     &>dd {
       --tw-font-weight: var(--font-weight-medium);
@@ -6753,6 +7029,18 @@
   inherits: false;
   initial-value: 1;
 }
+@property --tw-pan-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-pan-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-pinch-zoom {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-scroll-snap-strictness {
   syntax: "*";
   inherits: false;
@@ -6893,7 +7181,47 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
   syntax: "*";
   inherits: false;
 }
@@ -6911,6 +7239,9 @@
       --tw-scale-x: 1;
       --tw-scale-y: 1;
       --tw-scale-z: 1;
+      --tw-pan-x: initial;
+      --tw-pan-y: initial;
+      --tw-pinch-zoom: initial;
       --tw-scroll-snap-strictness: proximity;
       --tw-border-style: solid;
       --tw-leading: initial;
@@ -6943,7 +7274,17 @@
       --tw-drop-shadow-color: initial;
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
       --tw-duration: initial;
+      --tw-ease: initial;
       --tw-content: "";
     }
   }
@@ -6980,7 +7321,7 @@
         <div class="sub"><a href="haji.html#pakej">Pakej Haji PJH 1448H</a><a href="haji.html#perjalanan">Perjalanan haji</a><a href="haji.html#kelebihan">Kelebihan haji bersama KRS</a><a href="haji.html#syarat">Syarat &amp; pendaftaran</a><a href="haji.html#lesen">Lesen PJH</a><a data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295">WhatsApp unit haji</a></div></div>
       <a class="navl" href="pelancongan.html">Pelancongan</a>
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Info <svg class="" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-        <div class="sub"><a href="#daftar">Cara mendaftar</a><a href="#galeri">Galeri jemaah</a><a href="soalan-lazim.html">Soalan lazim</a><a href="visa.html">Visa</a><a href="ticketing.html">Tiket penerbangan</a><a href="pembiayaan-maybank.html">Pembiayaan Maybank</a></div></div>
+        <div class="sub"><a href="#daftar">Cara mendaftar</a><a href="galeri.html">Galeri jemaah</a><a href="soalan-lazim.html">Soalan lazim</a><a href="visa.html">Visa</a><a href="ticketing.html">Tiket penerbangan</a><a href="pembiayaan-maybank.html">Pembiayaan Maybank</a></div></div>
       <a class="navl" href="ejen.html">Ejen KRS</a>
       <a class="navl" href="hubungi-kami.html">Hubungi</a>
     </nav>
@@ -7100,7 +7441,7 @@
 <!-- ============ GALLERY ============ -->
 <section id="galeri" class="sec sandy">
   <div class="wrap">
-    <div class="flex flex-wrap items-end justify-between gap-6"><div><p class="kick">Galeri jemaah</p><h2 class="h2 max-w-[612px]">Dari KLIA hingga ke hadapan Kaabah, bersama-sama.</h2></div><a class="btn btn-g" href="https://krstravel.com.my/galeri-foto" target="_blank" rel="noopener">Buka galeri penuh <svg class="" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+    <div class="flex flex-wrap items-end justify-between gap-6"><div><p class="kick">Galeri jemaah</p><h2 class="h2 max-w-[612px]">Dari KLIA hingga ke hadapan Kaabah, bersama-sama.</h2></div><a class="btn btn-g" href="galeri.html">Buka galeri penuh <svg class="" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
     <ul id="gal" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-9"></ul>
     <div class="mt-5 rounded-2xl border border-gold/30 px-5 py-4 flex flex-wrap items-center gap-2.5"><p class="text-[11.8px] font-semibold tracking-[.14em] uppercase text-bronze mr-2">Liputan media</p><span class="contents [&>i]:not-italic [&>i]:rounded-full [&>i]:bg-white [&>i]:border [&>i]:border-maroon/12 [&>i]:px-3.5 [&>i]:py-1.5 [&>i]:text-[13.8px] [&>i]:font-medium"><i>Kosmo!</i><i>Utusan Malaysia</i><i>Astro Awani</i><i>TV1</i><i>TV9</i></span><a class="lg:ml-auto inline-flex items-center gap-2 min-h-11 text-maroon font-medium text-[14px] hover:gap-3 transition-all" href="tentang-kami.html#media">Baca liputan <svg class="size-4" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
   </div>
@@ -7121,7 +7462,7 @@
 </section>
 
 <!-- ============ TESTIMONIALS ============ -->
-<section class="sec">
+<section id="testimoni" class="sec">
   <div class="wrap"><p class="kick">Suara jemaah</p><h2 class="h2 max-w-[612px]">Dengar sendiri daripada mereka yang sudah pulang.</h2>
     <div class="grid lg:grid-cols-[1.3fr_1fr] gap-5 mt-9">
       <figure class="khatam rounded-[22px] p-7 sm:p-9 text-white flex flex-col min-h-[420px]"><span class="font-head font-extrabold text-gold text-[74px] leading-[.6] pt-5" aria-hidden="true">“</span>
@@ -7178,7 +7519,7 @@
     <div><span class="inline-block bg-white rounded-xl px-3 py-2"><img data-i="logo" alt="KRS Travel" class="h-14 w-auto"></span><h2 class="text-white text-[18.9px] mt-5">KRS Travel Sdn Bhd</h2><p class="text-[12.5px] font-medium">477239-X, KPK/LKU 3590, PJH 22/1448H</p>
       <h3 class="mt-6">Maklumat hubungan</h3><p class="flex items-center gap-2 font-head font-bold text-[17.3px] text-[#e7dcc8]"><a class="inline-flex items-center gap-2 min-h-11" data-wa="Salam KRS Travel."><svg class="size-5 text-goldlt" aria-hidden="true"><use href="#i-wa"/></svg>010-279 0458</a><button id="copy" class="size-11 grid place-items-center rounded-lg hover:bg-white/8 hover:text-white" aria-label="Salin nombor telefon"><svg class="size-4" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="copied" class="text-[12.5px] font-body font-normal" role="status"></span></p><p class="text-[13.4px]">Telefon <a href="tel:+6067613666">06-761 3666</a><br><a href="mailto:krstravelhq@gmail.com">krstravelhq@gmail.com</a></p></div>
     <div><h3>Pakej</h3><ul><li><a href="#jadual">Semua tarikh</a></li><li><a href="#pakej" data-prog="umrah">Umrah</a></li><li><a href="haji.html">Haji PJH 1448H</a></li><li><a href="pelancongan.html">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="visa.html">Visa</a></li><li><a href="ticketing.html">Tiket penerbangan</a></li><li><a href="pembiayaan-maybank.html">Pembiayaan Maybank</a></li></ul></div>
-    <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="#galeri">Galeri</a></li><li><a href="soalan-lazim.html">Soalan lazim</a></li><li><a href="ejen.html#jadi-ejen">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
+    <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="galeri.html">Galeri</a></li><li><a href="soalan-lazim.html">Soalan lazim</a></li><li><a href="ejen.html#jadi-ejen">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
     <div class="[&_svg]:size-4 [&_svg]:text-goldlt [&_svg]:mt-1 [&_svg]:flex-none [&>p]:flex [&>p]:gap-2 [&>p]:mb-4 [&>p]:text-[13px] [&_b]:block [&_b]:font-head [&_b]:text-[14.7px] [&_b]:text-[#eadcc0]"><h3>Kunjungi pejabat kami</h3><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Ibu pejabat Seremban</b>No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban, Negeri Sembilan</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Ampang</b>Block C-11-1, Pusat Perdagangan, Jalan Dagang Besar, Taman Dagang, 68000 Ampang</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Kota Bharu</b>Lot No. 841, Seksyen 11, Jalan Tok Hakim, 15000 Kota Bharu</span></p></div>
   </div>
   <div class="wrap mt-10"><div class="border-t border-goldlt/20 pt-5 flex flex-wrap justify-between gap-3 text-[12.5px]"><p>© 2026 KRS Travel Sdn Bhd. Hak cipta terpelihara.</p><p class="text-goldlt font-head font-bold text-[15px]">Dari Hati Untuk Ilahi</p></div></div>

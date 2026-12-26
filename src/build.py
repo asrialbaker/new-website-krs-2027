@@ -1,3 +1,4 @@
+import shutil
 import re,json,base64,io,os,glob
 from PIL import Image,ImageOps
 R=os.path.join(os.environ.get('WEBKRS','../../webkrs' if os.path.isdir('../../webkrs') else '../../asrialbaker/webkrs'),'site-live/images/')
@@ -171,6 +172,25 @@ page('soalan-lazim.html','soalan-lazim.html','soalan-lazim.js','Soalan lazim KRS
 
 Mb={'logo':I['logo'],'hero':enc('pembiayaan/pembiayaan-haji-umrah-hero.png',1100,q=78),'info':enc('pembiayaan/hukum-berhutang-haji-mufti-selangor.png',940,q=82)}
 page('pembiayaan-maybank.html','pembiayaan-maybank.html','pembiayaan-maybank.js','Pembiayaan haji dan umrah Maybank | KRS Travel','Maybank Islamic haji and umrah financing page for KRS Travel in Bahasa Melayu. Safa and Marwa eligibility and limits, profit rate and charges, shariah guidance from the muftis, documents and official Maybank forms, and three steps to apply.',Mb,'Info',True)
+
+# Galeri: album dalam galeri.json, foto disimpan dalam galeri/aset
+shutil.rmtree(OUT+'galeri/aset',ignore_errors=True);os.makedirs(OUT+'galeri/aset')
+def gambar(f,n,w,h=None,c=None,q=78):
+    m=Image.open(R+f).convert('RGB')
+    if c:X,Y=m.size;m=m.crop([int(c[0]*X),int(c[1]*Y),int(c[2]*X),int(c[3]*Y)])
+    if h:m=ImageOps.fit(m,(min(w,m.width),round(min(w,m.width)*h/w)),centering=(.5,.35))
+    else:m.thumbnail((w,1200))
+    m.save(OUT+f'galeri/aset/{n}.webp','WEBP',quality=q,method=6);return round(m.width/m.height,3)
+G=[]
+for a in json.load(open('galeri.json',encoding='utf8')):
+    F=[]
+    for i,(f,t,*c) in enumerate(a['f'],1):
+        c=c[0] if c else None;n=f'{a["id"]}-{i}';F.append([n,gambar(f+'.webp',n,1500,c=c),t]);gambar(f+'.webp',n+'-k',200,144,c,72)
+    k=a.get('c',0);f,t,*c=a['f'][k];gambar(f+'.webp',a['id']+'-muka',840,560,c[0] if c else None);G.append([a['id'],a['k'],a['t'],a['d'],k,F])
+gambar('haji/galeri-1446-8.webp','hero',1600)
+for n,f in dict(v1='fikri-zamri-madinah-honeymoon-umrah',v2='fikri-zamri-mekah-hajarul-aswad',v3='ea-lahai-umrah-krs-part1-makkah',v4='ea-lahai-umrah-krs-part2-madinah').items(): gambar(f'galeri/yt-{f}.webp',n,1280);gambar(f'galeri/yt-{f}.webp',n+'-k',280,158,q=74)
+G=G[1:]+G[:1]  # album haji sudah dipaparkan besar di atas
+page('galeri.html','galeri.html','galeri.js','Galeri jemaah KRS Travel','Photo and video gallery page for KRS Travel in Bahasa Melayu. Albums by event with a filter and full screen photo viewer: haji 1446H, umrah courses, departures from KLIA and a branch opening, plus four umrah travel videos from YouTube.',{'logo':I['logo']},'Info',True,G)
 
 if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631

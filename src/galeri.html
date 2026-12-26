@@ -1,0 +1,33 @@
+<!-- ============ GALERI ============ -->
+<section id="galeri-krs" class="py-10 lg:py-14 pb-14 lg:pb-27"><div class="wrap">
+  <nav aria-label="Laluan" class="flex items-center gap-2 text-[13.5px]"><a href="index.html" class="font-semibold text-maroon hover:underline underline-offset-4 min-h-9 inline-flex items-center">Utama</a>__ic:chevron-right:size-3.5 text-gold__<span class="text-soft" aria-current="page">Galeri</span></nav>
+  <div class="flex flex-wrap items-end justify-between gap-6 mt-4"><div><h1 class="font-head font-bold text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.06] tracking-[-.025em]">Galeri jemaah KRS.</h1><p class="lede !mt-3 max-w-[560px]">Dari kursus di Seremban hingga ke Masjidil Haram, dirakam bersama jemaah kami.</p></div>
+    <div id="tab" role="group" aria-label="Jenis galeri" class="flex max-sm:w-full rounded-[18px] bg-[#f1e6cd] p-1.5 [&>button]:max-sm:flex-1 [&>button]:min-h-12 [&>button]:px-8 [&>button]:rounded-[13px] [&>button]:font-semibold [&>button]:text-[16px] [&>button]:text-soft [&>button]:transition [&>button:hover]:text-maroon [&>button[aria-pressed=true]]:bg-maroon [&>button[aria-pressed=true]]:text-white"><button type="button" data-tab="foto">Foto</button><button type="button" data-tab="video">Video</button></div></div>
+
+  <div id="pFoto" class="mt-7">
+    <button id="utamaA" type="button" class="gph relative block w-full overflow-hidden rounded-[26px] text-left text-white shadow-[0_40px_60px_-45px_rgba(74,3,7,.7)]"><img src="galeri/aset/hero.webp" alt="Rombongan jemaah haji KRS berpakaian ihram di Masjidil Haram" class="block w-full h-[230px] sm:h-[340px] lg:h-[440px] object-cover object-[55%_62%]">
+      <span class="sm:absolute sm:left-6 sm:bottom-6 sm:w-[430px] sm:rounded-[20px] bg-[#5c0309] p-5 sm:px-7 sm:py-6 flex sm:block items-center justify-between gap-4"><span><b class="block font-head font-bold text-[20px] sm:text-[26px] leading-tight tracking-[-.02em]">Musim haji 1446H</b><span class="block text-[14.5px] text-[#f0dfb8] mt-1">9 foto dari Makkah dan Mina</span></span><span class="btn btn-sm btn-gold sm:mt-4 flex-none">Buka album</span></span></button>
+    <div class="flex flex-wrap items-center justify-between gap-4 mt-10"><div id="ck" role="group" aria-label="Tapis album" class="flex flex-wrap gap-2"></div><p id="kira" aria-live="polite" class="text-[15px] text-soft"></p></div>
+    <ul id="al" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8 mt-6"></ul>
+  </div>
+
+  <div id="pVideo" hidden class="mt-7 grid lg:grid-cols-[1fr_380px] gap-6 lg:gap-8 items-start"><div class="min-w-0"><div id="vp" class="relative aspect-video overflow-hidden rounded-[24px] bg-ink shadow-[0_40px_60px_-45px_rgba(74,3,7,.7)]"></div><h2 id="vt" class="text-[22px] sm:text-[26px] leading-tight tracking-[-.02em] mt-5"></h2><p id="vc" class="text-[15px] text-soft mt-1"></p></div><ul id="vl" class="grid gap-2.5"></ul></div>
+
+  <div class="card !rounded-[22px] !bg-white/85 mt-14 px-6 sm:px-8 py-7 flex flex-wrap items-center justify-between gap-5"><div><h2 class="text-[22px] tracking-[-.02em]">Dengar cerita jemaah kami.</h2><p class="text-[15px] text-soft mt-1">Tonton pengalaman jemaah umrah dan haji KRS.</p></div><a class="btn btn-p" href="index.html#testimoni">Suara jemaah</a></div>
+</div></section>
+
+<dialog id="lb" aria-label="Paparan foto" class="fixed inset-0 m-0 p-0 w-screen h-dvh max-w-none max-h-none border-0 bg-[rgba(28,5,7,.93)] backdrop-blur-[14px] text-white overflow-hidden backdrop:bg-transparent">
+  <div class="absolute inset-0 px-4 sm:px-6 pt-4 pb-5 flex flex-col gap-3.5">
+    <div class="flex items-center justify-between gap-4"><span id="lbN" class="text-[15px] font-medium text-[#ecd08c]"></span><button id="lbX" type="button" aria-label="Tutup foto" class="lbb size-12.5 rounded-full bg-white/15 grid place-items-center">__ic:x:size-6__</button></div>
+    <div id="lbS" class="flex-1 min-h-0 flex items-center justify-center touch-pan-y [container-type:size]"><img id="lbI" alt="" draggable="false" class="object-cover rounded-[14px] select-none shadow-[0_30px_80px_-20px_rgba(0,0,0,.7)]"></div>
+    <button id="lbP" type="button" aria-label="Foto sebelumnya" class="lbb nv left-4 sm:left-6">__ic:chevron-left:size-6.5__</button><button id="lbA" type="button" aria-label="Foto seterusnya" class="lbb nv right-4 sm:right-6">__ic:chevron-right:size-6.5__</button>
+    <div aria-live="polite" class="text-center px-[72px]"><p id="lbC" class="font-head font-bold text-[17px] sm:text-[18px] leading-snug"></p><p id="lbT" class="text-[14.5px] text-[#e6d3ae] mt-0.5"></p></div>
+    <div id="lbL" class="flex gap-2 overflow-x-auto min-h-[60px] [justify-content:safe_center] [scrollbar-width:none]"></div>
+  </div></dialog>
+<style>
+.gph{cursor:zoom-in}.gph img{transition:transform .5s}.gph:hover img{transform:scale(1.04)}.gph:focus-visible{outline:3px solid #81040c;outline-offset:4px}
+#lb button{transition:transform .2s,opacity .2s}#lb button:focus-visible{outline:3px solid #ecd08c;outline-offset:2px}.lbb:hover{transform:scale(1.08)}
+#lb .nv{position:absolute;top:calc(50% - 56px);width:58px;height:58px;border-radius:50%;background:#fff;color:#81040c;display:grid;place-items:center}#lb .nv[hidden]{display:none}
+@media(max-width:760px){#lb .nv{top:auto;bottom:104px;width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.gph img,#lb button{transition:none}}
+</style>
