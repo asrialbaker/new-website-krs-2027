@@ -165,6 +165,9 @@ for d in D:
     assert '@@' not in h,re.findall('@@.{20}',h)
     page(f'destinasi/{d["id"]}.html',h,'destinasi.js',f'Pakej {d["n"]}, {d["h"]} | KRS Travel',f'{d["n"]} travel package page for KRS Travel in Bahasa Melayu, with the day by day itinerary, prices, hotels, what is included and how to register.',{'logo':fail('logo',I['logo'],'destinasi/'),**{x['id']:f'aset/{x["id"]}.webp' for x in [d,*q]}},'Pelancongan',True)
 
+Fq={'logo':I['logo'],'hero':enc('faq/konsultasi-perjalanan.jpg',1100,crop=(.4,0,1,1),q=78)}
+page('soalan-lazim.html','soalan-lazim.html','soalan-lazim.js','Soalan lazim KRS Travel','Frequently asked questions page for KRS Travel in Bahasa Melayu. Search or choose a topic: umrah, haji, seven travel destinations, flight tickets, visa and vaccines, and Maybank financing, with a WhatsApp number for each department.',Fq,'Info',True)
+
 if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631
     from PIL import ImageDraw,ImageFont

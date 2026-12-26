@@ -244,6 +244,9 @@
   .top-1 {
     top: calc(var(--spacing) * 1);
   }
+  .top-1\.5 {
+    top: calc(var(--spacing) * 1.5);
+  }
   .top-1\/2 {
     top: calc(1/2 * 100%);
   }
@@ -267,6 +270,9 @@
   }
   .right-0 {
     right: calc(var(--spacing) * 0);
+  }
+  .right-1\.5 {
+    right: calc(var(--spacing) * 1.5);
   }
   .right-2\.5 {
     right: calc(var(--spacing) * 2.5);
@@ -616,6 +622,12 @@
   }
   .max-h-\[340px\] {
     max-height: 340px;
+  }
+  .\!min-h-11 {
+    min-height: calc(var(--spacing) * 11) !important;
+  }
+  .\!min-h-14 {
+    min-height: calc(var(--spacing) * 14) !important;
   }
   .min-h-0 {
     min-height: calc(var(--spacing) * 0);
@@ -1002,6 +1014,9 @@
   }
   .\!rounded-\[24px\] {
     border-radius: 24px !important;
+  }
+  .\!rounded-full {
+    border-radius: calc(infinity * 1px) !important;
   }
   .rounded {
     border-radius: 0.25rem;
@@ -1665,6 +1680,9 @@
   .pt-28 {
     padding-top: calc(var(--spacing) * 28);
   }
+  .\!pr-\[104px\] {
+    padding-right: 104px !important;
+  }
   .pr-2 {
     padding-right: calc(var(--spacing) * 2);
   }
@@ -1706,6 +1724,9 @@
   }
   .pb-28 {
     padding-bottom: calc(var(--spacing) * 28);
+  }
+  .\!pl-6 {
+    padding-left: calc(var(--spacing) * 6) !important;
   }
   .pl-5 {
     padding-left: calc(var(--spacing) * 5);
@@ -2181,6 +2202,10 @@
   }
   .shadow-\[0_6px_15px_rgba\(65\,30\,21\,\.035\)\] {
     --tw-shadow: 0 6px 15px var(--tw-shadow-color, rgba(65,30,21,.035));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_18px_34px_-26px_rgba\(74\,3\,7\,\.6\)\] {
+    --tw-shadow: 0 18px 34px -26px var(--tw-shadow-color, rgba(74,3,7,.6));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-\[0_40px_60px_-25px_rgba\(42\,2\,4\,\.55\)\] {
@@ -3619,6 +3644,11 @@
       grid-template-columns: 250px 1fr;
     }
   }
+  .lg\:grid-cols-\[270px_1fr\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 270px 1fr;
+    }
+  }
   .lg\:grid-cols-\[320px_1fr\] {
     @media (width >= 64rem) {
       grid-template-columns: 320px 1fr;
@@ -3946,9 +3976,20 @@
       font-weight: var(--font-weight-medium);
     }
   }
+  .\[\&_a\]\:font-semibold {
+    & a {
+      --tw-font-weight: var(--font-weight-semibold);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
   .\[\&_a\]\:text-maroon {
     & a {
       color: var(--color-maroon);
+    }
+  }
+  .\[\&_a\]\:underline {
+    & a {
+      text-decoration-line: underline;
     }
   }
   .\[\&_a\]\:underline-offset-4 {
@@ -4552,6 +4593,22 @@
       line-height: 1.55;
     }
   }
+  .\[\&_li\]\:marker\:text-gold {
+    & li {
+      & *::marker {
+        color: var(--color-gold);
+      }
+      &::marker {
+        color: var(--color-gold);
+      }
+      & *::-webkit-details-marker {
+        color: var(--color-gold);
+      }
+      &::-webkit-details-marker {
+        color: var(--color-gold);
+      }
+    }
+  }
   .\[\&_li\>a\]\:inline-flex {
     & li>a {
       display: inline-flex;
@@ -4834,6 +4891,31 @@
   .\[\&_time\]\:text-bronze {
     & time {
       color: var(--color-bronze);
+    }
+  }
+  .\[\&_ul\]\:mt-2 {
+    & ul {
+      margin-top: calc(var(--spacing) * 2);
+    }
+  }
+  .\[\&_ul\]\:grid {
+    & ul {
+      display: grid;
+    }
+  }
+  .\[\&_ul\]\:list-disc {
+    & ul {
+      list-style-type: disc;
+    }
+  }
+  .\[\&_ul\]\:gap-1\.5 {
+    & ul {
+      gap: calc(var(--spacing) * 1.5);
+    }
+  }
+  .\[\&_ul\]\:pl-5 {
+    & ul {
+      padding-left: calc(var(--spacing) * 5);
     }
   }
   .\[\&\:\:-webkit-details-marker\]\:hidden {
@@ -6443,7 +6525,7 @@
         <div class="sub"><a href="haji.html#pakej">Pakej Haji PJH 1448H</a><a href="haji.html#perjalanan">Perjalanan haji</a><a href="haji.html#kelebihan">Kelebihan haji bersama KRS</a><a href="haji.html#syarat">Syarat &amp; pendaftaran</a><a href="haji.html#lesen">Lesen PJH</a><a data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295">WhatsApp unit haji</a></div></div>
       <a class="navl" href="pelancongan.html">Pelancongan</a>
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Info <svg class="" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-        <div class="sub"><a href="index.html#daftar">Cara mendaftar</a><a href="index.html#galeri">Galeri jemaah</a><a href="index.html#faq">Soalan lazim</a><a href="visa.html">Visa</a><a href="ticketing.html">Tiket penerbangan</a></div></div>
+        <div class="sub"><a href="index.html#daftar">Cara mendaftar</a><a href="index.html#galeri">Galeri jemaah</a><a href="soalan-lazim.html">Soalan lazim</a><a href="visa.html">Visa</a><a href="ticketing.html">Tiket penerbangan</a></div></div>
       <a class="navl" href="ejen.html" aria-current="page">Ejen KRS</a>
       <a class="navl" href="hubungi-kami.html">Hubungi</a>
     </nav>
@@ -6495,7 +6577,7 @@
     <div><span class="inline-block bg-white rounded-xl px-3 py-2"><img data-i="logo" alt="KRS Travel" class="h-14 w-auto"></span><h2 class="text-white text-[18.9px] mt-5">KRS Travel Sdn Bhd</h2><p class="text-[12.5px] font-medium">477239-X, KPK/LKU 3590, PJH 22/1448H</p>
       <h3 class="mt-6">Maklumat hubungan</h3><p class="flex items-center gap-2 font-head font-bold text-[17.3px] text-[#e7dcc8]"><a class="inline-flex items-center gap-2 min-h-11" data-wa="Salam KRS Travel."><svg class="size-5 text-goldlt" aria-hidden="true"><use href="#i-wa"/></svg>010-279 0458</a><button id="copy" class="size-11 grid place-items-center rounded-lg hover:bg-white/8 hover:text-white" aria-label="Salin nombor telefon"><svg class="size-4" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="copied" class="text-[12.5px] font-body font-normal" role="status"></span></p><p class="text-[13.4px]">Telefon <a href="tel:+6067613666">06-761 3666</a><br><a href="mailto:krstravelhq@gmail.com">krstravelhq@gmail.com</a></p></div>
     <div><h3>Pakej</h3><ul><li><a href="index.html#jadual">Semua tarikh</a></li><li><a href="index.html#umrah">Umrah</a></li><li><a href="haji.html">Haji PJH 1448H</a></li><li><a href="pelancongan.html">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="visa.html">Visa</a></li><li><a href="ticketing.html">Tiket penerbangan</a></li></ul></div>
-    <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="index.html#galeri">Galeri</a></li><li><a href="index.html#faq">Soalan lazim</a></li><li><a href="ejen.html#jadi-ejen">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
+    <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="index.html#galeri">Galeri</a></li><li><a href="soalan-lazim.html">Soalan lazim</a></li><li><a href="ejen.html#jadi-ejen">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
     <div class="[&_svg]:size-4 [&_svg]:text-goldlt [&_svg]:mt-1 [&_svg]:flex-none [&>p]:flex [&>p]:gap-2 [&>p]:mb-4 [&>p]:text-[13px] [&_b]:block [&_b]:font-head [&_b]:text-[14.7px] [&_b]:text-[#eadcc0]"><h3>Kunjungi pejabat kami</h3><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Ibu pejabat Seremban</b>No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban, Negeri Sembilan</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Ampang</b>Block C-11-1, Pusat Perdagangan, Jalan Dagang Besar, Taman Dagang, 68000 Ampang</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Kota Bharu</b>Lot No. 841, Seksyen 11, Jalan Tok Hakim, 15000 Kota Bharu</span></p></div>
   </div>
   <div class="wrap mt-10"><div class="border-t border-goldlt/20 pt-5 flex flex-wrap justify-between gap-3 text-[12.5px]"><p>© 2026 KRS Travel Sdn Bhd. Hak cipta terpelihara.</p><p class="text-goldlt font-head font-bold text-[15px]">Dari Hati Untuk Ilahi</p></div></div>

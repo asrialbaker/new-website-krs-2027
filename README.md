@@ -1,6 +1,6 @@
 # New Website KRS 2027
 
-New KRS Travel website. Each page is one file with its styles, fonts and images built in: `index.html` (homepage), `tentang-kami.html` (about us), `haji.html` (haji packages), `visa.html` (visa services), `ticketing.html` (flights and hotels), `ejen.html` (agent directory), `pelancongan.html` (travel packages), `destinasi/` (one page for each destination, made from `src/destinasi.html` and `src/destinasi.json`), `ejen/` (one profile page per agent, generated from `src/profil-ejen.html` and `src/agents.json`) and `hubungi-kami.html` (contact). Keep them in the same folder.
+New KRS Travel website. Each page is one file with its styles, fonts and images built in: `index.html` (homepage), `tentang-kami.html` (about us), `haji.html` (haji packages), `visa.html` (visa services), `ticketing.html` (flights and hotels), `ejen.html` (agent directory), `pelancongan.html` (travel packages), `soalan-lazim.html` (FAQ, questions are in `src/soalan-lazim.js`), `destinasi/` (one page for each destination, made from `src/destinasi.html` and `src/destinasi.json`), `ejen/` (one profile page per agent, generated from `src/profil-ejen.html` and `src/agents.json`) and `hubungi-kami.html` (contact). Keep them in the same folder.
 
 Live preview: https://asrialbaker.github.io/new-website-krs-2027/
 

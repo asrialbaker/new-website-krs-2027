@@ -237,6 +237,9 @@ body{margin:0;background:#fbf7ef}
   .top-1 {
     top: calc(var(--spacing) * 1);
   }
+  .top-1\.5 {
+    top: calc(var(--spacing) * 1.5);
+  }
   .top-1\/2 {
     top: calc(1/2 * 100%);
   }
@@ -260,6 +263,9 @@ body{margin:0;background:#fbf7ef}
   }
   .right-0 {
     right: calc(var(--spacing) * 0);
+  }
+  .right-1\.5 {
+    right: calc(var(--spacing) * 1.5);
   }
   .right-2\.5 {
     right: calc(var(--spacing) * 2.5);
@@ -609,6 +615,12 @@ body{margin:0;background:#fbf7ef}
   }
   .max-h-\[340px\] {
     max-height: 340px;
+  }
+  .\!min-h-11 {
+    min-height: calc(var(--spacing) * 11) !important;
+  }
+  .\!min-h-14 {
+    min-height: calc(var(--spacing) * 14) !important;
   }
   .min-h-0 {
     min-height: calc(var(--spacing) * 0);
@@ -995,6 +1007,9 @@ body{margin:0;background:#fbf7ef}
   }
   .\!rounded-\[24px\] {
     border-radius: 24px !important;
+  }
+  .\!rounded-full {
+    border-radius: calc(infinity * 1px) !important;
   }
   .rounded {
     border-radius: 0.25rem;
@@ -1658,6 +1673,9 @@ body{margin:0;background:#fbf7ef}
   .pt-28 {
     padding-top: calc(var(--spacing) * 28);
   }
+  .\!pr-\[104px\] {
+    padding-right: 104px !important;
+  }
   .pr-2 {
     padding-right: calc(var(--spacing) * 2);
   }
@@ -1699,6 +1717,9 @@ body{margin:0;background:#fbf7ef}
   }
   .pb-28 {
     padding-bottom: calc(var(--spacing) * 28);
+  }
+  .\!pl-6 {
+    padding-left: calc(var(--spacing) * 6) !important;
   }
   .pl-5 {
     padding-left: calc(var(--spacing) * 5);
@@ -2174,6 +2195,10 @@ body{margin:0;background:#fbf7ef}
   }
   .shadow-\[0_6px_15px_rgba\(65\,30\,21\,\.035\)\] {
     --tw-shadow: 0 6px 15px var(--tw-shadow-color, rgba(65,30,21,.035));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_18px_34px_-26px_rgba\(74\,3\,7\,\.6\)\] {
+    --tw-shadow: 0 18px 34px -26px var(--tw-shadow-color, rgba(74,3,7,.6));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-\[0_40px_60px_-25px_rgba\(42\,2\,4\,\.55\)\] {
@@ -3612,6 +3637,11 @@ body{margin:0;background:#fbf7ef}
       grid-template-columns: 250px 1fr;
     }
   }
+  .lg\:grid-cols-\[270px_1fr\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 270px 1fr;
+    }
+  }
   .lg\:grid-cols-\[320px_1fr\] {
     @media (width >= 64rem) {
       grid-template-columns: 320px 1fr;
@@ -3939,9 +3969,20 @@ body{margin:0;background:#fbf7ef}
       font-weight: var(--font-weight-medium);
     }
   }
+  .\[\&_a\]\:font-semibold {
+    & a {
+      --tw-font-weight: var(--font-weight-semibold);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
   .\[\&_a\]\:text-maroon {
     & a {
       color: var(--color-maroon);
+    }
+  }
+  .\[\&_a\]\:underline {
+    & a {
+      text-decoration-line: underline;
     }
   }
   .\[\&_a\]\:underline-offset-4 {
@@ -4545,6 +4586,22 @@ body{margin:0;background:#fbf7ef}
       line-height: 1.55;
     }
   }
+  .\[\&_li\]\:marker\:text-gold {
+    & li {
+      & *::marker {
+        color: var(--color-gold);
+      }
+      &::marker {
+        color: var(--color-gold);
+      }
+      & *::-webkit-details-marker {
+        color: var(--color-gold);
+      }
+      &::-webkit-details-marker {
+        color: var(--color-gold);
+      }
+    }
+  }
   .\[\&_li\>a\]\:inline-flex {
     & li>a {
       display: inline-flex;
@@ -4827,6 +4884,31 @@ body{margin:0;background:#fbf7ef}
   .\[\&_time\]\:text-bronze {
     & time {
       color: var(--color-bronze);
+    }
+  }
+  .\[\&_ul\]\:mt-2 {
+    & ul {
+      margin-top: calc(var(--spacing) * 2);
+    }
+  }
+  .\[\&_ul\]\:grid {
+    & ul {
+      display: grid;
+    }
+  }
+  .\[\&_ul\]\:list-disc {
+    & ul {
+      list-style-type: disc;
+    }
+  }
+  .\[\&_ul\]\:gap-1\.5 {
+    & ul {
+      gap: calc(var(--spacing) * 1.5);
+    }
+  }
+  .\[\&_ul\]\:pl-5 {
+    & ul {
+      padding-left: calc(var(--spacing) * 5);
     }
   }
   .\[\&\:\:-webkit-details-marker\]\:hidden {
