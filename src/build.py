@@ -24,7 +24,7 @@ for i,(f,n) in enumerate(L): I[f'l{i}']=enc(f'rakan/{f}.webp',300,q=85,alpha=Tru
 A=[]
 for a in json.load(open('agents.json',encoding='utf8')):
     f,n,s,w=a['foto'],a['nama'],a['negeri'],a['telefon'];k=f'e{len(A)}';I[k]=enc(f'ejen/{f}.webp',200,q=74);A.append(dict(i=k,n=n,s=s,w='6'+re.sub(r'\D','',w),t=w,f=f))
-names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x mail phone at-sign wallet bed-double list-checks compass circle-x'.split()
+names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x mail phone at-sign wallet bed-double list-checks compass circle-x circle-question-mark clock'.split()
 sp=''
 for n in names:
     s=open(f'node_modules/lucide-static/icons/{n}.svg').read();b=re.search(r'<svg[^>]*>(.*)</svg>',s,re.S)[1]
@@ -41,6 +41,7 @@ T=open('template.html',encoding='utf8').read();HOT=open('hot.js').read()
 UMRAH=os.environ.get('UMRAH')=='1';OUT=os.environ.get('OUT','..')+'/'
 def write(name,h,imgs,agents):
     h=h.replace('__UMRAH_LINK__','href="umrah.html"' if UMRAH else 'href="#pakej" data-prog="umrah"' if name=='index.html' else 'href="index.html#umrah"').replace('__UMRAH__','true' if UMRAH else 'false')
+    h=re.sub(r'__faq:([\w-]*):([^_]+)__',lambda m:f'<a class="pil" href="soalan-lazim.html{"#"+m[1] if m[1] else ""}">__ic:circle-question-mark__{m[2]}</a>',h)
     h=re.sub(r'__ic:([\w-]+?)(?::([^_]*?))?__',lambda m:f'<svg class="{m[2] or ""}" aria-hidden="true"><use href="#i-{m[1]}"/></svg>',h)
     h=h.replace('__HOT__',HOT).replace('__SPRITE__',sp).replace('__LOGOS__',json.dumps(LG)).replace('__AGENTS__',json.dumps(agents,ensure_ascii=False)).replace('__IMAGES__',json.dumps(imgs))
     open(OUT+name,'w',encoding='utf8').write(h);print(name,len(h)//1024,'KB')
