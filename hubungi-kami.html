@@ -312,6 +312,9 @@
   .left-0 {
     left: calc(var(--spacing) * 0);
   }
+  .left-3 {
+    left: calc(var(--spacing) * 3);
+  }
   .left-3\.5 {
     left: calc(var(--spacing) * 3.5);
   }
@@ -567,6 +570,10 @@
     width: calc(var(--spacing) * 11);
     height: calc(var(--spacing) * 11);
   }
+  .size-11\.5 {
+    width: calc(var(--spacing) * 11.5);
+    height: calc(var(--spacing) * 11.5);
+  }
   .size-12 {
     width: calc(var(--spacing) * 12);
     height: calc(var(--spacing) * 12);
@@ -583,9 +590,17 @@
     width: calc(var(--spacing) * 16);
     height: calc(var(--spacing) * 16);
   }
+  .size-20 {
+    width: calc(var(--spacing) * 20);
+    height: calc(var(--spacing) * 20);
+  }
   .size-\[18px\] {
     width: 18px;
     height: 18px;
+  }
+  .size-\[44\%\] {
+    width: 44%;
+    height: 44%;
   }
   .size-\[46px\] {
     width: 46px;
@@ -624,6 +639,9 @@
   }
   .h-14 {
     height: calc(var(--spacing) * 14);
+  }
+  .h-17 {
+    height: calc(var(--spacing) * 17);
   }
   .h-28 {
     height: calc(var(--spacing) * 28);
@@ -700,6 +718,9 @@
   .min-h-\[60px\] {
     min-height: 60px;
   }
+  .min-h-\[70px\] {
+    min-height: 70px;
+  }
   .min-h-\[300px\] {
     min-height: 300px;
   }
@@ -720,6 +741,9 @@
   }
   .w-10 {
     width: calc(var(--spacing) * 10);
+  }
+  .w-10\.5 {
+    width: calc(var(--spacing) * 10.5);
   }
   .w-24 {
     width: calc(var(--spacing) * 24);
@@ -750,6 +774,9 @@
   }
   .w-\[210px\] {
     width: 210px;
+  }
+  .w-\[218px\] {
+    width: 218px;
   }
   .w-auto {
     width: auto;
@@ -916,6 +943,9 @@
   .snap-center {
     scroll-snap-align: center;
   }
+  .scroll-px-4 {
+    scroll-padding-inline: calc(var(--spacing) * 4);
+  }
   .list-none {
     list-style-type: none;
   }
@@ -1056,6 +1086,9 @@
   }
   .gap-y-5 {
     row-gap: calc(var(--spacing) * 5);
+  }
+  .gap-y-6\.5 {
+    row-gap: calc(var(--spacing) * 6.5);
   }
   .gap-y-7 {
     row-gap: calc(var(--spacing) * 7);
@@ -1407,6 +1440,9 @@
   }
   .bg-\[\#0f0f0f\] {
     background-color: #0f0f0f;
+  }
+  .bg-\[\#1c0507\] {
+    background-color: #1c0507;
   }
   .bg-\[\#5c0309\] {
     background-color: #5c0309;
@@ -1785,6 +1821,9 @@
   }
   .pt-7 {
     padding-top: calc(var(--spacing) * 7);
+  }
+  .pt-8 {
+    padding-top: calc(var(--spacing) * 8);
   }
   .pt-12 {
     padding-top: calc(var(--spacing) * 12);
@@ -2321,6 +2360,9 @@
   }
   .opacity-75 {
     opacity: 75%;
+  }
+  .opacity-80 {
+    opacity: 80%;
   }
   .mix-blend-multiply {
     mix-blend-mode: multiply;
@@ -3026,6 +3068,11 @@
       grid-column: span 2 / span 2;
     }
   }
+  .max-lg\:-mx-4 {
+    @media (width < 64rem) {
+      margin-inline: calc(var(--spacing) * -4);
+    }
+  }
   .max-lg\:hidden {
     @media (width < 64rem) {
       display: none;
@@ -3043,6 +3090,11 @@
       @supports (color: color-mix(in lab, red, red)) {
         border-color: color-mix(in oklab, var(--color-gold) 35%, transparent);
       }
+    }
+  }
+  .max-lg\:px-4 {
+    @media (width < 64rem) {
+      padding-inline: calc(var(--spacing) * 4);
     }
   }
   .max-md\:order-1 {
@@ -3195,6 +3247,11 @@
   .sm\:col-span-2 {
     @media (width >= 40rem) {
       grid-column: span 2 / span 2;
+    }
+  }
+  .sm\:mx-auto {
+    @media (width >= 40rem) {
+      margin-inline: auto;
     }
   }
   .sm\:mt-2 {
@@ -3398,6 +3455,11 @@
       gap: calc(var(--spacing) * 7);
     }
   }
+  .sm\:gap-x-4\.5 {
+    @media (width >= 40rem) {
+      column-gap: calc(var(--spacing) * 4.5);
+    }
+  }
   .sm\:rounded-\[20px\] {
     @media (width >= 40rem) {
       border-radius: 20px;
@@ -3534,6 +3596,11 @@
       padding-bottom: calc(var(--spacing) * 8);
     }
   }
+  .sm\:text-center {
+    @media (width >= 40rem) {
+      text-align: center;
+    }
+  }
   .sm\:text-\[10\.5px\] {
     @media (width >= 40rem) {
       font-size: 10.5px;
@@ -3663,6 +3730,11 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
+  .md\:grid-cols-4 {
+    @media (width >= 48rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
   .md\:grid-cols-\[1fr_270px\] {
     @media (width >= 48rem) {
       grid-template-columns: 1fr 270px;
@@ -3746,6 +3818,21 @@
   .lg\:min-h-\[max\(100svh\,760px\)\] {
     @media (width >= 64rem) {
       min-height: max(100svh, 760px);
+    }
+  }
+  .lg\:w-\[178px\] {
+    @media (width >= 64rem) {
+      width: 178px;
+    }
+  }
+  .lg\:w-\[208px\] {
+    @media (width >= 64rem) {
+      width: 208px;
+    }
+  }
+  .lg\:w-\[244px\] {
+    @media (width >= 64rem) {
+      width: 244px;
     }
   }
   .lg\:grid-cols-1 {
@@ -3913,9 +4000,24 @@
       grid-template-columns: 400px 1fr;
     }
   }
+  .lg\:items-center {
+    @media (width >= 64rem) {
+      align-items: center;
+    }
+  }
+  .lg\:justify-center {
+    @media (width >= 64rem) {
+      justify-content: center;
+    }
+  }
   .lg\:gap-0\.5 {
     @media (width >= 64rem) {
       gap: calc(var(--spacing) * 0.5);
+    }
+  }
+  .lg\:gap-4\.5 {
+    @media (width >= 64rem) {
+      gap: calc(var(--spacing) * 4.5);
     }
   }
   .lg\:gap-8 {
@@ -3988,6 +4090,11 @@
       padding-block: calc(var(--spacing) * 18);
     }
   }
+  .lg\:pt-10 {
+    @media (width >= 64rem) {
+      padding-top: calc(var(--spacing) * 10);
+    }
+  }
   .lg\:pt-15 {
     @media (width >= 64rem) {
       padding-top: calc(var(--spacing) * 15);
@@ -3998,9 +4105,19 @@
       padding-bottom: calc(var(--spacing) * 15);
     }
   }
+  .lg\:pb-16 {
+    @media (width >= 64rem) {
+      padding-bottom: calc(var(--spacing) * 16);
+    }
+  }
   .lg\:pb-27 {
     @media (width >= 64rem) {
       padding-bottom: calc(var(--spacing) * 27);
+    }
+  }
+  .lg\:text-center {
+    @media (width >= 64rem) {
+      text-align: center;
     }
   }
   .lg\:text-right {
@@ -5787,6 +5904,16 @@
       display: grid;
     }
   }
+  .\[\&\>li\]\:flex-none {
+    &>li {
+      flex: none;
+    }
+  }
+  .\[\&\>li\]\:snap-start {
+    &>li {
+      scroll-snap-align: start;
+    }
+  }
   .\[\&\>li\]\:grid-cols-\[130px_1fr\] {
     &>li {
       grid-template-columns: 130px 1fr;
@@ -7322,7 +7449,7 @@
         <div class="sub"><a href="haji.html#pakej">Pakej Haji PJH 1448H</a><a href="haji.html#perjalanan">Perjalanan haji</a><a href="haji.html#kelebihan">Kelebihan haji bersama KRS</a><a href="haji.html#syarat">Syarat &amp; pendaftaran</a><a href="haji.html#lesen">Lesen PJH</a><a data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295">WhatsApp unit haji</a></div></div>
       <a class="navl" href="pelancongan.html">Pelancongan</a>
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Info <svg class="" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-        <div class="sub"><a href="index.html#daftar">Cara mendaftar</a><a href="galeri.html">Galeri jemaah</a><a href="soalan-lazim.html">Soalan lazim</a><a href="visa.html">Visa</a><a href="ticketing.html">Tiket penerbangan</a><a href="pembiayaan-maybank.html">Pembiayaan Maybank</a></div></div>
+        <div class="sub"><a href="index.html#daftar">Cara mendaftar</a><a href="galeri.html">Galeri jemaah</a><a href="testimoni.html">Testimoni jemaah</a><a href="soalan-lazim.html">Soalan lazim</a><a href="visa.html">Visa</a><a href="ticketing.html">Tiket penerbangan</a><a href="pembiayaan-maybank.html">Pembiayaan Maybank</a></div></div>
       <a class="navl" href="ejen.html">Ejen KRS</a>
       <a class="navl" href="hubungi-kami.html" aria-current="page">Hubungi</a>
     </nav>
@@ -7381,7 +7508,7 @@
     <div><span class="inline-block bg-white rounded-xl px-3 py-2"><img data-i="logo" alt="KRS Travel" class="h-14 w-auto"></span><h2 class="text-white text-[18.9px] mt-5">KRS Travel Sdn Bhd</h2><p class="text-[12.5px] font-medium">477239-X, KPK/LKU 3590, PJH 22/1448H</p>
       <h3 class="mt-6">Maklumat hubungan</h3><p class="flex items-center gap-2 font-head font-bold text-[17.3px] text-[#e7dcc8]"><a class="inline-flex items-center gap-2 min-h-11" data-wa="Salam KRS Travel."><svg class="size-5 text-goldlt" aria-hidden="true"><use href="#i-wa"/></svg>010-279 0458</a><button id="copy" class="size-11 grid place-items-center rounded-lg hover:bg-white/8 hover:text-white" aria-label="Salin nombor telefon"><svg class="size-4" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="copied" class="text-[12.5px] font-body font-normal" role="status"></span></p><p class="text-[13.4px]">Telefon <a href="tel:+6067613666">06-761 3666</a><br><a href="mailto:krstravelhq@gmail.com">krstravelhq@gmail.com</a></p></div>
     <div><h3>Pakej</h3><ul><li><a href="index.html#jadual">Semua tarikh</a></li><li><a href="index.html#umrah">Umrah</a></li><li><a href="haji.html">Haji PJH 1448H</a></li><li><a href="pelancongan.html">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="visa.html">Visa</a></li><li><a href="ticketing.html">Tiket penerbangan</a></li><li><a href="pembiayaan-maybank.html">Pembiayaan Maybank</a></li></ul></div>
-    <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="galeri.html">Galeri</a></li><li><a href="soalan-lazim.html">Soalan lazim</a></li><li><a href="ejen.html#jadi-ejen">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
+    <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="galeri.html">Galeri</a></li><li><a href="testimoni.html">Testimoni</a></li><li><a href="soalan-lazim.html">Soalan lazim</a></li><li><a href="ejen.html#jadi-ejen">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
     <div class="[&_svg]:size-4 [&_svg]:text-goldlt [&_svg]:mt-1 [&_svg]:flex-none [&>p]:flex [&>p]:gap-2 [&>p]:mb-4 [&>p]:text-[13px] [&_b]:block [&_b]:font-head [&_b]:text-[14.7px] [&_b]:text-[#eadcc0]"><h3>Kunjungi pejabat kami</h3><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Ibu pejabat Seremban</b>No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban, Negeri Sembilan</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Ampang</b>Block C-11-1, Pusat Perdagangan, Jalan Dagang Besar, Taman Dagang, 68000 Ampang</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Kota Bharu</b>Lot No. 841, Seksyen 11, Jalan Tok Hakim, 15000 Kota Bharu</span></p></div>
   </div>
   <div class="wrap mt-10"><div class="border-t border-goldlt/20 pt-5 flex flex-wrap justify-between gap-3 text-[12.5px]"><p>© 2026 KRS Travel Sdn Bhd. Hak cipta terpelihara.</p><p class="text-goldlt font-head font-bold text-[15px]">Dari Hati Untuk Ilahi</p></div></div>

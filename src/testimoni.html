@@ -1,0 +1,30 @@
+<!-- ============ PILIHAN ============ -->
+<section id="pilihan" class="khatam text-white"><div class="wrap pt-8 lg:pt-10 pb-12 lg:pb-16">
+  <nav aria-label="Laluan" class="flex items-center gap-2 text-[13.5px]"><a href="index.html" class="font-semibold text-goldlt hover:underline underline-offset-4 min-h-9 inline-flex items-center">Utama</a>__ic:chevron-right:size-3.5 text-gold__<span class="text-[#d9c9ae]" aria-current="page">Testimoni</span></nav>
+  <div class="sm:text-center mt-5"><h1 class="font-head font-bold text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.06] tracking-[-.025em]">Dengar sendiri daripada jemaah.</h1><p class="text-[16px] sm:text-[17px] leading-[1.65] text-[#eadcc0] mt-4 max-w-[560px] sm:mx-auto">Pengalaman umrah dan haji bersama KRS, dalam kata-kata mereka sendiri.</p></div>
+  <ul id="tp" class="flex lg:justify-center lg:items-center gap-3.5 lg:gap-4.5 mt-9 overflow-x-auto max-lg:-mx-4 max-lg:px-4 pb-2 snap-x scroll-px-4 [scrollbar-width:none] [&>li]:flex-none [&>li]:snap-start"></ul>
+</div></section>
+
+<!-- ============ SEMUA ============ -->
+<section id="semua" class="py-12 lg:py-15 lg:pb-27"><div class="wrap">
+  <div class="flex flex-wrap items-end justify-between gap-5"><div><h2 class="h2 !text-[30px] lg:!text-[36px] md:whitespace-nowrap">Semua cerita jemaah.</h2><p id="kira" aria-live="polite" class="text-[15px] text-soft mt-1.5"></p></div><div id="ck" role="group" aria-label="Tapis mengikut tahun" class="flex flex-wrap gap-2"></div></div>
+  <ul id="al" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-3 sm:gap-x-4.5 gap-y-6.5 mt-7"></ul>
+  <div class="card !rounded-[22px] !bg-white/85 mt-14 px-6 sm:px-8 py-7 flex flex-wrap items-center justify-between gap-5"><div><h2 class="text-[22px] tracking-[-.02em]">Sudah pulang bersama KRS?</h2><p class="text-[15px] text-soft mt-1">Hantar video atau foto pengalaman anda melalui WhatsApp.</p></div><a class="btn btn-wa" data-wa="Salam KRS Travel, saya ingin berkongsi pengalaman umrah atau haji bersama KRS.">__ic:wa__Kongsi cerita anda</a></div>
+</div></section>
+
+<dialog id="lb" aria-label="Pemain video" class="fixed inset-0 m-0 p-0 w-screen h-dvh max-w-none max-h-none border-0 bg-[rgba(28,5,7,.93)] backdrop-blur-[14px] text-white overflow-hidden backdrop:bg-transparent">
+  <div class="absolute inset-0 px-4 sm:px-6 pt-4 pb-5 flex flex-col gap-3.5">
+    <div class="flex items-center justify-between gap-4"><span id="lbN" class="text-[15px] font-medium text-[#ecd08c]"></span><button id="lbX" type="button" aria-label="Tutup video" class="lbb size-12.5 rounded-full bg-white/15 grid place-items-center">__ic:x:size-6__</button></div>
+    <div id="lbS" class="flex-1 min-h-0 flex items-center justify-center touch-pan-y [container-type:size]"><div id="lbI" class="relative overflow-hidden rounded-[16px] bg-[#1c0507] shadow-[0_30px_80px_-20px_rgba(0,0,0,.7)]"></div></div>
+    <button id="lbP" type="button" aria-label="Video sebelumnya" class="lbb nv left-4 sm:left-6">__ic:chevron-left:size-6.5__</button><button id="lbA" type="button" aria-label="Video seterusnya" class="lbb nv right-4 sm:right-6">__ic:chevron-right:size-6.5__</button>
+    <div aria-live="polite" class="text-center px-[72px]"><p id="lbC" class="font-head font-bold text-[17px] sm:text-[18px] leading-snug"></p><p id="lbT" class="text-[14.5px] text-[#e6d3ae] mt-0.5"></p></div>
+    <div id="lbL" class="flex gap-2 overflow-x-auto min-h-[70px] [justify-content:safe_center] [scrollbar-width:none]"></div>
+  </div></dialog>
+<style>
+.gph img{transition:transform .5s}.gph:hover img{transform:scale(1.05)}.gph:focus-visible{outline:3px solid #c9a24b;outline-offset:4px;border-radius:20px}
+#lb button{transition:transform .2s,opacity .2s}#lb button:focus-visible{outline:3px solid #ecd08c;outline-offset:2px}.lbb:hover{transform:scale(1.08)}
+#lbI{width:min(100cqw,calc(100cqh*.5625));aspect-ratio:9/16}
+#lb .nv{position:absolute;top:calc(50% - 56px);width:58px;height:58px;border-radius:50%;background:#fff;color:#81040c;display:grid;place-items:center}
+@media(max-width:760px){#lb .nv{top:auto;bottom:110px;width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.gph img,#lb button{transition:none}}
+</style>

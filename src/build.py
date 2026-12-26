@@ -192,6 +192,14 @@ for n,f in dict(v1='fikri-zamri-madinah-honeymoon-umrah',v2='fikri-zamri-mekah-h
 G=G[1:]+G[:1]  # album haji sudah dipaparkan besar di atas
 page('galeri.html','galeri.html','galeri.js','Galeri jemaah KRS Travel','Photo and video gallery page for KRS Travel in Bahasa Melayu. Albums by event with a filter and full screen photo viewer: haji 1446H, umrah courses, departures from KLIA and a branch opening, plus four umrah travel videos from YouTube.',{'logo':I['logo']},'Info',True,G)
 
+# Testimoni: senarai video dalam testimoni.json, gambar dalam testimoni/aset
+shutil.rmtree(OUT+'testimoni/aset',ignore_errors=True);os.makedirs(OUT+'testimoni/aset');Tv=[]
+for i,(y,t,k,th,f) in enumerate(json.load(open('testimoni.json',encoding='utf8')),1):
+    m=Image.open(R+f'galeri/{f}.webp').convert('RGB')
+    for n,w,h in((f'v{i}',540,960),(f'v{i}-k',90,146)): ImageOps.fit(m,(w,h)).save(OUT+f'testimoni/aset/{n}.webp','WEBP',quality=78,method=6)
+    Tv.append([y,t,k,th,f'v{i}'])
+page('testimoni.html','testimoni.html','testimoni.js','Testimoni jemaah KRS Travel','Testimonial page for KRS Travel in Bahasa Melayu. Eighteen upright YouTube videos of umrah and haji pilgrims, five featured on top, filtered by year, opening in a full screen player on the page.',{'logo':I['logo']},'Info',True,Tv)
+
 if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631
     from PIL import ImageDraw,ImageFont
