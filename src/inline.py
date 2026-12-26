@@ -2,7 +2,8 @@ import re,base64,subprocess
 import os,json
 OUT=os.environ.get('OUT','..')+'/'
 DEST=['destinasi/'+d['id']+'.html' for d in json.load(open('destinasi.json',encoding='utf8'))]
-PAGES=[p for p in ('index.html','tentang-kami.html','hubungi-kami.html','haji.html','visa.html','ticketing.html','ejen.html','ejen/_profil.html','pelancongan.html','soalan-lazim.html','pembiayaan-maybank.html','galeri.html','testimoni.html',*DEST,'umrah.html') if os.path.exists(OUT+p)]
+LEGAL=['legal/'+d['id']+'.html' for d in json.load(open('legal.json',encoding='utf8'))]
+PAGES=[p for p in ('index.html','tentang-kami.html','hubungi-kami.html','haji.html','visa.html','ticketing.html','ejen.html','ejen/_profil.html','pelancongan.html','soalan-lazim.html','pembiayaan-maybank.html','galeri.html','testimoni.html',*DEST,*LEGAL,'404.html','umrah.html') if os.path.exists(OUT+p)]
 t=open('template.html',encoding='utf8').read()
 m=re.search(r'<style type="text/tailwindcss">(.*?)</style>',t,re.S)
 open('scan.html','w').write(re.sub(r'base64,[^"]*','',''.join(open(OUT+p,encoding='utf8').read() for p in PAGES)))
@@ -27,7 +28,7 @@ import json,html
 P=OUT+'ejen/_profil.html';h=open(P,encoding='utf8').read();css=[]
 h=re.sub(r'<style>(.*?)</style>\n?',lambda m:css.append(m[1]) or '',h,flags=re.S).replace('</head>','<link rel="stylesheet" href="aset/profil.css">\n</head>')
 open(OUT+'ejen/aset/profil.css','w',encoding='utf8').write('\n'.join(css))
-h=re.sub(r'href="(?=[a-z-]+\.html)','href="../',h)
+h=re.sub(r'href="(?=(?:legal/)?[a-z-]+\.html)','href="../',h)
 A=json.load(open('agents.json',encoding='utf8'));keep={a['foto']+'.html' for a in A}
 for a in A:
     x=h
@@ -42,7 +43,14 @@ print(len(A),'profil ejen;',len(h)//1024,'KB setiap satu')
 for p in DEST:
     h=open(OUT+p,encoding='utf8').read();css=[]
     h=re.sub(r'<style>(.*?)</style>\n?',lambda m:css.append(m[1]) or '',h,flags=re.S).replace('</head>','<link rel="stylesheet" href="aset/destinasi.css">\n</head>')
-    h=re.sub(r'href="(?=[a-z-]+\.html)','href="../',h).replace('href="./','href="')
+    h=re.sub(r'href="(?=(?:legal/)?[a-z-]+\.html)','href="../',h).replace('href="./','href="')
     open(OUT+'destinasi/aset/destinasi.css','w',encoding='utf8').write('\n'.join(css));open(OUT+p,'w',encoding='utf8').write(h);print(p,len(h)//1024,'KB')
 for f in os.listdir(OUT+'destinasi'):
     if f.endswith('.html') and 'destinasi/'+f not in DEST: os.remove(OUT+'destinasi/'+f)
+
+# Halaman undang-undang: CSS dikongsi dalam legal/aset
+for p in LEGAL:
+    h=open(OUT+p,encoding='utf8').read();css=[]
+    h=re.sub(r'<style>(.*?)</style>\n?',lambda m:css.append(m[1]) or '',h,flags=re.S).replace('</head>','<link rel="stylesheet" href="aset/legal.css">\n</head>')
+    h=re.sub(r'href="(?=(?:legal/)?[a-z-]+\.html)','href="../',h)
+    open(OUT+'legal/aset/legal.css','w',encoding='utf8').write('\n'.join(css));open(OUT+p,'w',encoding='utf8').write(h);print(p,len(h)//1024,'KB')

@@ -86,6 +86,8 @@ def page(name,src,script,title,search,imgs,nav,light=False,data=None):
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej pelancongan." data-no="60177775401" class="fixed').replace('Tanya pakej umrah','Tanya pakej pelancongan').replace('Tanya pakej di WhatsApp','Tanya pakej pelancongan di WhatsApp')
     if name=='ticketing.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin minta sebut harga tiket penerbangan." data-no="60192903867" class="fixed').replace('Tanya pakej umrah','Tanya harga tiket').replace('Tanya pakej di WhatsApp','Tanya harga tiket di WhatsApp')
+    if name=='404.html' or name.startswith('legal/'):
+        ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ada pertanyaan." class="fixed').replace('Tanya pakej umrah','Tanya kami').replace('Tanya pakej di WhatsApp','Tanya kami di WhatsApp')
     if name=='visa.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin bertanya tentang urusan visa." class="fixed').replace('Tanya pakej umrah','Tanya urusan visa').replace('Tanya pakej di WhatsApp','Tanya urusan visa di WhatsApp')
     write(name,head+hd+'<main>\n'+main+'\n</main>\n\n'+fix(ft)+'<script id="images" type="application/json">__IMAGES__</script>\n<script>\n{'+pre+js('Data')+s+'}\n</script>\n<script type="module">__HOT__</script>\n</body>\n</html>\n',imgs,data or (A if name=='ejen.html' else []))
@@ -199,6 +201,21 @@ for i,(y,t,k,th,f) in enumerate(json.load(open('testimoni.json',encoding='utf8')
     for n,w,h in((f'v{i}',540,960),(f'v{i}-k',90,146)): ImageOps.fit(m,(w,h)).save(OUT+f'testimoni/aset/{n}.webp','WEBP',quality=78,method=6)
     Tv.append([y,t,k,th,f'v{i}'])
 page('testimoni.html','testimoni.html','testimoni.js','Testimoni jemaah KRS Travel','Testimonial page for KRS Travel in Bahasa Melayu. Eighteen upright YouTube videos of umrah and haji pilgrims, five featured on top, filtered by year, opening in a full screen player on the page.',{'logo':I['logo']},'Info',True,Tv)
+
+# Halaman undang-undang: teks asal krstravel.com.my dalam legal.json, alamat sama seperti laman lama (legal/...)
+import html as H
+Lg=json.load(open('legal.json',encoding='utf8'));os.makedirs(OUT+'legal/aset',exist_ok=True)
+for x in Lg:
+    pt=lambda a,cls,isi,cur='':f'<a {cur}href="{a}" class="flex items-center min-h-11 px-4 rounded-xl {cls}">{isi}</a>'
+    dok=''.join(pt(f'legal/{y["id"]}.html','font-head font-semibold text-[15px] '+('bg-maroon text-white' if y is x else 'hover:bg-cream'),H.escape(y['t']),'aria-current="page" ' if y is x else '') for y in Lg)
+    many=len(x['s'])>1
+    isi='<nav aria-label="Kandungan halaman" class="max-lg:hidden border-t border-gold/30 mt-3 pt-3">'+''.join(pt(f'#s{i}','text-[14px] text-soft hover:bg-cream hover:text-ink',f'{i}. {H.escape(t)}') for i,(t,_) in enumerate(x['s'],1))+'</nav>' if many else ''
+    sek=''.join((f'<section id="s{i}" class="py-7 border-gold/30 [&+section]:border-t"><h2 class="font-head font-bold text-[21px] sm:text-[23px] mb-3">{i}. {H.escape(t)}</h2>' if many else '<section class="py-7">')+c+'</section>' for i,(t,c) in enumerate(x['s'],1))
+    m=open('legal.html',encoding='utf8').read()
+    for k,v in dict(T=H.escape(x['t']),D=x['d'],DOK=dok,ISI=isi,S=sek).items(): m=m.replace(f'@{k}@',v)
+    page(f'legal/{x["id"]}.html',m,'legal.js',H.escape(x['t'])+' | KRS Travel','Legal page of KRS Travel in Bahasa Melayu: '+H.escape(x['t'])+'.',{'logo':I['logo']},'',True)
+page('404.html','404.html','404.js','Halaman tidak dijumpai | KRS Travel','Page not found screen for KRS Travel in Bahasa Melayu, with links to the main pages.',{'logo':I['logo']},'',True)
+h=open(OUT+'404.html',encoding='utf8').read();open(OUT+'404.html','w',encoding='utf8').write(h.replace('<title>','<meta name="robots" content="noindex">\n<title>',1))
 
 if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631

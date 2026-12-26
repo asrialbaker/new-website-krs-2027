@@ -243,6 +243,9 @@
   .inset-x-5 {
     inset-inline: calc(var(--spacing) * 5);
   }
+  .-top-3 {
+    top: calc(var(--spacing) * -3);
+  }
   .top-0 {
     top: calc(var(--spacing) * 0);
   }
@@ -272,6 +275,9 @@
   }
   .top-\[27px\] {
     top: 27px;
+  }
+  .-right-3 {
+    right: calc(var(--spacing) * -3);
   }
   .right-0 {
     right: calc(var(--spacing) * 0);
@@ -309,6 +315,9 @@
   .bottom-7 {
     bottom: calc(var(--spacing) * 7);
   }
+  .-left-3 {
+    left: calc(var(--spacing) * -3);
+  }
   .left-0 {
     left: calc(var(--spacing) * 0);
   }
@@ -341,6 +350,9 @@
   }
   .z-50 {
     z-index: 50;
+  }
+  .col-span-2 {
+    grid-column: span 2 / span 2;
   }
   .m-0 {
     margin: calc(var(--spacing) * 0);
@@ -633,6 +645,9 @@
   }
   .h-3 {
     height: calc(var(--spacing) * 3);
+  }
+  .h-11 {
+    height: calc(var(--spacing) * 11);
   }
   .h-12 {
     height: calc(var(--spacing) * 12);
@@ -1447,6 +1462,9 @@
   .bg-\[\#5c0309\] {
     background-color: #5c0309;
   }
+  .bg-\[\#5f0309\] {
+    background-color: #5f0309;
+  }
   .bg-\[\#25d366\] {
     background-color: #25d366;
   }
@@ -1491,6 +1509,9 @@
   }
   .bg-\[\#fffaf6\] {
     background-color: #fffaf6;
+  }
+  .bg-\[\#fffdf9\] {
+    background-color: #fffdf9;
   }
   .bg-\[\#fffdfa\] {
     background-color: #fffdfa;
@@ -2241,6 +2262,9 @@
   .text-balance {
     text-wrap: balance;
   }
+  .break-all {
+    word-break: break-all;
+  }
   .whitespace-nowrap {
     white-space: nowrap;
   }
@@ -2252,6 +2276,9 @@
   }
   .\!text-goldlt {
     color: var(--color-goldlt) !important;
+  }
+  .\!text-maroon {
+    color: var(--color-maroon) !important;
   }
   .text-\[\#0b2b17\] {
     color: #0b2b17;
@@ -2459,6 +2486,11 @@
   }
   .transition-colors {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-transform {
+    transition-property: transform, translate, scale, rotate;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
@@ -2843,6 +2875,13 @@
       }
     }
   }
+  .hover\:bg-cream {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-cream);
+      }
+    }
+  }
   .hover\:bg-maroon {
     &:hover {
       @media (hover: hover) {
@@ -2908,6 +2947,13 @@
     &:hover {
       @media (hover: hover) {
         color: var(--color-maroon) !important;
+      }
+    }
+  }
+  .hover\:text-ink {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-ink);
       }
     }
   }
@@ -3165,6 +3211,11 @@
   .max-sm\:items-center {
     @media (width < 40rem) {
       align-items: center;
+    }
+  }
+  .max-sm\:gap-0\.5 {
+    @media (width < 40rem) {
+      gap: calc(var(--spacing) * 0.5);
     }
   }
   .max-sm\:gap-2 {
@@ -3551,6 +3602,11 @@
       padding-inline: calc(var(--spacing) * 8);
     }
   }
+  .sm\:px-10 {
+    @media (width >= 40rem) {
+      padding-inline: calc(var(--spacing) * 10);
+    }
+  }
   .sm\:py-1\.5 {
     @media (width >= 40rem) {
       padding-block: calc(var(--spacing) * 1.5);
@@ -3712,6 +3768,13 @@
     @media (width >= 40rem) {
       @media (width < 64rem) {
         grid-column: span 2 / span 2;
+      }
+    }
+  }
+  .sm\:max-lg\:grid-cols-3 {
+    @media (width >= 40rem) {
+      @media (width < 64rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
   }
@@ -3965,6 +4028,11 @@
       grid-template-columns: 1fr 448px;
     }
   }
+  .lg\:grid-cols-\[1fr_460px\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 460px;
+    }
+  }
   .lg\:grid-cols-\[1fr_500px\] {
     @media (width >= 64rem) {
       grid-template-columns: 1fr 500px;
@@ -4088,6 +4156,11 @@
   .lg\:py-18 {
     @media (width >= 64rem) {
       padding-block: calc(var(--spacing) * 18);
+    }
+  }
+  .lg\:py-20 {
+    @media (width >= 64rem) {
+      padding-block: calc(var(--spacing) * 20);
     }
   }
   .lg\:pt-10 {
@@ -4354,6 +4427,11 @@
       color: var(--color-gold);
     }
   }
+  .\[\&_a\]\:-my-2 {
+    & a {
+      margin-block: calc(var(--spacing) * -2);
+    }
+  }
   .\[\&_a\]\:mt-auto {
     & a {
       margin-top: auto;
@@ -4490,6 +4568,11 @@
   .\[\&_a\:hover\]\:text-maroon {
     & a:hover {
       color: var(--color-maroon);
+    }
+  }
+  .\[\&_a\:hover\]\:text-white {
+    & a:hover {
+      color: var(--color-white);
     }
   }
   .\[\&_a\:hover\]\:underline {
@@ -5151,6 +5234,11 @@
       gap: calc(var(--spacing) * 3);
     }
   }
+  .\[\&_li\]\:pl-1 {
+    & li {
+      padding-left: calc(var(--spacing) * 1);
+    }
+  }
   .\[\&_li\]\:text-\[15px\] {
     & li {
       font-size: 15px;
@@ -5192,6 +5280,11 @@
   .\[\&_li_svg\]\:flex-none {
     & li svg {
       flex: none;
+    }
+  }
+  .\[\&_li\:\:marker\]\:text-gold {
+    & li::marker {
+      color: var(--color-gold);
     }
   }
   .\[\&_li\>a\]\:inline-flex {
@@ -5321,6 +5414,16 @@
   .\[\&_p\]\:text-soft {
     & p {
       color: var(--color-soft);
+    }
+  }
+  .\[\&_p\+p\]\:mt-4 {
+    & p+p {
+      margin-top: calc(var(--spacing) * 4);
+    }
+  }
+  .\[\&_p\+ul\]\:mt-3 {
+    & p+ul {
+      margin-top: calc(var(--spacing) * 3);
     }
   }
   .\[\&_span\]\:mt-1 {
@@ -5518,6 +5621,11 @@
       gap: calc(var(--spacing) * 1.5);
     }
   }
+  .\[\&_ul\]\:gap-2\.5 {
+    & ul {
+      gap: calc(var(--spacing) * 2.5);
+    }
+  }
   .\[\&_ul\]\:gap-3 {
     & ul {
       gap: calc(var(--spacing) * 3);
@@ -5526,6 +5634,17 @@
   .\[\&_ul\]\:pl-5 {
     & ul {
       padding-left: calc(var(--spacing) * 5);
+    }
+  }
+  .\[\&_ul\+p\]\:mt-4 {
+    & ul+p {
+      margin-top: calc(var(--spacing) * 4);
+    }
+  }
+  .\[\&\+section\]\:border-t {
+    &+section {
+      border-top-style: var(--tw-border-style);
+      border-top-width: 1px;
     }
   }
   .\[\&\:\:-webkit-details-marker\]\:hidden {
@@ -7506,7 +7625,7 @@
     <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="galeri.html">Galeri</a></li><li><a href="testimoni.html">Testimoni</a></li><li><a href="soalan-lazim.html">Soalan lazim</a></li><li><a href="ejen.html#jadi-ejen">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
     <div class="[&_svg]:size-4 [&_svg]:text-goldlt [&_svg]:mt-1 [&_svg]:flex-none [&>p]:flex [&>p]:gap-2 [&>p]:mb-4 [&>p]:text-[13px] [&_b]:block [&_b]:font-head [&_b]:text-[14.7px] [&_b]:text-[#eadcc0]"><h3>Kunjungi pejabat kami</h3><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Ibu pejabat Seremban</b>No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban, Negeri Sembilan</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Ampang</b>Block C-11-1, Pusat Perdagangan, Jalan Dagang Besar, Taman Dagang, 68000 Ampang</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Kota Bharu</b>Lot No. 841, Seksyen 11, Jalan Tok Hakim, 15000 Kota Bharu</span></p></div>
   </div>
-  <div class="wrap mt-10"><div class="border-t border-goldlt/20 pt-5 flex flex-wrap justify-between gap-3 text-[12.5px]"><p>© 2026 KRS Travel Sdn Bhd. Hak cipta terpelihara.</p><p class="text-goldlt font-head font-bold text-[15px]">Dari Hati Untuk Ilahi</p></div></div>
+  <div class="wrap mt-10"><div class="border-t border-goldlt/20 pt-5 flex flex-wrap justify-between gap-3 text-[12.5px]"><p>© 2026 KRS Travel Sdn Bhd. Hak cipta terpelihara.</p><p class="flex flex-wrap gap-x-5 [&_a]:inline-flex [&_a]:items-center [&_a]:min-h-9 [&_a]:-my-2 [&_a:hover]:text-white"><a href="legal/dasar-privasi.html">Dasar privasi</a><a href="legal/terma-syarat.html">Terma &amp; syarat</a><a href="legal/penafian.html">Penafian</a></p><p class="text-goldlt font-head font-bold text-[15px]">Dari Hati Untuk Ilahi</p></div></div>
 </footer>
 
 <a data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-white border border-gold/45 p-2 sm:pr-5 text-[14.4px] font-medium shadow-2xl transition hover:text-maroon hover:-translate-y-0.5" aria-label="Tanya pakej di WhatsApp"><span class="size-[46px] sm:size-[42px] rounded-full bg-wa text-white grid place-items-center"><svg class="size-6" aria-hidden="true"><use href="#i-wa"/></svg></span><span class="hidden sm:inline">Tanya pakej umrah</span></a>
