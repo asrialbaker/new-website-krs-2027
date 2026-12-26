@@ -446,6 +446,9 @@
   .aspect-\[16\/8\] {
     aspect-ratio: 16/8;
   }
+  .aspect-\[16\/9\] {
+    aspect-ratio: 16/9;
+  }
   .aspect-\[16\/10\] {
     aspect-ratio: 16/10;
   }
@@ -1035,8 +1038,14 @@
   .rounded-tr-\[56px\] {
     border-top-right-radius: 56px;
   }
+  .rounded-tr-\[60px\] {
+    border-top-right-radius: 60px;
+  }
   .rounded-bl-\[56px\] {
     border-bottom-left-radius: 56px;
+  }
+  .rounded-bl-\[60px\] {
+    border-bottom-left-radius: 60px;
   }
   .border {
     border-style: var(--tw-border-style);
@@ -1611,6 +1620,9 @@
   .pt-7 {
     padding-top: calc(var(--spacing) * 7);
   }
+  .pt-12 {
+    padding-top: calc(var(--spacing) * 12);
+  }
   .pt-14 {
     padding-top: calc(var(--spacing) * 14);
   }
@@ -1792,6 +1804,9 @@
   .text-\[17px\] {
     font-size: 17px;
   }
+  .text-\[18\.5px\] {
+    font-size: 18.5px;
+  }
   .text-\[18\.9px\] {
     font-size: 18.9px;
   }
@@ -1830,6 +1845,9 @@
   }
   .text-\[30px\] {
     font-size: 30px;
+  }
+  .text-\[32px\] {
+    font-size: 32px;
   }
   .text-\[33px\] {
     font-size: 33px;
@@ -1872,6 +1890,14 @@
   .leading-\[1\.6\] {
     --tw-leading: 1.6;
     line-height: 1.6;
+  }
+  .leading-\[1\.7\] {
+    --tw-leading: 1.7;
+    line-height: 1.7;
+  }
+  .leading-\[1\.08\] {
+    --tw-leading: 1.08;
+    line-height: 1.08;
   }
   .leading-\[1\.12\] {
     --tw-leading: 1.12;
@@ -2788,6 +2814,16 @@
       }
     }
   }
+  .max-md\:order-1 {
+    @media (width < 48rem) {
+      order: 1;
+    }
+  }
+  .max-md\:order-2 {
+    @media (width < 48rem) {
+      order: 2;
+    }
+  }
   .max-sm\:-mx-4 {
     @media (width < 40rem) {
       margin-inline: calc(var(--spacing) * -4);
@@ -3305,6 +3341,11 @@
       }
     }
   }
+  .md\:w-full {
+    @media (width >= 48rem) {
+      width: 100%;
+    }
+  }
   .md\:grid-cols-2 {
     @media (width >= 48rem) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3313,6 +3354,11 @@
   .md\:grid-cols-3 {
     @media (width >= 48rem) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .md\:grid-cols-\[1fr_270px\] {
+    @media (width >= 48rem) {
+      grid-template-columns: 1fr 270px;
     }
   }
   .md\:whitespace-nowrap {
@@ -3338,6 +3384,11 @@
   .lg\:col-span-3 {
     @media (width >= 64rem) {
       grid-column: span 3 / span 3;
+    }
+  }
+  .lg\:col-span-4 {
+    @media (width >= 64rem) {
+      grid-column: span 4 / span 4;
     }
   }
   .lg\:mr-0 {
@@ -3443,6 +3494,11 @@
   .lg\:grid-cols-\[1fr_1\.7fr\] {
     @media (width >= 64rem) {
       grid-template-columns: 1fr 1.7fr;
+    }
+  }
+  .lg\:grid-cols-\[1fr_1\.15fr\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 1.15fr;
     }
   }
   .lg\:grid-cols-\[1fr_340px\] {
@@ -3608,6 +3664,11 @@
   .lg\:text-\[50\.4px\] {
     @media (width >= 64rem) {
       font-size: 50.4px;
+    }
+  }
+  .lg\:text-\[50px\] {
+    @media (width >= 64rem) {
+      font-size: 50px;
     }
   }
   .lg\:text-\[51\.2px\] {
@@ -4945,15 +5006,32 @@
       font-size: 13.5px;
     }
   }
+  .\[\&\>li\]\:text-\[14\.5px\] {
+    &>li {
+      font-size: 14.5px;
+    }
+  }
   .\[\&\>li\]\:text-\[15px\] {
     &>li {
       font-size: 15px;
+    }
+  }
+  .\[\&\>li\]\:leading-snug {
+    &>li {
+      --tw-leading: var(--leading-snug);
+      line-height: var(--leading-snug);
     }
   }
   .\[\&\>li\]\:font-medium {
     &>li {
       --tw-font-weight: var(--font-weight-medium);
       font-weight: var(--font-weight-medium);
+    }
+  }
+  .\[\&\>li\]\:font-semibold {
+    &>li {
+      --tw-font-weight: var(--font-weight-semibold);
+      font-weight: var(--font-weight-semibold);
     }
   }
   .\[\&\>li\]\:text-\[\#eadcc0\] {
@@ -5120,6 +5198,13 @@
     @media (width >= 40rem) {
       &>li {
         padding: calc(var(--spacing) * 6);
+      }
+    }
+  }
+  .sm\:\[\&\>li\]\:text-\[15\.5px\] {
+    @media (width >= 40rem) {
+      &>li {
+        font-size: 15.5px;
       }
     }
   }
@@ -6233,7 +6318,7 @@ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('010-279 04
 const AG=[{"i": "e0", "n": "Ahmad Hafizuddin Bin Yahya", "s": "Negeri Sembilan", "w": "60106639240", "t": "010-663 9240", "f": "ahmad-hafizuddin-bin-yahya"}, {"i": "e1", "n": "Dusuki Bin Hussin", "s": "Kelantan", "w": "601110755754", "t": "011-1075 5754", "f": "dusuki-bin-hussin"}, {"i": "e2", "n": "En. Azamta Karya Zawal Azi Hussin", "s": "Negeri Sembilan", "w": "60173092401", "t": "017-309 2401", "f": "en-azamta-karya-zawal-azi-hussin"}, {"i": "e3", "n": "Faris Ajwad Norrashid", "s": "Johor", "w": "60173547278", "t": "017-354 7278", "f": "faris-ajwad-norrashid"}, {"i": "e4", "n": "Fatin Yang Maida Binti Ramli", "s": "Pahang", "w": "601111441000", "t": "011-1144 1000", "f": "fatin-yang-maida-binti-ramli"}, {"i": "e5", "n": "Hj. Ibrahim Hj. Aziz", "s": "Sabah", "w": "60162941031", "t": "016-294 1031", "f": "hj-ibrahim-hj-aziz"}, {"i": "e6", "n": "Hj. Suhaimie Hj. Madali", "s": "Sabah", "w": "601151335851", "t": "011-5133 5851", "f": "hj-suhaimie-hj-madali"}, {"i": "e7", "n": "Hj. Azman Sageh", "s": "Perak", "w": "60143705410", "t": "014-370 5410", "f": "hj-azman-sageh"}, {"i": "e8", "n": "Hj. Hairi Basri", "s": "Selangor", "w": "60123924227", "t": "012-392 4227", "f": "hj-hairi-basri"}, {"i": "e9", "n": "Hj. Hassan Abdul Karim", "s": "Selangor", "w": "60123393536", "t": "012-339 3536", "f": "hj-hassan-abdul-karim"}, {"i": "e10", "n": "Hj. Idin Basri", "s": "Selangor", "w": "60122517182", "t": "012-251 7182", "f": "hj-idin-basri"}, {"i": "e11", "n": "Hj. Razali", "s": "Negeri Sembilan", "w": "60132355646", "t": "013-235 5646", "f": "hj-razali"}, {"i": "e12", "n": "Hj. Shamsudin bin Ahmad", "s": "Selangor", "w": "60196507640", "t": "019-650 7640", "f": "hj-shamsudin-bin-ahmad"}, {"i": "e13", "n": "Hj. Sulaiman Che Mat", "s": "Melaka", "w": "60133935168", "t": "013-393 5168", "f": "hj-sulaiman-che-mat"}, {"i": "e14", "n": "Hj. Wan Azman Wan Ibrahim", "s": "Kelantan", "w": "601128942323", "t": "011-2894 2323", "f": "hj-wan-azman-wan-ibrahim"}, {"i": "e15", "n": "Hj. Zulkapli Mohd Taib", "s": "Selangor", "w": "60192282051", "t": "019-228 2051", "f": "hj-zulkapli-mohd-taib"}, {"i": "e16", "n": "Hj. Zulkifli Asrah", "s": "Selangor", "w": "60173493451", "t": "017-349 3451", "f": "hj-zulkifli-asrah"}, {"i": "e17", "n": "Hjh. Dayang Suharni Hj. Abang Alli", "s": "Sarawak", "w": "60168930069", "t": "016-893 0069", "f": "hjh-dayang-suharni-hj-abang-alli"}, {"i": "e18", "n": "Mohd Affandi Bin Abdul Rahman", "s": "Negeri Sembilan", "w": "60133848071", "t": "013-384 8071", "f": "mohd-affandi-bin-abdul-rahman"}, {"i": "e19", "n": "Mohd Hafiz Abdul Aziz", "s": "Pulau Pinang", "w": "60184728164", "t": "018-472 8164", "f": "mohd-hafiz-abdul-aziz"}, {"i": "e20", "n": "Mohd Muazzam Bin Ismail", "s": "Terengganu", "w": "60103422131", "t": "010-342 2131", "f": "mohd-muazzam-bin-ismail"}, {"i": "e21", "n": "Mohd. Adeey Sam", "s": "Negeri Sembilan", "w": "60198566210", "t": "019-856 6210", "f": "mohd-adeey-sam"}, {"i": "e22", "n": "Muhammad Shafeeq Bin Shaharuddin", "s": "Negeri Sembilan", "w": "60136395235", "t": "013-639 5235", "f": "muhammad-shafeeq-bin-shaharuddin"}, {"i": "e23", "n": "Muhibbah Binti Haji Kamaludin", "s": "Negeri Sembilan", "w": "60108385605", "t": "010-838 5605", "f": "muhibbah-binti-haji-kamaludin"}, {"i": "e24", "n": "Muizzuddin Bin Mohd Zuhali", "s": "Pahang", "w": "60136062915", "t": "013-606 2915", "f": "muizzuddin-bin-mohd-zuhali"}, {"i": "e25", "n": "Pn. Shila Zarina", "s": "Negeri Sembilan", "w": "60173278742", "t": "017-327 8742", "f": "pn-shila-zarina"}, {"i": "e26", "n": "Saiful Fairuz Bin Md Salleh", "s": "Johor", "w": "60143112565", "t": "014-311 2565", "f": "saiful-fairuz-bin-md-salleh"}, {"i": "e27", "n": "Siti Norazilla Binti Suratman", "s": "Perak", "w": "60162484852", "t": "016-248 4852", "f": "siti-norazilla-binti-suratman"}, {"i": "e28", "n": "Syed Abdul Kadir Bin Syed Mohd", "s": "Pulau Pinang", "w": "601110107501", "t": "011-1010 7501", "f": "syed-abdul-kadir-bin-syed-mohd"}, {"i": "e29", "n": "Ustaz Badrul Hisham Bahardin", "s": "Selangor", "w": "601110901572", "t": "011-1090 1572", "f": "ustaz-badrul-hisham-bahardin"}, {"i": "e30", "n": "Ustaz Hj. Afdzal Shahabuddin", "s": "Kedah", "w": "60132127796", "t": "013-212 7796", "f": "ustaz-hj-afdzal-shahabuddin"}, {"i": "e31", "n": "Ustaz Hj. Ahmad Dahari Kamaruzzaman", "s": "Selangor", "w": "60162025001", "t": "016-202 5001", "f": "ustaz-hj-ahmad-dahari-kamaruzzaman"}, {"i": "e32", "n": "Ustaz Jaafar Jamian", "s": "Johor", "w": "60132234156", "t": "013-223 4156", "f": "ustaz-jaafar-jamian"}, {"i": "e33", "n": "Yuzrina Binti Mohd Said", "s": "Selangor", "w": "60192680787", "t": "019-268 0787", "f": "yuzrina-binti-mohd-said"}],NG=['Johor','Kedah','Kelantan','Kuala Lumpur','Melaka','Negeri Sembilan','Pahang','Perak','Perlis','Pulau Pinang','Sabah','Sarawak','Selangor','Terengganu'],bil=n=>AG.filter(a=>a.s===n).length;
 $('#nA').textContent=AG.length;$('#nN').textContent=new Set(AG.map(a=>a.s)).size;
 $('#ng').innerHTML=[['','Semua',AG.length],...NG.map(n=>[n,n,bil(n)])].map(([v,n,b])=>`<button data-n="${v}" class="min-h-11 px-3.5 rounded-[12px] flex items-center justify-between gap-2.5 text-[14.5px] font-medium text-left transition max-lg:border max-lg:border-gold/35 hover:bg-sand aria-pressed:bg-maroon aria-pressed:text-white ${b?'':'text-soft'}">${n}<span class="text-[13px] opacity-75">${b}</span></button>`).join('');
-$('#ag').innerHTML=AG.map(a=>`<li data-s="${a.s}" class="card !bg-white !rounded-[18px] overflow-hidden flex flex-col"><img data-i="${a.i}" alt="${a.n}" loading="lazy" class="w-full aspect-[4/5] object-cover object-top bg-sand"><div class="p-3 sm:p-3.5 flex flex-col flex-1"><h3 class="text-[15px] sm:text-[15.5px] leading-snug">${a.n}</h3><p class="flex items-center gap-1 text-[13.5px] text-soft mt-1 mb-3">${ic('map-pin','size-3.5 flex-none text-bronze')}${a.s}</p><a class="mt-auto min-h-11 rounded-full bg-[#25d366] hover:bg-[#1fbf5b] text-[#0b2b17] font-semibold text-[13.5px] whitespace-nowrap flex items-center justify-center gap-1.5 transition" href="${wa('Salam, saya ingin bertanya tentang pakej KRS Travel.',a.w)}" target="_blank" rel="noopener" aria-label="WhatsApp ${a.n}">${ic('wa','size-4 flex-none')}${a.t}</a><a class="min-h-11 flex items-center justify-center text-[13.5px] font-semibold text-maroon hover:underline underline-offset-4 -mb-1.5" href="https://krstravel.com.my/ejen/${a.f}" target="_blank" rel="noopener" aria-label="Lihat profil ${a.n}">Lihat profil</a></div></li>`).join('');
+$('#ag').innerHTML=AG.map(a=>`<li data-s="${a.s}" class="card !bg-white !rounded-[18px] overflow-hidden flex flex-col"><img data-i="${a.i}" alt="${a.n}" loading="lazy" class="w-full aspect-[4/5] object-cover object-top bg-sand"><div class="p-3 sm:p-3.5 flex flex-col flex-1"><h3 class="text-[15px] sm:text-[15.5px] leading-snug">${a.n}</h3><p class="flex items-center gap-1 text-[13.5px] text-soft mt-1 mb-3">${ic('map-pin','size-3.5 flex-none text-bronze')}${a.s}</p><a class="mt-auto min-h-11 rounded-full bg-[#25d366] hover:bg-[#1fbf5b] text-[#0b2b17] font-semibold text-[13.5px] whitespace-nowrap flex items-center justify-center gap-1.5 transition" href="${wa('Salam, saya ingin bertanya tentang pakej KRS Travel.',a.w)}" target="_blank" rel="noopener" aria-label="WhatsApp ${a.n}">${ic('wa','size-4 flex-none')}${a.t}</a><a class="min-h-11 flex items-center justify-center text-[13.5px] font-semibold text-maroon hover:underline underline-offset-4 -mb-1.5" href="ejen/${a.f}.html" aria-label="Lihat profil ${a.n}">Lihat profil</a></div></li>`).join('');
 const pilih=n=>{let k=0;$$('#ag>li').forEach(l=>{const y=!n||l.dataset.s===n;l.hidden=!y;l.style.display=y?'':'none';k+=y});$$('#ng button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));$('#kira').textContent=k?`Memaparkan ${k} ejen${n?' di '+n:''}`:'';$('#tiada').hidden=!!k};
 $('#ng').onclick=e=>{const b=e.target.closest('button');if(b){pilih(b.dataset.n);if(innerWidth<1024)$('#kira').scrollIntoView({block:'start'});else if($('#senarai').getBoundingClientRect().top<0)$('#senarai').scrollIntoView()}};
 pilih('');

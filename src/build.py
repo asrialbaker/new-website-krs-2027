@@ -55,6 +55,7 @@ def page(name,src,script,title,search,imgs,nav,light=False):
     main=re.sub(r'\{\{part:(\w+)\}\}',lambda m:part(m[1]),open(src,encoding='utf8').read())
     s=open(script,encoding='utf8').read()
     s=re.sub(r'\{\{file:([\w.-]+)\}\}',lambda m:open(m[1],encoding='utf8').read(),s)
+    s=s.replace('{{haji:PK}}',re.search(r'const PK=\[.*?\}\];',open('haji.js',encoding='utf8').read(),re.S)[0]) if '{{haji:PK}}' in s else s
     s=re.sub(r'\{\{js:(\w+)\}\}',lambda m:js(m[1]),s);s=re.sub(r'\{\{lines:(.+):(\d+)\}\}',lambda m:lines(m[1],int(m[2])),s);s=re.sub(r'\{\{line:(.+)\}\}',lambda m:lines(m[1]),s)
     pre=T[T.index('<script>\n{')+10:T.index('/* ---------- Data')]
     head=T[:T.index('<!-- ============ HEADER')];hd=part('HEADER').split('<main>')[0];ft=T[T.index('<!-- ============ FOOTER'):T.index('<script id="images"')]
@@ -72,6 +73,12 @@ def page(name,src,script,title,search,imgs,nav,light=False):
         head=head.replace('</head>','<style>html{scroll-padding-top:104px}</style>\n</head>')
     if name=='haji.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295" class="fixed').replace('Tanya pakej umrah','Tanya pakej haji')
+    if name=='ejen/_profil.html':
+        hd=hd.replace('<a class="navl" href="ejen.html">','<a class="navl" href="ejen.html" aria-current="page">')
+        ej='data-wa="Salam @@N@@, saya ingin bertanya tentang pakej KRS Travel." data-no="@@W@@"'
+        hd,n=re.subn(r'data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej\."',ej,hd);assert n==1,n
+        ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed',ej+' class="fixed').replace('Tanya pakej umrah','WhatsApp ejen').replace('Tanya pakej di WhatsApp','WhatsApp ejen')
+        head=head.replace('</title>','</title>\n<meta name="description" content="@@N@@, ejen sah KRS Travel di @@S@@. Pakej umrah, haji, tiket penerbangan dan pelancongan. WhatsApp @@T@@.">\n<meta property="og:title" content="@@N@@, ejen KRS Travel @@S@@">\n<meta property="og:description" content="Pakej umrah, haji, tiket penerbangan dan pelancongan. WhatsApp @@T@@.">',1)
     if name=='ticketing.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin minta sebut harga tiket penerbangan." data-no="60192903867" class="fixed').replace('Tanya pakej umrah','Tanya harga tiket').replace('Tanya pakej di WhatsApp','Tanya harga tiket di WhatsApp')
     if name=='visa.html':
@@ -105,6 +112,16 @@ page('ticketing.html','ticketing.html','ticketing.js','Ticketing KRS Travel','Fl
 
 Ej={'logo':I['logo'],'qr':enc('qr/pendaftaran-ejen-umrah.webp',450,q=88),'poster':enc('ejen/kempen-ejen-umrah-2026.webp',1200,q=76),**{a['i']:I[a['i']] for a in A}}
 page('ejen.html','ejen.html','ejen.js','Ejen KRS Travel','Agent directory page for KRS Travel in Bahasa Melayu. Filter registered umrah agents by state, see each photo and WhatsApp number, and read the offer for becoming an umrah agent, with commission, a free umrah target and a registration code.',Ej,'Ejen KRS',True)
+
+# Profil ejen: satu acuan, inline.py menjana ejen/<nama>.html bagi setiap ejen dalam agents.json
+os.makedirs(OUT+'ejen/aset',exist_ok=True)
+Pf={'logo':I['logo'],**{k:I[k] for k in ('p1','p2','p3','p4')}}
+for k,f in dict(mt1='makkah-tower-8',mv1='movenpick-hajar-tower-1',mh1='makkah-hotel-1').items(): Pf[k]=enc(f'hotel/{f}.webp',800,500,q=74)
+def fail(k,u):  # simpan imej sebagai fail kongsi
+    e,b=re.match(r'data:image/([\w+]+);base64,(.*)',u,re.S).groups();p=f'aset/{k}.{e.split("+")[0]}';open(OUT+'ejen/'+p,'wb').write(base64.b64decode(b));return p
+Pf={k:fail(k,u) for k,u in Pf.items()}
+for a in A: fail(a['f'],I[a['i']])
+page('ejen/_profil.html','profil-ejen.html','profil-ejen.js','@@N@@, ejen KRS Travel @@S@@','Profile page of a KRS Travel agent in Bahasa Melayu. Shows the agent photo, state and WhatsApp number, the area covered, upcoming umrah packages with prices and dates, and the three haji packages with room prices.',{**Pf,'foto':'aset/@@F@@.webp'},'Ejen KRS',True)
 
 if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631

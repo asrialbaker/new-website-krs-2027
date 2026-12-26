@@ -1,0 +1,16 @@
+/* ---------- Profil ejen: satu reka bentuk untuk semua ejen ---------- */
+let kind='semua',mon='',all=false;const prog=()=>{},jad=()=>{};
+{{line:const SOC=}}
+{{line:$('#fSoc')}}
+{{line:$('#copy')}}
+const EJ={n:'@@N@@',w:'@@W@@'},tanya=(t,c)=>`<a class="btn btn-sm ${c} w-full" data-wa="Salam ${EJ.n}, saya berminat dengan ${t}." data-no="${EJ.w}">${ic('wa')}Saya berminat</a>`;
+/* Pakej umrah diambil daripada data laman utama. Pakej yang semua tarikhnya sudah berlepas tidak dipaparkan */
+const now=new Date(),hari=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+const PU=PROG.umrah.items.map(c=>{const F=J.filter(j=>j.k===c.k&&j.d>=hari);return {...c,F}}).filter(c=>c.F.length).map(c=>({...c,p:Math.min(...c.F.map(j=>j.p[0][1])),nx:c.F.map(j=>j.d).sort()[0],nd:new Set(c.F.map(j=>j.d)).size})).sort((a,b)=>a.nx<b.nx?-1:1);
+$('#pu').innerHTML=PU.map(c=>`<li class="card !bg-white !rounded-[22px] overflow-hidden flex flex-col"><img data-i="${c.i}" alt="" class="w-full aspect-[16/10] object-cover"><div class="p-5 flex flex-col flex-1"><h3 class="text-[18.5px] leading-snug">${c.t}</h3><p class="mt-1.5"><span class="text-[13px] text-soft">dari</span> <b class="font-head font-extrabold text-[23px] text-maroon tracking-[-.02em]">${rm(c.p)}</b></p><ul class="grid gap-2 mt-3 mb-5 text-[13.8px] leading-snug text-soft"><li class="flex gap-2.5">${ic('calendar-days','size-4 flex-none mt-0.5 text-bronze')}<span>Berlepas ${+c.nx.slice(8)} ${ml(c.nx)}${c.nd>1?`, dan ${c.nd-1} tarikh lain`:''}</span></li><li class="flex gap-2.5">${ic('plane','size-4 flex-none mt-0.5 text-bronze')}${c.r[1]}</li><li class="flex gap-2.5">${ic('building-2','size-4 flex-none mt-0.5 text-bronze')}${c.r[2]}</li></ul><div class="mt-auto">${tanya(c.t,'btn-wa')}</div></div></li>`).join('')||`<li class="card !bg-white p-6 sm:col-span-2 lg:col-span-4 text-soft">Tarikh umrah baharu akan diumumkan. Tanya ${EJ.n} untuk maklumat terkini.</li>`;
+/* Pakej haji: data yang sama dengan halaman Haji */
+{{haji:PK}}
+$('#ph').innerHTML=PK.map(p=>`<li class="${p.g?'khatam text-white':'card !bg-white'} rounded-[24px] overflow-hidden flex flex-col"><img data-i="${p.i}" alt="" class="w-full aspect-[16/9] object-cover"><div class="p-5 sm:p-6 flex flex-col flex-1"><div class="flex flex-wrap items-baseline justify-between gap-x-3"><h3 class="text-[22px]">${p.n}</h3><span class="text-[14px] font-medium ${p.g?'text-goldlt':'text-bronze'}">${p.h}</span></div><dl class="mt-3 mb-4">${p.b.map(([n,k,h])=>`<div class="flex items-baseline justify-between gap-3 py-2.5 border-b ${p.g?'border-goldlt/18':'border-gold/25'}"><dt class="text-[14.5px]">Bilik ber-${n} <span class="text-[13px] ${p.g?'text-[#d9c9ae]':'text-soft'}">${k}</span></dt><dd class="font-head font-extrabold text-[17.5px] ${p.g?'text-goldlt':'text-maroon'}">${rm(h)}</dd></div>`).join('')}</dl><ul class="grid gap-1.5 text-[14px] leading-snug mb-5 ${p.g?'text-[#d9c9ae]':'text-soft'}">${p.s.map(([i,t,d])=>`<li class="flex gap-2.5">${ic(i,'size-4 flex-none mt-0.5 '+(p.g?'text-goldlt':'text-bronze'))}<span>${t}: ${d}</span></li>`).join('')}</ul><div class="mt-auto">${tanya('Pakej Haji '+p.n+' 1448H',p.g?'btn-gold':'btn-p')}</div></div></li>`).join('');
+{{js:Menu}}
+$$('#nav a[href="#jadual"]').forEach(a=>a.href='../index.html#jadual-'+(a.dataset.kind||a.dataset.mon));
+paint();
