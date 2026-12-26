@@ -44,10 +44,12 @@ const TP=[
 ['Apakah dokumen untuk permohonan visa umrah?','Dokumen yang diperlukan:'+li(['Salinan pasport dengan tempoh sah minimum 6 bulan dan sekurang-kurangnya 5 muka surat kosong','Gambar berwarna 4 cm × 6 cm berlatar belakang putih','Buku suntikan vaksin meningitis','Bukti tempahan hotel yang sah melalui platform Nusuk','Pendaftaran biometrik melalui aplikasi Saudi Visa Bio'])],
 ['Apakah vaksin yang diperlukan?','Vaksin meningococcal ACYW135 wajib bagi semua jemaah, diambil sekurang-kurangnya 10 hari sebelum tiba. Vaksin influenza sangat digalakkan. Bukti vaksin atau imuniti COVID-19 hanya diperlukan bagi jemaah berumur lebih 65 tahun, wanita hamil dan penghidap penyakit kronik tertentu, mengikut syarat Kementerian Kesihatan Arab Saudi bagi umrah 1447H. Lihat <a href="visa.html#dokumen">senarai penuh</a>.'],
 ['Apakah aplikasi yang diperlukan?','Nusuk untuk tempahan slot umrah dan permit Raudah, dan Saudi Visa Bio untuk pendaftaran biometrik semasa permohonan visa. Petugas kami membantu jemaah menyediakan kedua-duanya sebelum berlepas.']]],
-['pembiayaan','Pembiayaan Maybank','Pembiayaan Maybank Islamic.',['https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/loans/personal/hajj-umrah.page','Buka laman Maybank'],[
+['pembiayaan','Pembiayaan Maybank','Pembiayaan Maybank Islamic.',['pembiayaan-maybank.html','Lihat halaman pembiayaan'],[
+['Siapa yang boleh memohon?','Individu Muslim warganegara Malaysia berumur 21 hingga 55 tahun, yang bekerja tetap dan disahkan majikan. <a href="pembiayaan-maybank.html#kelayakan">Semak syarat Pakej Safa dan Marwa</a>.'],
+['Berapakah had pembiayaan?','Pakej Safa sehingga RM200,000. Pakej Marwa sehingga RM50,000 untuk umrah atau RM100,000 untuk haji, atau 20 kali gaji bulanan termasuk elaun tetap, yang mana lebih rendah. Semua tertakluk kepada kelulusan bank.'],
 ['Adakah KRS agensi yang diluluskan Maybank?','Ya. KRS Travel Sdn Bhd ialah salah satu daripada 14 agensi dalam <a href="https://www.maybank2u.com.my/maybank2u/malaysia/en/personal/loans/personal/hajj-umrah.page" target="_blank" rel="noopener">senarai agensi diluluskan Maybank</a>.'],
 ['Adakah pertanyaan kepada KRS merupakan permohonan bank?','Tidak. WhatsApp KRS ialah saluran pertanyaan pakej dan sebut harga. Permohonan serta keputusan pembiayaan diuruskan oleh Maybank.'],
-['Bagaimana saya mengetahui jumlah ansuran?','Rujuk jadual pembayaran di laman Maybank dan dapatkan pengesahan bank berdasarkan jumlah, tempoh serta pakej pembiayaan anda.']]]];
+['Bagaimana saya mengetahui jumlah ansuran?','Rujuk <a href="pembiayaan-maybank.html#kos">kadar dan contoh ansuran</a>, kemudian semak jadual pembayaran Maybank dan dapatkan pengesahan bank berdasarkan jumlah, tempoh serta pakej pembiayaan anda.']]]];
 const DT=[
 ['uzbekistan','Uzbekistan',[
 ['Berapa lama tempoh perjalanan?','8 hari 6 malam, dengan penerbangan terus Uzbekistan Airways: HY 554 ke Tashkent dan HY 553 pulang ke Kuala Lumpur.'],

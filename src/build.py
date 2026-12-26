@@ -169,6 +169,9 @@ for d in D:
 Fq={'logo':I['logo'],'hero':enc('faq/konsultasi-perjalanan.jpg',1100,crop=(.4,0,1,1),q=78)}
 page('soalan-lazim.html','soalan-lazim.html','soalan-lazim.js','Soalan lazim KRS Travel','Frequently asked questions page for KRS Travel in Bahasa Melayu. Search or choose a topic: umrah, haji, seven travel destinations, flight tickets, visa and vaccines, and Maybank financing, with a WhatsApp number for each department.',Fq,'Info',True)
 
+Mb={'logo':I['logo'],'hero':enc('pembiayaan/pembiayaan-haji-umrah-hero.png',1100,q=78),'info':enc('pembiayaan/hukum-berhutang-haji-mufti-selangor.png',940,q=82)}
+page('pembiayaan-maybank.html','pembiayaan-maybank.html','pembiayaan-maybank.js','Pembiayaan haji dan umrah Maybank | KRS Travel','Maybank Islamic haji and umrah financing page for KRS Travel in Bahasa Melayu. Safa and Marwa eligibility and limits, profit rate and charges, shariah guidance from the muftis, documents and official Maybank forms, and three steps to apply.',Mb,'Info',True)
+
 if UMRAH and os.path.exists('umrah.html'):
     # Poster yang masih mencetak nombor MOTAC lama: betulkan kepada IU00631
     from PIL import ImageDraw,ImageFont

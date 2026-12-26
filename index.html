@@ -725,6 +725,9 @@
   .max-w-\[80ch\] {
     max-width: 80ch;
   }
+  .max-w-\[90ch\] {
+    max-width: 90ch;
+  }
   .max-w-\[320px\] {
     max-width: 320px;
   }
@@ -793,6 +796,9 @@
   }
   .max-w-\[min\(94vw\,820px\)\] {
     max-width: min(94vw, 820px);
+  }
+  .max-w-\[min\(94vw\,900px\)\] {
+    max-width: min(94vw, 900px);
   }
   .max-w-full {
     max-width: 100%;
@@ -3287,6 +3293,11 @@
       padding-inline: calc(var(--spacing) * 6);
     }
   }
+  .sm\:px-8 {
+    @media (width >= 40rem) {
+      padding-inline: calc(var(--spacing) * 8);
+    }
+  }
   .sm\:py-1\.5 {
     @media (width >= 40rem) {
       padding-block: calc(var(--spacing) * 1.5);
@@ -3596,6 +3607,11 @@
       grid-template-columns: 1.35fr 1fr;
     }
   }
+  .lg\:grid-cols-\[1\.45fr_1fr\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 1.45fr 1fr;
+    }
+  }
   .lg\:grid-cols-\[1fr_1\.7fr\] {
     @media (width >= 64rem) {
       grid-template-columns: 1fr 1.7fr;
@@ -3619,6 +3635,11 @@
   .lg\:grid-cols-\[1fr_340px\] {
     @media (width >= 64rem) {
       grid-template-columns: 1fr 340px;
+    }
+  }
+  .lg\:grid-cols-\[1fr_360px\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 360px;
     }
   }
   .lg\:grid-cols-\[1fr_400px\] {
@@ -3947,6 +3968,64 @@
       transition-duration: 200ms;
     }
   }
+  .\[\&_\.btn\]\:mt-auto {
+    & .btn {
+      margin-top: auto;
+    }
+  }
+  .\[\&_\.btn\]\:self-start {
+    & .btn {
+      align-self: flex-start;
+    }
+  }
+  .\[\&_\.ibox\]\:\!size-10 {
+    & .ibox {
+      width: calc(var(--spacing) * 10) !important;
+      height: calc(var(--spacing) * 10) !important;
+    }
+  }
+  .\[\&_\.ibox\]\:flex-none {
+    & .ibox {
+      flex: none;
+    }
+  }
+  .\[\&_\.ibox\]\:\!rounded-\[11px\] {
+    & .ibox {
+      border-radius: 11px !important;
+    }
+  }
+  .\[\&_\.no\]\:font-head {
+    & .no {
+      font-family: var(--font-head);
+    }
+  }
+  .\[\&_\.no\]\:text-\[34px\] {
+    & .no {
+      font-size: 34px;
+    }
+  }
+  .\[\&_\.no\]\:leading-none {
+    & .no {
+      --tw-leading: 1;
+      line-height: 1;
+    }
+  }
+  .\[\&_\.no\]\:font-extrabold {
+    & .no {
+      --tw-font-weight: var(--font-weight-extrabold);
+      font-weight: var(--font-weight-extrabold);
+    }
+  }
+  .\[\&_\.no\]\:text-gold {
+    & .no {
+      color: var(--color-gold);
+    }
+  }
+  .\[\&_a\]\:mt-auto {
+    & a {
+      margin-top: auto;
+    }
+  }
   .\[\&_a\]\:flex {
     & a {
       display: flex;
@@ -3967,9 +4046,19 @@
       min-height: calc(var(--spacing) * 11);
     }
   }
+  .\[\&_a\]\:min-h-13 {
+    & a {
+      min-height: calc(var(--spacing) * 13);
+    }
+  }
   .\[\&_a\]\:items-center {
     & a {
       align-items: center;
+    }
+  }
+  .\[\&_a\]\:justify-between {
+    & a {
+      justify-content: space-between;
     }
   }
   .\[\&_a\]\:gap-2 {
@@ -3982,6 +4071,11 @@
       gap: calc(var(--spacing) * 3);
     }
   }
+  .\[\&_a\]\:gap-4 {
+    & a {
+      gap: calc(var(--spacing) * 4);
+    }
+  }
   .\[\&_a\]\:rounded-lg {
     & a {
       border-radius: var(--radius-lg);
@@ -3990,6 +4084,27 @@
   .\[\&_a\]\:px-2 {
     & a {
       padding-inline: calc(var(--spacing) * 2);
+    }
+  }
+  .\[\&_a\]\:py-2 {
+    & a {
+      padding-block: calc(var(--spacing) * 2);
+    }
+  }
+  .\[\&_a\]\:text-\[14px\] {
+    & a {
+      font-size: 14px;
+    }
+  }
+  .\[\&_a\]\:text-\[15px\] {
+    & a {
+      font-size: 15px;
+    }
+  }
+  .\[\&_a\]\:leading-snug {
+    & a {
+      --tw-leading: var(--leading-snug);
+      line-height: var(--leading-snug);
     }
   }
   .\[\&_a\]\:font-medium {
@@ -4074,6 +4189,11 @@
       font-size: 16px;
     }
   }
+  .\[\&_b\]\:text-\[20px\] {
+    & b {
+      font-size: 20px;
+    }
+  }
   .\[\&_b\]\:text-\[26px\] {
     & b {
       font-size: 26px;
@@ -4125,6 +4245,11 @@
       color: var(--color-ink);
     }
   }
+  .\[\&_b\]\:text-maroon {
+    & b {
+      color: var(--color-maroon);
+    }
+  }
   .\[\&_b\]\:text-white {
     & b {
       color: var(--color-white);
@@ -4140,6 +4265,11 @@
       font-family: var(--font-head);
     }
   }
+  .\[\&_dd\]\:text-\[14\.8px\] {
+    & dd {
+      font-size: 14.8px;
+    }
+  }
   .\[\&_dd\]\:text-\[16px\] {
     & dd {
       font-size: 16px;
@@ -4150,6 +4280,11 @@
       font-size: 17px;
     }
   }
+  .\[\&_dd\]\:text-\[19px\] {
+    & dd {
+      font-size: 19px;
+    }
+  }
   .\[\&_dd\]\:text-\[20px\] {
     & dd {
       font-size: 20px;
@@ -4158,6 +4293,17 @@
   .\[\&_dd\]\:text-\[22px\] {
     & dd {
       font-size: 22px;
+    }
+  }
+  .\[\&_dd\]\:text-\[32px\] {
+    & dd {
+      font-size: 32px;
+    }
+  }
+  .\[\&_dd\]\:leading-\[1\.6\] {
+    & dd {
+      --tw-leading: 1.6;
+      line-height: 1.6;
     }
   }
   .\[\&_dd\]\:leading-tight {
@@ -4190,6 +4336,12 @@
       letter-spacing: -.02em;
     }
   }
+  .\[\&_dd\]\:tracking-\[-\.03em\] {
+    & dd {
+      --tw-tracking: -.03em;
+      letter-spacing: -.03em;
+    }
+  }
   .\[\&_dd\]\:break-words {
     & dd {
       overflow-wrap: break-word;
@@ -4200,9 +4352,19 @@
       white-space: nowrap;
     }
   }
+  .\[\&_dd\]\:text-goldlt {
+    & dd {
+      color: var(--color-goldlt);
+    }
+  }
   .\[\&_dd\]\:text-maroon {
     & dd {
       color: var(--color-maroon);
+    }
+  }
+  .\[\&_dd\]\:text-soft {
+    & dd {
+      color: var(--color-soft);
     }
   }
   .sm\:\[\&_dd\]\:text-\[23px\] {
@@ -4216,6 +4378,13 @@
     @media (width >= 40rem) {
       & dd {
         font-size: 25px;
+      }
+    }
+  }
+  .sm\:\[\&_dd\]\:text-\[28px\] {
+    @media (width >= 40rem) {
+      & dd {
+        font-size: 28px;
       }
     }
   }
@@ -4258,6 +4427,26 @@
       }
     }
   }
+  .\[\&_dl\]\:mt-5 {
+    & dl {
+      margin-top: calc(var(--spacing) * 5);
+    }
+  }
+  .\[\&_dl\]\:grid {
+    & dl {
+      display: grid;
+    }
+  }
+  .\[\&_dl\]\:grid-cols-2 {
+    & dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .\[\&_dl\]\:gap-3 {
+    & dl {
+      gap: calc(var(--spacing) * 3);
+    }
+  }
   .\[\&_dt\]\:text-\[12px\] {
     & dt {
       font-size: 12px;
@@ -4271,6 +4460,16 @@
   .\[\&_dt\]\:text-\[13px\] {
     & dt {
       font-size: 13px;
+    }
+  }
+  .\[\&_dt\]\:text-\[14px\] {
+    & dt {
+      font-size: 14px;
+    }
+  }
+  .\[\&_dt\]\:text-\[15px\] {
+    & dt {
+      font-size: 15px;
     }
   }
   .\[\&_dt\]\:font-semibold {
@@ -4322,6 +4521,11 @@
   .\[\&_h3\]\:mt-1 {
     & h3 {
       margin-top: calc(var(--spacing) * 1);
+    }
+  }
+  .\[\&_h3\]\:mt-3 {
+    & h3 {
+      margin-top: calc(var(--spacing) * 3);
     }
   }
   .\[\&_h3\]\:mt-4 {
@@ -4614,6 +4818,11 @@
       gap: calc(var(--spacing) * 3);
     }
   }
+  .\[\&_li\]\:text-\[15px\] {
+    & li {
+      font-size: 15px;
+    }
+  }
   .\[\&_li\]\:leading-\[1\.55\] {
     & li {
       --tw-leading: 1.55;
@@ -4634,6 +4843,22 @@
       &::-webkit-details-marker {
         color: var(--color-gold);
       }
+    }
+  }
+  .\[\&_li_svg\]\:mt-0\.5 {
+    & li svg {
+      margin-top: calc(var(--spacing) * 0.5);
+    }
+  }
+  .\[\&_li_svg\]\:size-\[18px\] {
+    & li svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+  .\[\&_li_svg\]\:flex-none {
+    & li svg {
+      flex: none;
     }
   }
   .\[\&_li\>a\]\:inline-flex {
@@ -4666,9 +4891,24 @@
       margin-top: calc(var(--spacing) * 1.5);
     }
   }
+  .\[\&_p\]\:mt-2 {
+    & p {
+      margin-top: calc(var(--spacing) * 2);
+    }
+  }
   .\[\&_p\]\:mt-3\.5 {
     & p {
       margin-top: calc(var(--spacing) * 3.5);
+    }
+  }
+  .\[\&_p\]\:mb-4 {
+    & p {
+      margin-bottom: calc(var(--spacing) * 4);
+    }
+  }
+  .\[\&_p\]\:mb-5 {
+    & p {
+      margin-bottom: calc(var(--spacing) * 5);
     }
   }
   .\[\&_p\]\:max-w-\[58ch\] {
@@ -4925,6 +5165,11 @@
       margin-top: calc(var(--spacing) * 2);
     }
   }
+  .\[\&_ul\]\:mt-5 {
+    & ul {
+      margin-top: calc(var(--spacing) * 5);
+    }
+  }
   .\[\&_ul\]\:grid {
     & ul {
       display: grid;
@@ -4938,6 +5183,11 @@
   .\[\&_ul\]\:gap-1\.5 {
     & ul {
       gap: calc(var(--spacing) * 1.5);
+    }
+  }
+  .\[\&_ul\]\:gap-3 {
+    & ul {
+      gap: calc(var(--spacing) * 3);
     }
   }
   .\[\&_ul\]\:pl-5 {
@@ -4986,6 +5236,17 @@
       gap: calc(var(--spacing) * 4);
     }
   }
+  .\[\&\>div\]\:rounded-\[16px\] {
+    &>div {
+      border-radius: 16px;
+    }
+  }
+  .\[\&\>div\]\:border {
+    &>div {
+      border-style: var(--tw-border-style);
+      border-width: 1px;
+    }
+  }
   .\[\&\>div\]\:border-t {
     &>div {
       border-top-style: var(--tw-border-style);
@@ -4996,6 +5257,14 @@
     &>div {
       --tw-border-style: dashed;
       border-style: dashed;
+    }
+  }
+  .\[\&\>div\]\:border-gold\/30 {
+    &>div {
+      border-color: color-mix(in srgb, #c9a24b 30%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-gold) 30%, transparent);
+      }
     }
   }
   .\[\&\>div\]\:border-gold\/40 {
@@ -5014,6 +5283,40 @@
       }
     }
   }
+  .\[\&\>div\]\:border-goldlt\/20 {
+    &>div {
+      border-color: color-mix(in srgb, #e3c378 20%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-goldlt) 20%, transparent);
+      }
+    }
+  }
+  .\[\&\>div\]\:border-goldlt\/25 {
+    &>div {
+      border-color: color-mix(in srgb, #e3c378 25%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-goldlt) 25%, transparent);
+      }
+    }
+  }
+  .\[\&\>div\]\:bg-cream {
+    &>div {
+      background-color: var(--color-cream);
+    }
+  }
+  .\[\&\>div\]\:bg-white\/8 {
+    &>div {
+      background-color: color-mix(in srgb, #fff 8%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-white) 8%, transparent);
+      }
+    }
+  }
+  .\[\&\>div\]\:p-3\.5 {
+    &>div {
+      padding: calc(var(--spacing) * 3.5);
+    }
+  }
   .\[\&\>div\]\:p-4 {
     &>div {
       padding: calc(var(--spacing) * 4);
@@ -5029,6 +5332,44 @@
       padding-block: calc(var(--spacing) * 3.5);
     }
   }
+  .\[\&\>div\]\:py-4 {
+    &>div {
+      padding-block: calc(var(--spacing) * 4);
+    }
+  }
+  .\[\&\>div\]\:py-5 {
+    &>div {
+      padding-block: calc(var(--spacing) * 5);
+    }
+  }
+  .sm\:\[\&\>div\]\:grid {
+    @media (width >= 40rem) {
+      &>div {
+        display: grid;
+      }
+    }
+  }
+  .sm\:\[\&\>div\]\:grid-cols-\[210px_1fr\] {
+    @media (width >= 40rem) {
+      &>div {
+        grid-template-columns: 210px 1fr;
+      }
+    }
+  }
+  .sm\:\[\&\>div\]\:gap-6 {
+    @media (width >= 40rem) {
+      &>div {
+        gap: calc(var(--spacing) * 6);
+      }
+    }
+  }
+  .sm\:\[\&\>div\]\:p-4 {
+    @media (width >= 40rem) {
+      &>div {
+        padding: calc(var(--spacing) * 4);
+      }
+    }
+  }
   .\[\&\>div\]\:sm\:px-5 {
     &>div {
       @media (width >= 40rem) {
@@ -5040,6 +5381,14 @@
     &>div+div {
       border-top-style: var(--tw-border-style);
       border-top-width: 1px;
+    }
+  }
+  .\[\&\>div\+div\]\:border-gold\/25 {
+    &>div+div {
+      border-color: color-mix(in srgb, #c9a24b 25%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        border-color: color-mix(in oklab, var(--color-gold) 25%, transparent);
+      }
     }
   }
   .\[\&\>div\+div\]\:border-goldlt\/18 {
@@ -5167,6 +5516,11 @@
       grid-template-columns: 130px 1fr;
     }
   }
+  .\[\&\>li\]\:flex-col {
+    &>li {
+      flex-direction: column;
+    }
+  }
   .\[\&\>li\]\:items-center {
     &>li {
       align-items: center;
@@ -5292,6 +5646,11 @@
   .\[\&\>li\]\:p-5 {
     &>li {
       padding: calc(var(--spacing) * 5);
+    }
+  }
+  .\[\&\>li\]\:p-6 {
+    &>li {
+      padding: calc(var(--spacing) * 6);
     }
   }
   .\[\&\>li\]\:p-\[22px\] {
@@ -6621,7 +6980,7 @@
         <div class="sub"><a href="haji.html#pakej">Pakej Haji PJH 1448H</a><a href="haji.html#perjalanan">Perjalanan haji</a><a href="haji.html#kelebihan">Kelebihan haji bersama KRS</a><a href="haji.html#syarat">Syarat &amp; pendaftaran</a><a href="haji.html#lesen">Lesen PJH</a><a data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295">WhatsApp unit haji</a></div></div>
       <a class="navl" href="pelancongan.html">Pelancongan</a>
       <div class="dd relative"><button class="navl max-xl:w-full max-xl:justify-between" aria-expanded="false">Info <svg class="" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-        <div class="sub"><a href="#daftar">Cara mendaftar</a><a href="#galeri">Galeri jemaah</a><a href="soalan-lazim.html">Soalan lazim</a><a href="visa.html">Visa</a><a href="ticketing.html">Tiket penerbangan</a></div></div>
+        <div class="sub"><a href="#daftar">Cara mendaftar</a><a href="#galeri">Galeri jemaah</a><a href="soalan-lazim.html">Soalan lazim</a><a href="visa.html">Visa</a><a href="ticketing.html">Tiket penerbangan</a><a href="pembiayaan-maybank.html">Pembiayaan Maybank</a></div></div>
       <a class="navl" href="ejen.html">Ejen KRS</a>
       <a class="navl" href="hubungi-kami.html">Hubungi</a>
     </nav>
@@ -6818,7 +7177,7 @@
   <div class="wrap grid sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.35fr] gap-10 [&_h3]:text-white [&_h3]:text-[16px] [&_h3]:mb-2.5 [&_li>a]:inline-flex [&_li>a]:items-center [&_li>a]:min-h-9">
     <div><span class="inline-block bg-white rounded-xl px-3 py-2"><img data-i="logo" alt="KRS Travel" class="h-14 w-auto"></span><h2 class="text-white text-[18.9px] mt-5">KRS Travel Sdn Bhd</h2><p class="text-[12.5px] font-medium">477239-X, KPK/LKU 3590, PJH 22/1448H</p>
       <h3 class="mt-6">Maklumat hubungan</h3><p class="flex items-center gap-2 font-head font-bold text-[17.3px] text-[#e7dcc8]"><a class="inline-flex items-center gap-2 min-h-11" data-wa="Salam KRS Travel."><svg class="size-5 text-goldlt" aria-hidden="true"><use href="#i-wa"/></svg>010-279 0458</a><button id="copy" class="size-11 grid place-items-center rounded-lg hover:bg-white/8 hover:text-white" aria-label="Salin nombor telefon"><svg class="size-4" aria-hidden="true"><use href="#i-copy"/></svg></button><span id="copied" class="text-[12.5px] font-body font-normal" role="status"></span></p><p class="text-[13.4px]">Telefon <a href="tel:+6067613666">06-761 3666</a><br><a href="mailto:krstravelhq@gmail.com">krstravelhq@gmail.com</a></p></div>
-    <div><h3>Pakej</h3><ul><li><a href="#jadual">Semua tarikh</a></li><li><a href="#pakej" data-prog="umrah">Umrah</a></li><li><a href="haji.html">Haji PJH 1448H</a></li><li><a href="pelancongan.html">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="visa.html">Visa</a></li><li><a href="ticketing.html">Tiket penerbangan</a></li></ul></div>
+    <div><h3>Pakej</h3><ul><li><a href="#jadual">Semua tarikh</a></li><li><a href="#pakej" data-prog="umrah">Umrah</a></li><li><a href="haji.html">Haji PJH 1448H</a></li><li><a href="pelancongan.html">Pelancongan</a></li></ul><h3 class="mt-6">Khidmat</h3><ul><li><a href="visa.html">Visa</a></li><li><a href="ticketing.html">Tiket penerbangan</a></li><li><a href="pembiayaan-maybank.html">Pembiayaan Maybank</a></li></ul></div>
     <div><h3>KRS Travel</h3><ul><li><a href="tentang-kami.html">Tentang kami</a></li><li><a href="hubungi-kami.html">Hubungi kami</a></li><li><a href="#galeri">Galeri</a></li><li><a href="soalan-lazim.html">Soalan lazim</a></li><li><a href="ejen.html#jadi-ejen">Jadi ejen KRS</a></li></ul><h3 class="mt-6">Media sosial</h3><ul id="fSoc"></ul></div>
     <div class="[&_svg]:size-4 [&_svg]:text-goldlt [&_svg]:mt-1 [&_svg]:flex-none [&>p]:flex [&>p]:gap-2 [&>p]:mb-4 [&>p]:text-[13px] [&_b]:block [&_b]:font-head [&_b]:text-[14.7px] [&_b]:text-[#eadcc0]"><h3>Kunjungi pejabat kami</h3><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Ibu pejabat Seremban</b>No. 513, Jalan Warisan Puteri, Bandar Warisan Puteri, 70400 Seremban, Negeri Sembilan</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Ampang</b>Block C-11-1, Pusat Perdagangan, Jalan Dagang Besar, Taman Dagang, 68000 Ampang</span></p><p><svg class="" aria-hidden="true"><use href="#i-map-pin"/></svg><span><b>Cawangan Kota Bharu</b>Lot No. 841, Seksyen 11, Jalan Tok Hakim, 15000 Kota Bharu</span></p></div>
   </div>
