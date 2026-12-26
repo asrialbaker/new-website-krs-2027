@@ -1331,9 +1331,6 @@ body{margin:0;background:#fbf7ef}
   .bg-\[\#f5ecea\] {
     background-color: #f5ecea;
   }
-  .bg-\[\#f6ecd6\] {
-    background-color: #f6ecd6;
-  }
   .bg-\[\#f9f1e6\] {
     background-color: #f9f1e6;
   }
@@ -2166,10 +2163,6 @@ body{margin:0;background:#fbf7ef}
   }
   .mix-blend-multiply {
     mix-blend-mode: multiply;
-  }
-  .shadow {
-    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-2xl {
     --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
