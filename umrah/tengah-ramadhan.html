@@ -106,7 +106,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, how=calm?'auto
 
 /* ---------- Data: harga dan tarikh pakej ---------- */
 const HOTEL={
- jk:['Wahat Daefah','Rua Al Daefah',650], mt:['Makkah Tower','Nusk Al Eiman',50],
+ jk:['Wahat Al Deafah','Rua Al Deafah',650], mt:['Makkah Tower','Nusk Al Eiman',50],
  rm:['Snood Ajyad','Nusk Al Eiman',450], sy:['Anwar Al Deafah','Nusk Al Eiman',350],
  st:['Dallah Ajyad','Rua Al Deafah',650], ns:['Dallah Ajyad','Rua Al Deafah',650]};
 const AMAL='Penerbangan terus AMAL by Malaysia Airlines';
@@ -133,7 +133,7 @@ const MON=[...new Set(J.map(j=>j.d.slice(0,7)))], ms=m=>MS[+m.slice(5)-1]+(m[3]=
 const cnt=k=>J.filter(j=>j.k===k).length;
 const PROG={
  umrah:{l:'Umrah',items:[
-  {i:'p1',a:'Umrah',b:'Jejak Kasih Haji',t:'Umrah Jejak Kasih Haji',p:4955,r:['9, 12 & 19 hari','AMAL by Malaysia Airlines','Wahat Daefah ±650 m atau Makkah Tower ±50 m'],g:['3 Jun 2027'],k:'jejak',u:'jejak-kasih-haji'},
+  {i:'p1',a:'Umrah',b:'Jejak Kasih Haji',t:'Umrah Jejak Kasih Haji',p:4955,r:['9, 12 & 19 hari','AMAL by Malaysia Airlines','Wahat Al Deafah ±650 m atau Makkah Tower ±50 m'],g:['3 Jun 2027'],k:'jejak',u:'jejak-kasih-haji'},
   {i:'p2',a:'Umrah',b:'Ramadhan',t:'Umrah Ramadhan 1448H',p:9550,r:['12 & 31 hari','AMAL by Malaysia Airlines, Saudia','Snood Ajyad ±450 m, Nusk Al Eiman ±80 m'],g:['Fullboard'],k:'ramadhan',u:'ramadhan'},
   {i:'p3',a:'Umrah',b:'Syawal',t:'Umrah Syawal 1448H',p:6898,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±650 m hingga ±50 m'],g:['15 Mac 2027','Percuma Taif'],k:'syawal',u:'syawal'},
   {i:'p4',a:'Umrah',b:'Musim 1449H',t:'Umrah Musim 1449H',p:6850,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±650 m hingga ±50 m'],g:['Julai 2027 ke atas','Percuma Taif'],k:'musim',u:'umrah-bersama',f:'Paling banyak tarikh'}],
@@ -164,7 +164,7 @@ const T={
  musim:[{n:'Bersama',m:['Dallah Ajyad atau Wahat Al Deafah',650],d:['Rua Al Deafah',350],f:0,p:[['Ber-4/5',6850],['Ber-3',7350],['Ber-2',8350]]},...TG([7950,8650,9450],[8650,9450,10650],[9750,10550,11750])],
  'Syawal Fullboard':TG([8098,8598,9398],[8698,9198,9898],[9598,9998,11198])};
 const NT={musim:c=>`Bersama tidak termasuk makan (tambah RM800). Mandhi, Kabsah dan Maqlubah ialah pakej New Season fullboard. Semua pilihan percuma ziarah dan bermalam di Taif.${c?` Caj musim puncak ${rm(c)} seorang belum termasuk dalam harga.`:''}`,'Syawal Fullboard':()=>'Percuma bermalam dan ziarah Taif.'};
-const MD={'Wahat Daefah':400,'Makkah Tower':80,'Snood Ajyad':80,'Dallah Ajyad':400};
+const MD={'Wahat Al Deafah':400,'Makkah Tower':80,'Snood Ajyad':80,'Dallah Ajyad':400};
 const now=new Date(),day=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
 const R=J.map((j,i)=>{const t=T[j.t]||T[j.k];return{...j,i,g:parseInt(j.h),n:t?(NT[j.t]||NT[j.k])(j.c):j.n,o:t||[{m:[j.x[0],j.x[2]],d:[j.x[1],MD[j.x[0]]],f:!j.nm,p:j.p.map(([l,p])=>[l.replace(/^Bilik (ber-)?(\S+).*/,(_,b,n)=>'Ber-'+n),p])}]}}).filter(r=>r.d>day);
 /* nama fail halaman butiran: umrah/<slug>.html, senarai dalam umrah-pakej.json */
@@ -178,7 +178,7 @@ const tick=(r,o)=>`<span class="tag ${o.f?'tag-ok':''}">${o.f?'Fullboard':'Tanpa
 const P=JSON.parse($('#pk').textContent),Q=new URLSearchParams(location.search),X=R.filter(r=>r.u===P.s),RT='../';
 const nm=r=>{const D=new Date(r.d+'T00:00');return`${D.getDate()} ${ml(r.d)}`},hr=r=>DY[new Date(r.d+'T00:00').getDay()];
 let c=X.find(r=>r.d===Q.get('t'))||X[0],n=c?Math.max(0,c.o.findIndex(o=>(o.n||'').toLowerCase()===Q.get('p'))):0;
-const HP={'Makkah Tower':'h1','Azka Al Safa':'h2','Anwar Al Deafah':'h3','Nusk Al Eiman':'h4','Dallah Ajyad':'h5','Wahat':'h6','Rua Al':'h7'};
+const HP={'Makkah Tower':'h1','Azka Al Safa':'h2','Snood Ajyad':'h3','Nusk Al Eiman':'h4','Dallah Ajyad':'h5','Wahat':'h6','Rua Al':'h7'};
 const show=()=>{
  if(!c){$('#fk').innerHTML='';$('#hg').innerHTML='<b class="font-head text-[20px] text-maroon">Semua tarikh pakej ini telah berlepas</b>';$('#hk').textContent='Hubungi kami untuk tarikh seterusnya.';$('#harga').hidden=true;$('#aT').textContent='Tanya tarikh baharu';$('#bH').textContent='Tanya tarikh baharu';$$('[data-ask],[data-tny]').forEach(a=>a.href=wa(`Salam KRS Travel, bila tarikh seterusnya untuk ${P.n}?`));return}
  const o=c.o[n],t=`${P.n}${o.n?', pakej '+o.n:''} (${P.h}), berlepas ${nm(c)}`;

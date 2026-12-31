@@ -7,7 +7,7 @@ const T={
  musim:[{n:'Bersama',m:['Dallah Ajyad atau Wahat Al Deafah',650],d:['Rua Al Deafah',350],f:0,p:[['Ber-4/5',6850],['Ber-3',7350],['Ber-2',8350]]},...TG([7950,8650,9450],[8650,9450,10650],[9750,10550,11750])],
  'Syawal Fullboard':TG([8098,8598,9398],[8698,9198,9898],[9598,9998,11198])};
 const NT={musim:c=>`Bersama tidak termasuk makan (tambah RM800). Mandhi, Kabsah dan Maqlubah ialah pakej New Season fullboard. Semua pilihan percuma ziarah dan bermalam di Taif.${c?` Caj musim puncak ${rm(c)} seorang belum termasuk dalam harga.`:''}`,'Syawal Fullboard':()=>'Percuma bermalam dan ziarah Taif.'};
-const MD={'Wahat Daefah':400,'Makkah Tower':80,'Snood Ajyad':80,'Dallah Ajyad':400};
+const MD={'Wahat Al Deafah':400,'Makkah Tower':80,'Snood Ajyad':80,'Dallah Ajyad':400};
 const now=new Date(),day=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
 const R=J.map((j,i)=>{const t=T[j.t]||T[j.k];return{...j,i,g:parseInt(j.h),n:t?(NT[j.t]||NT[j.k])(j.c):j.n,o:t||[{m:[j.x[0],j.x[2]],d:[j.x[1],MD[j.x[0]]],f:!j.nm,p:j.p.map(([l,p])=>[l.replace(/^Bilik (ber-)?(\S+).*/,(_,b,n)=>'Ber-'+n),p])}]}}).filter(r=>r.d>day);
 /* nama fail halaman butiran: umrah/<slug>.html, senarai dalam umrah-pakej.json */

@@ -230,7 +230,8 @@ if UMRAH and os.path.exists('umrah.html'):
             ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',14);d.text(((x0+x1)/2,(y0+y1)/2),'No. Siri Kelulusan MOTAC: IU00631',font=ft,fill='white',anchor='mm')
         b=io.BytesIO();m.save(b,'WEBP',quality=70,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
     U={k:I[k] for k in ('logo','p1','p2','p3','p4','a1','a2','a3')}
-    for k,f in dict(h1='makkah-tower-1',h2='azka-al-safa-4',h3='anwar-deafah-1',h4='nusk-al-eiman-1').items(): U[k]=enc(f'hotel/{f}.webp',620,350)
+    for k,f in dict(h1='makkah-tower-1',h2='azka-al-safa-4',h4='nusk-al-eiman-1').items(): U[k]=enc(f'hotel/{f}.webp',620,350)
+    U['h3']='data:image/webp;base64,'+base64.b64encode(open('assets/hotel-snood-ajyad.webp','rb').read()).decode()
     for k,a in dict(o1=('jejak-kasih-haji-semua-pakej-1449h.png',),o2=('pakej-umrah-makkah-tower-1449h-jejak-kasih.png',),o3=('umrah-new-season-1449h.png',),o4=('umrah-bersama-1449h.png',),
       o5=('pakej-umrah-sebulan-ramadhan-1448h.webp',(36,27,336,58),'#1d4a3c'),o6=('pakej-umrah-ramadhan-1448h.webp',(12,16,300,47),'#1d4a3c'),
       o7=('pakej-umrah-syawal-1448h-fullboard-15-mac.png',),o8=('pakej-umrah-syawal-1448h-tanpa-makan-15-mac.png',),o9=('umrah-direct-flight-normal-season-1448h.webp',(0,30,346,62),'#e08a2c')).items(): U[k]=poster('umrah/'+a[0],*a[1:])
@@ -240,7 +241,7 @@ if UMRAH and os.path.exists('umrah.html'):
     shutil.rmtree(OUT+'umrah/aset',ignore_errors=True);os.makedirs(OUT+'umrah/aset')
     F={k:fail(k,u,'umrah/') for k,u in {'logo':I['logo'],'logoTop':I['logoTop'],**{k:U[k] for k in U if re.match(r'[ho]\d$',k)}}.items()}
     UP=json.load(open('umrah-pakej.json',encoding='utf8'));KL=dict(jejak=('Jejak Kasih Haji','jejak-kasih-haji'),ramadhan=('Ramadhan','ramadhan'),syawal=('Syawal','syawal'),musim=('Musim 1449H','umrah-bersama'))
-    for k,f in dict(h5='hotel-dallah-ajyad',h6='hotel-wahat-al-deafah',h7='hotel-rua-al-deafah').items(): shutil.copyfile(f'assets/{f}.webp',OUT+f'umrah/aset/{f}.webp');F[k]=f'aset/{f}.webp'  # h5 dan h7 foto sebenar; h6 dipotong daripada poster KRS
+    for k,f in dict(h5='hotel-dallah-ajyad',h6='hotel-wahat-al-deafah',h7='hotel-rua-al-deafah').items(): shutil.copyfile(f'assets/{f}.webp',OUT+f'umrah/aset/{f}.webp');F[k]=f'aset/{f}.webp'
     for p in UP['pakej']:
         if p.get('f'):  # poster segi empat sama dalam assets/, menggantikan poster umum
             p['o']=p['f'];shutil.copyfile(f'assets/{p["f"]}.webp',OUT+f'umrah/aset/{p["f"]}.webp');F[p['f']]=f'aset/{p["f"]}.webp'

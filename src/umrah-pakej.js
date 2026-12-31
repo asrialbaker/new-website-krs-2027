@@ -7,7 +7,7 @@ let kind='semua',mon='',all=false;const prog=()=>{},jad=()=>{};
 const P=JSON.parse($('#pk').textContent),Q=new URLSearchParams(location.search),X=R.filter(r=>r.u===P.s),RT='../';
 const nm=r=>{const D=new Date(r.d+'T00:00');return`${D.getDate()} ${ml(r.d)}`},hr=r=>DY[new Date(r.d+'T00:00').getDay()];
 let c=X.find(r=>r.d===Q.get('t'))||X[0],n=c?Math.max(0,c.o.findIndex(o=>(o.n||'').toLowerCase()===Q.get('p'))):0;
-const HP={'Makkah Tower':'h1','Azka Al Safa':'h2','Anwar Al Deafah':'h3','Nusk Al Eiman':'h4','Dallah Ajyad':'h5','Wahat':'h6','Rua Al':'h7'};
+const HP={'Makkah Tower':'h1','Azka Al Safa':'h2','Snood Ajyad':'h3','Nusk Al Eiman':'h4','Dallah Ajyad':'h5','Wahat':'h6','Rua Al':'h7'};
 const show=()=>{
  if(!c){$('#fk').innerHTML='';$('#hg').innerHTML='<b class="font-head text-[20px] text-maroon">Semua tarikh pakej ini telah berlepas</b>';$('#hk').textContent='Hubungi kami untuk tarikh seterusnya.';$('#harga').hidden=true;$('#aT').textContent='Tanya tarikh baharu';$('#bH').textContent='Tanya tarikh baharu';$$('[data-ask],[data-tny]').forEach(a=>a.href=wa(`Salam KRS Travel, bila tarikh seterusnya untuk ${P.n}?`));return}
  const o=c.o[n],t=`${P.n}${o.n?', pakej '+o.n:''} (${P.h}), berlepas ${nm(c)}`;
