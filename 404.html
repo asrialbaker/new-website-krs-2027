@@ -442,6 +442,9 @@
   .-mb-1\.5 {
     margin-bottom: calc(var(--spacing) * -1.5);
   }
+  .-mb-8 {
+    margin-bottom: calc(var(--spacing) * -8);
+  }
   .mb-1 {
     margin-bottom: calc(var(--spacing) * 1);
   }
@@ -818,6 +821,9 @@
   }
   .w-\[230px\] {
     width: 230px;
+  }
+  .w-\[270px\] {
+    width: 270px;
   }
   .w-\[min\(94vw\,760px\)\] {
     width: min(94vw, 760px);
@@ -3484,6 +3490,11 @@
       grid-column: span 2 / span 2;
     }
   }
+  .sm\:-mx-6 {
+    @media (width >= 40rem) {
+      margin-inline: calc(var(--spacing) * -6);
+    }
+  }
   .sm\:mx-auto {
     @media (width >= 40rem) {
       margin-inline: auto;
@@ -3648,6 +3659,11 @@
   .sm\:max-w-\[380px\] {
     @media (width >= 40rem) {
       max-width: 380px;
+    }
+  }
+  .sm\:scroll-px-6 {
+    @media (width >= 40rem) {
+      scroll-padding-inline: calc(var(--spacing) * 6);
     }
   }
   .sm\:grid-cols-2 {
@@ -4062,6 +4078,11 @@
       grid-column: span 4 / span 4;
     }
   }
+  .lg\:mx-0 {
+    @media (width >= 64rem) {
+      margin-inline: calc(var(--spacing) * 0);
+    }
+  }
   .lg\:mr-0 {
     @media (width >= 64rem) {
       margin-right: calc(var(--spacing) * 0);
@@ -4115,6 +4136,26 @@
   .lg\:w-\[244px\] {
     @media (width >= 64rem) {
       width: 244px;
+    }
+  }
+  .lg\:w-auto {
+    @media (width >= 64rem) {
+      width: auto;
+    }
+  }
+  .lg\:max-w-\[362px\] {
+    @media (width >= 64rem) {
+      max-width: 362px;
+    }
+  }
+  .lg\:min-w-0 {
+    @media (width >= 64rem) {
+      min-width: calc(var(--spacing) * 0);
+    }
+  }
+  .lg\:flex-1 {
+    @media (width >= 64rem) {
+      flex: 1;
     }
   }
   .lg\:grid-cols-1 {
@@ -4332,6 +4373,11 @@
       gap: calc(var(--spacing) * 0.5);
     }
   }
+  .lg\:gap-4 {
+    @media (width >= 64rem) {
+      gap: calc(var(--spacing) * 4);
+    }
+  }
   .lg\:gap-4\.5 {
     @media (width >= 64rem) {
       gap: calc(var(--spacing) * 4.5);
@@ -4367,6 +4413,11 @@
       column-gap: calc(var(--spacing) * 5);
     }
   }
+  .lg\:overflow-visible {
+    @media (width >= 64rem) {
+      overflow: visible;
+    }
+  }
   .lg\:rounded-\[22px\] {
     @media (width >= 64rem) {
       border-radius: 22px;
@@ -4380,6 +4431,11 @@
   .lg\:p-\[60px\] {
     @media (width >= 64rem) {
       padding: 60px;
+    }
+  }
+  .lg\:px-0 {
+    @media (width >= 64rem) {
+      padding-inline: calc(var(--spacing) * 0);
     }
   }
   .lg\:px-\[54px\] {
