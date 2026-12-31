@@ -1,0 +1,316 @@
+{
+ "aturcara": {
+  "A": [
+   [
+    "KLIA → Jeddah → Taif",
+    "Berkumpul di KLIA dan berlepas dengan penerbangan terus ke Jeddah. Bertolak ke Taif, daftar masuk hotel dan bermalam di Taif."
+   ],
+   [
+    "Ziarah Taif → Makkah, umrah pertama",
+    "Ziarah sekitar kota Taif, kemudian berniat ihram di Qarnul Manazil. Daftar masuk hotel Makkah dan menunaikan umrah pertama bersama mutawwif."
+   ],
+   [
+    "Makkah, ibadah bebas",
+    "Solat berjemaah, tawaf sunat dan ibadah sunat di Masjidil Haram."
+   ],
+   [
+    "Ziarah Arafah dan Mina, umrah kedua",
+    "Ziarah ke Arafah, Jabal Rahmah, Muzdalifah dan Mina. Berihram di Ji'ranah untuk umrah kedua."
+   ],
+   [
+    "Gua Thur dan Hudaibiyah, umrah ketiga",
+    "Ziarah ke Gua Thur dan Hudaibiyah. Berihram di Hudaibiyah untuk umrah ketiga."
+   ],
+   [
+    "Makkah, ibadah bebas",
+    "Ibadah sunat di Masjidil Haram dan rehat."
+   ],
+   [
+    "Makkah, ibadah bebas",
+    "Ibadah sunat, kemudian taklimat keberangkatan ke Madinah."
+   ],
+   [
+    "Makkah → Madinah",
+    "Tawaf wada, daftar keluar hotel Makkah dan bertolak ke Madinah. Daftar masuk hotel Madinah."
+   ],
+   [
+    "Sirah Masjid Nabawi",
+    "Ziarah sirah Masjid Nabawi dan Makam Rasulullah SAW."
+   ],
+   [
+    "Ziarah sekitar Madinah",
+    "Masjid Quba, Bukit Uhud, ladang kurma, Masjid Qiblatain dan Masjid Tujuh."
+   ],
+   [
+    "Ziarah wada → Lapangan Terbang Madinah",
+    "Ibadah bebas dan ziarah wada. Daftar keluar hotel dan bergerak ke Lapangan Terbang Madinah."
+   ],
+   [
+    "Tiba di KLIA",
+    "Tiba di Malaysia dan bersurai."
+   ]
+  ],
+  "B": [
+   [
+    "KLIA → Jeddah → Madinah",
+    "Berkumpul di KLIA dan berlepas dengan penerbangan terus ke Jeddah. Bertolak ke Madinah menaiki bas dan daftar masuk hotel."
+   ],
+   [
+    "Sirah Masjid Nabawi",
+    "Ziarah sirah Masjid Nabawi dan Makam Rasulullah SAW."
+   ],
+   [
+    "Madinah, ibadah bebas",
+    "Solat berjemaah dan ibadah sunat di Masjid Nabawi."
+   ],
+   [
+    "Ziarah sekitar Madinah",
+    "Masjid Quba, Bukit Uhud, ladang kurma, Masjid Qiblatain dan Masjid Tujuh."
+   ],
+   [
+    "Madinah, ibadah bebas",
+    "Ibadah sunat, kemudian taklimat keberangkatan ke Makkah."
+   ],
+   [
+    "Madinah → Makkah, umrah pertama",
+    "Berniat ihram di Bir Ali dan bertolak ke Makkah. Daftar masuk hotel dan menunaikan umrah pertama bersama mutawwif."
+   ],
+   [
+    "Ziarah Arafah dan Mina, umrah kedua",
+    "Ziarah ke Arafah, Jabal Rahmah, Muzdalifah dan Mina. Berihram di Ji'ranah untuk umrah kedua."
+   ],
+   [
+    "Gua Thur dan Hudaibiyah, umrah ketiga",
+    "Ziarah ke Gua Thur dan Hudaibiyah. Berihram di Hudaibiyah untuk umrah ketiga."
+   ],
+   [
+    "Makkah, ibadah bebas",
+    "Ibadah sunat, tawaf sunat dan rehat."
+   ],
+   [
+    "Tawaf wada, Makkah → Taif",
+    "Tawaf wada, daftar keluar hotel Makkah dan bermalam di Taif."
+   ],
+   [
+    "Ziarah Taif → Lapangan Terbang Jeddah",
+    "Ziarah sekitar Taif, kemudian bergerak ke Lapangan Terbang Jeddah."
+   ],
+   [
+    "Tiba di KLIA",
+    "Tiba di Malaysia dan bersurai."
+   ]
+  ]
+ },
+ "pakej": [
+  {
+   "s": "sambut-ramadhan",
+   "n": "Sambut Ramadhan",
+   "k": "ramadhan",
+   "h": "12 hari 10 malam",
+   "l": "Berada di Tanah Suci dari akhir Syaaban hingga awal Ramadhan 1448H (26 Syaaban hingga 7 Ramadhan). Hotel di Makkah ±450 meter dari Masjidil Haram dan di Madinah ±80 meter dari Masjid Nabawi.",
+   "o": "o6",
+   "r": "KUL → JED, pulang MED → KUL",
+   "x": [
+    "Percuma 1 malam di Taif",
+    "Diskaun RM800 sudah ditolak daripada harga"
+   ],
+   "i": "A",
+   "c": 0,
+   "no": []
+  },
+  {
+   "s": "sebulan-ramadhan",
+   "n": "Sebulan Ramadhan",
+   "k": "ramadhan",
+   "h": "31 hari 30 malam",
+   "l": "Sebulan penuh di Tanah Suci pada Ramadhan 1448H. Hotel di Makkah ±450 meter dari Masjidil Haram dan di Madinah ±80 meter dari Masjid Nabawi.",
+   "o": "o5",
+   "r": "",
+   "x": [],
+   "i": "",
+   "c": 0,
+   "no": []
+  },
+  {
+   "s": "tengah-ramadhan",
+   "n": "Tengah Ramadhan",
+   "k": "ramadhan",
+   "h": "12 hari 10 malam",
+   "l": "Berpuasa di Tanah Suci pada 6 hingga 16 Ramadhan 1448H. Hotel di Makkah ±450 meter dari Masjidil Haram dan di Madinah ±80 meter dari Masjid Nabawi.",
+   "o": "o6",
+   "r": "KUL → JED, pulang MED → KUL",
+   "x": [],
+   "i": "",
+   "c": 0,
+   "no": []
+  },
+  {
+   "s": "menuju-akhir-ramadhan",
+   "n": "Menuju Akhir Ramadhan",
+   "k": "ramadhan",
+   "h": "12 hari 10 malam",
+   "l": "Berpuasa di Tanah Suci pada 14 hingga 24 Ramadhan 1448H. Hotel di Makkah ±450 meter dari Masjidil Haram dan di Madinah ±80 meter dari Masjid Nabawi.",
+   "o": "o6",
+   "r": "KUL → JED, pulang MED → KUL",
+   "x": [],
+   "i": "",
+   "c": 0,
+   "no": []
+  },
+  {
+   "s": "akhir-ramadhan",
+   "n": "Akhir Ramadhan",
+   "k": "ramadhan",
+   "h": "12 hari 10 malam",
+   "l": "Sepuluh malam terakhir di Tanah Suci, dari 21 Ramadhan hingga 1 Syawal 1448H. Hotel di Makkah ±450 meter dari Masjidil Haram dan di Madinah ±80 meter dari Masjid Nabawi.",
+   "o": "o6",
+   "r": "KUL → JED, pulang MED → KUL",
+   "x": [],
+   "i": "",
+   "c": 0,
+   "no": []
+  },
+  {
+   "s": "syawal-tanpa-makan",
+   "n": "Syawal Tanpa Makan",
+   "k": "syawal",
+   "h": "12 hari 10 malam",
+   "l": "Umrah selepas Aidilfitri dengan harga yang lebih rendah. Anda mengurus makan sendiri, atau tambah pakej makan.",
+   "o": "o8",
+   "r": "",
+   "x": [
+    "Percuma 1 malam di Taif",
+    "Ziarah Taif",
+    "Hidangan nasi Arab",
+    "Set bagasi lengkap"
+   ],
+   "i": "",
+   "c": 0,
+   "no": [
+    "Makan (tambah RM700)"
+   ]
+  },
+  {
+   "s": "syawal-fullboard",
+   "n": "Syawal Fullboard",
+   "k": "syawal",
+   "h": "12 hari 10 malam",
+   "l": "Umrah selepas Aidilfitri dengan makan disediakan. Pilih Mandhi, Kabsah atau Maqlubah mengikut jarak hotel ke Masjidil Haram.",
+   "o": "o7",
+   "r": "",
+   "x": [
+    "Percuma 1 malam di Taif",
+    "Ziarah Taif",
+    "Hidangan nasi Arab"
+   ],
+   "i": "",
+   "c": 1,
+   "no": []
+  },
+  {
+   "s": "jejak-kasih-haji-9-hari",
+   "n": "Jejak Kasih Haji",
+   "k": "jejak",
+   "h": "9 hari 7 malam",
+   "l": "Untuk keluarga yang mahu menyusul ibu bapa atau saudara yang sedang menunaikan haji. Ini pilihan paling singkat dan paling rendah harganya.",
+   "o": "o1",
+   "r": "KUL → JED, pulang JED → KUL",
+   "x": [
+    "Percuma set kelengkapan: beg galas, beg silang, uncang kasut, buku panduan, tag bagasi dan tag nama"
+   ],
+   "i": "",
+   "c": 0,
+   "no": [
+    "Makan (tambah RM400)",
+    "Set bagasi lengkap (tambah RM150)"
+   ]
+  },
+  {
+   "s": "jejak-kasih-haji-12-hari",
+   "n": "Jejak Kasih Haji",
+   "k": "jejak",
+   "h": "12 hari 10 malam",
+   "l": "Untuk keluarga yang mahu menyusul ibu bapa atau saudara yang sedang menunaikan haji. Makan disediakan dan ziarah Taif percuma.",
+   "o": "o1",
+   "r": "KUL → JED, pulang JED → KUL",
+   "x": [
+    "Percuma ziarah Taif",
+    "Percuma set kelengkapan: beg galas, beg silang, uncang kasut, buku panduan, tag bagasi dan tag nama"
+   ],
+   "i": "",
+   "c": 0,
+   "no": [
+    "Set bagasi lengkap (tambah RM150)"
+   ]
+  },
+  {
+   "s": "jejak-kasih-haji-19-hari",
+   "n": "Jejak Kasih Haji",
+   "k": "jejak",
+   "h": "19 hari 17 malam",
+   "l": "Untuk keluarga yang mahu menyusul ibu bapa atau saudara yang sedang menunaikan haji. Tempoh lebih panjang, makan disediakan dan ziarah Taif percuma.",
+   "o": "o1",
+   "r": "KUL → JED, pulang MED → KUL",
+   "x": [
+    "Percuma ziarah Taif",
+    "Percuma set kelengkapan: beg galas, beg silang, uncang kasut, buku panduan, tag bagasi dan tag nama"
+   ],
+   "i": "",
+   "c": 0,
+   "no": [
+    "Set bagasi lengkap (tambah RM150)"
+   ]
+  },
+  {
+   "s": "jejak-kasih-haji-makkah-towers-12-hari",
+   "n": "Jejak Kasih Haji Makkah Towers",
+   "k": "jejak",
+   "h": "12 hari 10 malam",
+   "l": "Untuk keluarga yang mahu menyusul ibu bapa atau saudara yang sedang menunaikan haji. Menginap ±50 meter dari Masjidil Haram.",
+   "o": "o2",
+   "r": "KUL → JED, pulang JED → KUL",
+   "x": [
+    "Percuma bermalam di Taif",
+    "Percuma set bagasi lengkap",
+    "Telekung atau kain ihram"
+   ],
+   "i": "B",
+   "c": 0,
+   "no": []
+  },
+  {
+   "s": "jejak-kasih-haji-makkah-towers-19-hari",
+   "n": "Jejak Kasih Haji Makkah Towers",
+   "k": "jejak",
+   "h": "19 hari 17 malam",
+   "l": "Untuk keluarga yang mahu menyusul ibu bapa atau saudara yang sedang menunaikan haji. Menginap ±50 meter dari Masjidil Haram untuk tempoh yang lebih panjang.",
+   "o": "o2",
+   "r": "KUL → JED, pulang MED → KUL",
+   "x": [
+    "Percuma bermalam di Taif",
+    "Percuma set bagasi lengkap",
+    "Telekung atau kain ihram"
+   ],
+   "i": "",
+   "c": 0,
+   "no": []
+  },
+  {
+   "s": "musim-1449h",
+   "n": "Umrah Musim 1449H",
+   "k": "musim",
+   "h": "12 hari 10 malam",
+   "l": "Berlepas dari Julai 2027 hingga Februari 2028. Pilih Umrah Bersama tanpa makan, atau New Season fullboard: Mandhi, Kabsah dan Maqlubah.",
+   "o": "o4",
+   "r": "KUL → JED, pulang MED → KUL",
+   "x": [
+    "Percuma ziarah Taif",
+    "Percuma bermalam di Taif",
+    "Hidangan nasi Arab"
+   ],
+   "i": "A",
+   "c": 1,
+   "no": []
+  }
+ ]
+}

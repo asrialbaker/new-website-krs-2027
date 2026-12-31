@@ -445,6 +445,9 @@
   .mb-1 {
     margin-bottom: calc(var(--spacing) * 1);
   }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
   .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
   }
@@ -456,6 +459,9 @@
   }
   .mb-6 {
     margin-bottom: calc(var(--spacing) * 6);
+  }
+  .ml-1 {
+    margin-left: calc(var(--spacing) * 1);
   }
   .ml-1\.5 {
     margin-left: calc(var(--spacing) * 1.5);
@@ -786,6 +792,9 @@
   .w-\[43\%\] {
     width: 43%;
   }
+  .w-\[62px\] {
+    width: 62px;
+  }
   .w-\[72\%\] {
     width: 72%;
   }
@@ -857,6 +866,9 @@
   }
   .max-w-\[330px\] {
     max-width: 330px;
+  }
+  .max-w-\[400px\] {
+    max-width: 400px;
   }
   .max-w-\[420px\] {
     max-width: 420px;
@@ -1107,6 +1119,9 @@
   .gap-x-6 {
     column-gap: calc(var(--spacing) * 6);
   }
+  .gap-x-7 {
+    column-gap: calc(var(--spacing) * 7);
+  }
   .gap-x-8 {
     column-gap: calc(var(--spacing) * 8);
   }
@@ -1146,6 +1161,11 @@
   .self-end {
     align-self: flex-end;
   }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .overflow-hidden {
     overflow: hidden;
   }
@@ -1157,6 +1177,9 @@
   }
   .\!rounded-\[11px\] {
     border-radius: 11px !important;
+  }
+  .\!rounded-\[16px\] {
+    border-radius: 16px !important;
   }
   .\!rounded-\[18px\] {
     border-radius: 18px !important;
@@ -1515,6 +1538,9 @@
   .bg-\[\#e1f0e5\] {
     background-color: #e1f0e5;
   }
+  .bg-\[\#e9f3ec\] {
+    background-color: #e9f3ec;
+  }
   .bg-\[\#efdcdc\] {
     background-color: #efdcdc;
   }
@@ -1526,6 +1552,9 @@
   }
   .bg-\[\#f3ca58\] {
     background-color: #f3ca58;
+  }
+  .bg-\[\#f3e6cb\] {
+    background-color: #f3e6cb;
   }
   .bg-\[\#f5ecea\] {
     background-color: #f5ecea;
@@ -1944,6 +1973,9 @@
   .pb-18 {
     padding-bottom: calc(var(--spacing) * 18);
   }
+  .pb-27 {
+    padding-bottom: calc(var(--spacing) * 27);
+  }
   .pb-28 {
     padding-bottom: calc(var(--spacing) * 28);
   }
@@ -1992,6 +2024,9 @@
   }
   .\!text-\[26px\] {
     font-size: 26px !important;
+  }
+  .\!text-\[28px\] {
+    font-size: 28px !important;
   }
   .\!text-\[30px\] {
     font-size: 30px !important;
@@ -2343,6 +2378,9 @@
   .text-\[\#0b2b17\] {
     color: #0b2b17;
   }
+  .text-\[\#1d6436\] {
+    color: #1d6436;
+  }
   .text-\[\#7a5a41\] {
     color: #7a5a41;
   }
@@ -2456,6 +2494,10 @@
   }
   .shadow-2xl {
     --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-\[0_-12px_30px_-20px_rgba\(74\,3\,7\,\.6\)\] {
+    --tw-shadow: 0 -12px 30px -20px var(--tw-shadow-color, rgba(74,3,7,.6));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .shadow-\[0_1px_0_rgba\(201\,162\,75\,\.35\)\,0_14px_30px_-26px_rgba\(74\,3\,7\,\.5\)\] {
@@ -2579,6 +2621,11 @@
   }
   .\[scrollbar-width\:thin\] {
     scrollbar-width: thin;
+  }
+  .group-open\:rotate-180 {
+    &:is(:where(.group):is([open], :popover-open, :open) *) {
+      rotate: 180deg;
+    }
   }
   .group-hover\:scale-105 {
     &:is(:where(.group):hover *) {
@@ -3189,6 +3236,11 @@
       margin-inline: calc(var(--spacing) * -4);
     }
   }
+  .max-lg\:mx-auto {
+    @media (width < 64rem) {
+      margin-inline: auto;
+    }
+  }
   .max-lg\:flex {
     @media (width < 64rem) {
       display: flex;
@@ -3197,6 +3249,16 @@
   .max-lg\:hidden {
     @media (width < 64rem) {
       display: none;
+    }
+  }
+  .max-lg\:aspect-\[4\/3\] {
+    @media (width < 64rem) {
+      aspect-ratio: 4/3;
+    }
+  }
+  .max-lg\:h-full {
+    @media (width < 64rem) {
+      height: 100%;
     }
   }
   .max-lg\:snap-x {
@@ -3571,6 +3633,11 @@
       width: 100%;
     }
   }
+  .sm\:max-w-\[360px\] {
+    @media (width >= 40rem) {
+      max-width: 360px;
+    }
+  }
   .sm\:max-w-\[380px\] {
     @media (width >= 40rem) {
       max-width: 380px;
@@ -3852,6 +3919,11 @@
       font-size: 25.6px;
     }
   }
+  .sm\:text-\[25px\] {
+    @media (width >= 40rem) {
+      font-size: 25px;
+    }
+  }
   .sm\:text-\[26px\] {
     @media (width >= 40rem) {
       font-size: 26px;
@@ -3998,6 +4070,11 @@
       display: grid;
     }
   }
+  .lg\:hidden {
+    @media (width >= 64rem) {
+      display: none;
+    }
+  }
   .lg\:aspect-\[2\.12\/1\] {
     @media (width >= 64rem) {
       aspect-ratio: 2.12/1;
@@ -4131,6 +4208,11 @@
   .lg\:grid-cols-\[1fr_180px_200px\] {
     @media (width >= 64rem) {
       grid-template-columns: 1fr 180px 200px;
+    }
+  }
+  .lg\:grid-cols-\[1fr_330px\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 1fr 330px;
     }
   }
   .lg\:grid-cols-\[1fr_340px\] {
@@ -4775,6 +4857,17 @@
       font-size: 26px;
     }
   }
+  .\[\&_b\]\:text-\[28px\] {
+    & b {
+      font-size: 28px;
+    }
+  }
+  .\[\&_b\]\:leading-none {
+    & b {
+      --tw-leading: 1;
+      line-height: 1;
+    }
+  }
   .\[\&_b\]\:leading-snug {
     & b {
       --tw-leading: var(--leading-snug);
@@ -4814,6 +4907,11 @@
   .\[\&_b\]\:text-\[\#eadcc0\] {
     & b {
       color: #eadcc0;
+    }
+  }
+  .\[\&_b\]\:text-gold {
+    & b {
+      color: var(--color-gold);
     }
   }
   .\[\&_b\]\:text-ink {
@@ -5900,6 +5998,60 @@
   .\[\&\:\:-webkit-details-marker\]\:hidden {
     &::-webkit-details-marker {
       display: none;
+    }
+  }
+  .\[\&\>a\]\:inline-flex {
+    &>a {
+      display: inline-flex;
+    }
+  }
+  .\[\&\>a\]\:min-h-11 {
+    &>a {
+      min-height: calc(var(--spacing) * 11);
+    }
+  }
+  .\[\&\>a\]\:flex-none {
+    &>a {
+      flex: none;
+    }
+  }
+  .\[\&\>a\]\:items-center {
+    &>a {
+      align-items: center;
+    }
+  }
+  .\[\&\>a\]\:rounded-full {
+    &>a {
+      border-radius: calc(infinity * 1px);
+    }
+  }
+  .\[\&\>a\]\:px-4 {
+    &>a {
+      padding-inline: calc(var(--spacing) * 4);
+    }
+  }
+  .\[\&\>a\]\:text-\[14\.5px\] {
+    &>a {
+      font-size: 14.5px;
+    }
+  }
+  .\[\&\>a\]\:font-medium {
+    &>a {
+      --tw-font-weight: var(--font-weight-medium);
+      font-weight: var(--font-weight-medium);
+    }
+  }
+  .\[\&\>a\:hover\]\:bg-maroon\/6 {
+    &>a:hover {
+      background-color: color-mix(in srgb, #81040c 6%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        background-color: color-mix(in oklab, var(--color-maroon) 6%, transparent);
+      }
+    }
+  }
+  .\[\&\>a\:hover\]\:text-maroon {
+    &>a:hover {
+      color: var(--color-maroon);
     }
   }
   .\[\&\>button\]\:min-h-12 {

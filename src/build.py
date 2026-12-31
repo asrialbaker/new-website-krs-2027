@@ -83,6 +83,7 @@ def page(name,src,script,title,search,imgs,nav,light=False,data=None):
         hd,n=re.subn(r'data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej\."',ej,hd);assert n==1,n
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed',ej+' class="fixed').replace('Tanya pakej umrah','WhatsApp ejen').replace('Tanya pakej di WhatsApp','WhatsApp ejen')
         head=head.replace('</title>','</title>\n<meta name="description" content="@@N@@, ejen sah KRS Travel di @@S@@. Pakej umrah, haji, tiket penerbangan dan pelancongan. WhatsApp @@T@@.">\n<meta property="og:title" content="@@N@@, ejen KRS Travel @@S@@">\n<meta property="og:description" content="Pakej umrah, haji, tiket penerbangan dan pelancongan. WhatsApp @@T@@.">',1)
+    if name.startswith('umrah/'): ft=re.sub(r'<a data-wa="[^"]*" class="fixed.*?</a>\n?','',ft,flags=re.S)  # bar bawah menggantikan butang WhatsApp
     if name=='pelancongan.html' or name.startswith('destinasi/'):
         hd=hd.replace('<a class="navl" href="pelancongan.html">','<a class="navl" href="pelancongan.html" aria-current="page">')
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej pelancongan." data-no="60177775401" class="fixed').replace('Tanya pakej umrah','Tanya pakej pelancongan').replace('Tanya pakej di WhatsApp','Tanya pakej pelancongan di WhatsApp')
@@ -234,3 +235,22 @@ if UMRAH and os.path.exists('umrah.html'):
       o5=('pakej-umrah-sebulan-ramadhan-1448h.webp',(36,27,336,58),'#1d4a3c'),o6=('pakej-umrah-ramadhan-1448h.webp',(12,16,300,47),'#1d4a3c'),
       o7=('pakej-umrah-syawal-1448h-fullboard-15-mac.png',),o8=('pakej-umrah-syawal-1448h-tanpa-makan-15-mac.png',),o9=('umrah-direct-flight-normal-season-1448h.webp',(0,30,346,62),'#e08a2c')).items(): U[k]=poster('umrah/'+a[0],*a[1:])
     page('umrah.html','umrah.html','umrah.js','Pakej umrah KRS Travel','KRS Travel umrah packages page in Bahasa Melayu. Compare nine umrah packages by season with room price tables, hotel distances and official posters, filter departure dates, check what is included and send a WhatsApp enquiry. Cream, maroon and gold, matching the KRS Travel homepage.',U,'Umrah',True)
+
+    # Halaman butiran: umrah/<pakej>.html, teks dalam umrah-pakej.json, reka bentuk dalam umrah-pakej.html dan umrah-pakej.js
+    shutil.rmtree(OUT+'umrah/aset',ignore_errors=True);os.makedirs(OUT+'umrah/aset')
+    F={k:fail(k,u,'umrah/') for k,u in {'logo':I['logo'],'logoTop':I['logoTop'],**{k:U[k] for k in U if re.match(r'[ho]\d$',k)}}.items()}
+    UP=json.load(open('umrah-pakej.json',encoding='utf8'));KL=dict(jejak=('Jejak Kasih Haji','jejak-kasih-haji'),ramadhan=('Ramadhan','ramadhan'),syawal=('Syawal','syawal'),musim=('Musim 1449H','umrah-bersama'))
+    for p in UP['pakej']:
+        if p['i']:
+            L=UP['aturcara'][p['i']];at='Contoh aturcara'
+            ac='<div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 mt-1"><p class="text-[14.5px] text-soft max-w-[52ch]">Berdasarkan rombongan KRS yang lalu. Urutan sebenar mengikut jadual penerbangan dan diberikan semasa kursus umrah.</p><button id="buka" type="button" class="min-h-11 text-[14px] font-semibold text-maroon underline underline-offset-4 whitespace-nowrap">Buka semua hari</button></div><div id="hari" class="grid gap-2.5 mt-4">'+''.join(f'<details {"open" if i<2 else ""} class="group rounded-[16px] border border-gold/30 bg-white"><summary class="flex items-center gap-4 min-h-14 px-3.5 py-2.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden"><span class="rounded-[10px] bg-maroon text-white font-head font-bold text-[13px] px-2.5 py-2 flex-none">Hari {i+1}</span><span class="font-head font-bold text-[15.5px] leading-snug">{h}</span>__ic:chevron-down:size-5 flex-none ml-auto text-maroon transition group-open:rotate-180__</summary><p class="px-4 pb-4 text-[14.8px] leading-[1.65] text-soft">{d}</p></details>' for i,(h,d) in enumerate(L))+'</div>'
+        else:
+            at='Ziarah dan aturcara'
+            zi=[('Makkah','Arafah, Jabal Rahmah, Muzdalifah, Mina, Gua Thur, Ji\'ranah dan Hudaibiyah.'),('Madinah','Masjid Nabawi, Makam Rasulullah SAW, Masjid Quba, Bukit Uhud, ladang kurma, Masjid Qiblatain dan Masjid Tujuh.')]+([('Taif','Ziarah sekitar kota Taif.')] if any('Taif' in x for x in p['x']) else [])
+            ac='<p class="text-[14.5px] text-soft mt-1">Tempat yang biasa diziarahi oleh rombongan KRS. Aturcara harian pakej ini diberikan semasa kursus umrah.</p><dl class="grid gap-4 mt-5">'+''.join(f'<div class="flex gap-3.5"><span class="ibox flex-none">__ic:map-pin__</span><div><dt class="font-head font-bold text-[16px]">{a}</dt><dd class="text-[14.8px] leading-[1.6] text-soft">{d}</dd></div></div>' for a,d in zi)+f'</dl><a class="btn btn-sm btn-wa mt-6" data-wa="Salam KRS Travel, boleh saya dapatkan aturcara penuh {p["n"]} ({p["h"]})?">__ic:wa__Minta aturcara penuh</a>'
+        kl,hk=KL[p['k']];h=open('umrah-pakej.html',encoding='utf8').read()
+        V=dict(n=p['n'],h=p['h'],l=p['l'],o=p['o'],kl=kl,hk=hk,at=at,aturcara=ac,lt='Tarikh berlepas yang lain.' if p['k']=='musim' else f'Pilihan {kl} yang lain.',json=json.dumps({k:p[k] for k in ('s','n','k','h','r','x','c','no')},ensure_ascii=False).replace('<','\\u003c'))
+        for k,v in V.items(): h=h.replace(f'@@{k}@@',v)
+        assert '@@' not in h
+        page(f'umrah/{p["s"]}.html',h,'umrah-pakej.js',f'{p["n"]}, {p["h"]} | KRS Travel',f'{p["n"]} umrah package page for KRS Travel in Bahasa Melayu: departure date, room prices, hotels and distances, what is included, itinerary, registration steps and other dates.',{k:F[k] for k in ('logo','logoTop','h1','h2','h3','h4',p['o'],*(('o3',) if p['k']=='musim' else ()))},'Umrah',True)
+

@@ -3,18 +3,7 @@ let kind='semua',mon='',all=false,q='',dur='',sort='d';const open=new Set(),pick
 {{line:const SOC=}}
 {{line:$('#fSoc')}}
 {{line:$('#copy')}}
-/* pilihan: n nama, m [Makkah, meter], d [Madinah, meter], f fullboard, p [bilik, harga] */
-const NK=['Nusk Al Eiman atau Concorde Dar Al Khair',80],TI=(a,b,c)=>[['Ber-4',a],['Ber-3',b],['Ber-2',c]];
-const MK={ma:['Snood Ajyad atau Anwar Al Deafah',350],ka:['Azka Al Safa atau Al Olayan Ajyad',150],mq:['Makkah Tower',50]};
-const TG=(a,b,c)=>[['Mandhi',MK.ma,a],['Kabsah',MK.ka,b],['Maqlubah',MK.mq,c]].map(([n,m,p])=>({n,m,d:NK,f:1,p:TI(...p)}));
-const T={
- musim:[{n:'Bersama',m:['Dallah Ajyad atau Wahat Al Deafah',650],d:['Rua Al Deafah',350],f:0,p:[['Ber-4/5',6850],['Ber-3',7350],['Ber-2',8350]]},...TG([7950,8650,9450],[8650,9450,10650],[9750,10550,11750])],
- 'Syawal Fullboard':TG([8098,8598,9398],[8698,9198,9898],[9598,9998,11198])};
-const NT={musim:c=>`Bersama tidak termasuk makan (tambah RM800). Mandhi, Kabsah dan Maqlubah ialah pakej New Season fullboard. Semua pilihan percuma ziarah dan bermalam di Taif.${c?` Caj musim puncak ${rm(c)} seorang belum termasuk dalam harga.`:''}`,'Syawal Fullboard':()=>'Percuma bermalam dan ziarah Taif.'};
-const MD={'Wahat Daefah':400,'Makkah Tower':80,'Snood Ajyad':80,'Dallah Ajyad':400};
-const now=new Date(),day=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
-const R=J.map((j,i)=>{const t=T[j.t]||T[j.k];return{...j,i,g:parseInt(j.h),n:t?(NT[j.t]||NT[j.k])(j.c):j.n,o:t||[{m:[j.x[0],j.x[2]],d:[j.x[1],MD[j.x[0]]],f:!j.nm,p:j.p.map(([l,p])=>[l.replace(/^Bilik (ber-)?(\S+).*/,(_,b,n)=>'Ber-'+n),p])}]}}).filter(r=>r.d>day);
-const low=r=>Math.min(...r.o.flatMap(o=>o.p.map(p=>p[1]))),of=k=>R.filter(r=>k==='semua'||r.k===k);
+{{file:umrah-data.js}}
 R.forEach(r=>r.s=[r.t,r.h,r.a||AMAL,ml(r.d),...r.o.flatMap(o=>[o.n||'',o.m[0],o.d[0],o.f?'fullboard':'tanpa makan'])].join(' ').toLowerCase());
 
 /* ---------- Ringkasan ---------- */
@@ -28,10 +17,8 @@ $('#uProg').innerHTML=PG.map(([k,i,n])=>`<li><a href="#jadual" data-kind="${k}" 
 $('#uDur').innerHTML='<option value="">Semua tempoh</option>'+DR.map(g=>`<option value="${g}">${g} hari</option>`).join('');
 const KD=KINDS.filter(([k])=>of(k).length);
 $('#jKinds').innerHTML=KD.map(([k,l])=>`<button class="jtab" data-k="${k}">${l}<small>${of(k).length}</small></button>`).join('');
-const tick=(r,o)=>`<span class="tag ${o.f?'tag-ok':''}">${o.f?'Fullboard':'Tanpa makan'}</span>${r.c?`<span class="tag tag-hot">Caj puncak +${rm(r.c)}</span>`:''}`;
-const htl=o=>[['Makkah',o.m,'Masjidil Haram'],['Madinah',o.d,'Masjid Nabawi']].map(([k,[n,m],x])=>`<dt>${k}</dt><dd>${n}<span class="block text-[13px] font-normal text-soft">±${m} m ke ${x}</span></dd>`).join('');
-const cost=o=>`<span class="text-[12.5px] text-soft">dari</span> <b class="font-head font-extrabold text-[22px] text-maroon tracking-[-.02em]">${rm(o.p[0][1])}</b><span class="block text-[12.5px] text-soft">seorang, bilik ${o.p[0][0].toLowerCase()}</span>`;
 const ask=(r,o)=>{const D=new Date(r.d+'T00:00');return wa(`Salam KRS Travel, saya berminat dengan ${r.t}${o.n?', pakej '+o.n:''} (${r.h}), berlepas ${D.getDate()} ${ml(r.d)}.`)};
+const det=(r,n)=>`umrah/${r.u}.html?t=${r.d}${r.o[n].n?'&p='+r.o[n].n.toLowerCase():''}`;
 const tbl=r=>r.o.length>1?`<div class="overflow-x-auto"><table class="w-full text-left text-[13.5px] sm:text-[14px] [&_th]:font-medium [&_th]:text-soft [&_th]:text-[13px] [&_td]:py-2.5 [&_td]:pr-1.5 sm:[&_td]:pr-3 [&_td:last-child]:!pr-0 [&_th]:pb-1.5 [&_th]:pr-1.5 sm:[&_th]:pr-3 [&_tbody_tr]:border-t [&_tbody_tr]:border-gold/30"><caption class="sr-only">Perbandingan harga bilik</caption><thead><tr><th scope="col">Pakej</th>${['Ber-4','Ber-3','Ber-2'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${r.o.map(o=>`<tr><th scope="row" class="!text-ink !text-[14px] !font-semibold !pt-2.5 align-top">${o.n}<span class="block text-[12.5px] font-normal text-soft">±${o.m[1]} m</span></th>${o.p.map(([,p])=>`<td class="font-head font-bold text-maroon whitespace-nowrap align-top">${rm(p)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<ul class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">${r.o[0].p.map(([l,p])=>`<li class="bg-white rounded-xl px-3.5 py-2.5"><span class="block text-[13px] text-soft">Bilik ${l.toLowerCase()}</span><b class="font-head text-[17px] text-maroon">${rm(p)}</b></li>`).join('')}</ul>`;
 const btn=(r,o)=>o?'Tutup harga':r.o.length>1?'Bandingkan pilihan':'Lihat harga bilik';
 const jad=()=>{const has=(r,m=mon)=>(kind==='semua'||r.k===kind)&&(!m||r.d.startsWith(m))&&(!dur||r.g===+dur)&&q.split(/\s+/).every(w=>r.s.includes(w));
@@ -42,10 +29,10 @@ const jad=()=>{const has=(r,m=mon)=>(kind==='semua'||r.k===kind)&&(!m||r.d.start
  $('#jList').innerHTML=V.map(r=>{const D=new Date(r.d+'T00:00'),o=r.o[pick[r.i]??Math.max(0,q?r.o.findIndex(y=>[y.n,y.m[0],y.d[0],y.f?'fullboard':'tanpa makan'].join(' ').toLowerCase().includes(q)):0)],x=open.has(r.i);
   return `<li data-r="${r.i}" class="border-b border-gold/20 last:border-0 px-4 sm:px-5 py-5 transition hover:bg-white/85"><div class="grid grid-cols-[64px_1fr] lg:grid-cols-[64px_250px_1fr_150px_180px] gap-x-5 gap-y-4 items-center">
   <div class="rounded-xl overflow-hidden border border-gold/30 bg-white text-center shadow-md max-lg:self-start"><span class="block bg-maroon text-white text-[11px] font-semibold py-1.5 leading-none">${MS[D.getMonth()]} ${D.getFullYear()}</span><b class="block font-head font-extrabold text-[23px] leading-none pt-2">${String(D.getDate()).padStart(2,'0')}</b><span class="block text-[11.5px] text-soft pb-1.5">${DY[D.getDay()]}</span></div>
-  <div><h3 class="text-[17px] leading-snug tracking-[-.01em]">${r.t}</h3><p class="text-[13.5px] text-soft">${r.h}, pulang ${r.e}</p><p class="text-[13.5px] text-soft leading-snug">${r.a||AMAL}</p><p data-tag class="flex flex-wrap gap-1.5 mt-1.5">${tick(r,o)}</p></div>
+  <div><h3 class="text-[17px] leading-snug tracking-[-.01em]"><a data-dt class="hover:text-maroon hover:underline underline-offset-4" href="${det(r,pick[r.i]??r.o.indexOf(o))}">${r.t}</a></h3><p class="text-[13.5px] text-soft">${r.h}, pulang ${r.e}</p><p class="text-[13.5px] text-soft leading-snug">${r.a||AMAL}</p><p data-tag class="flex flex-wrap gap-1.5 mt-1.5">${tick(r,o)}</p></div>
   <div class="max-lg:col-span-2 min-w-0">${r.o.length>1?`<div role="group" aria-label="Pilihan pakej" class="flex flex-wrap gap-1.5 mb-3">${r.o.map((y,n)=>`<button data-o="${n}" aria-pressed="${y===o}" class="min-h-10 px-3 rounded-[10px] border border-gold/45 bg-white text-[13.5px] font-medium transition hover:border-maroon aria-pressed:bg-maroon aria-pressed:border-maroon aria-pressed:text-white">${y.n}</button>`).join('')}</div>`:''}<dl data-h class="text-[14px] leading-snug grid grid-cols-[72px_1fr] gap-y-2 [&>dt]:text-[13px] [&>dt]:text-bronze [&>dt]:font-semibold [&>dd]:font-medium">${htl(o)}</dl></div>
   <p data-p class="max-lg:col-span-2 lg:text-right leading-tight" aria-live="polite">${cost(o)}</p>
-  <div class="max-lg:col-span-2"><a data-a class="btn btn-sm btn-p w-full" href="${ask(r,o)}" target="_blank" rel="noopener">Saya berminat</a><button class="mx-auto flex items-center min-h-11 text-[13.8px] font-medium text-maroon underline underline-offset-4" data-row aria-expanded="${x}" aria-controls="r${r.i}">${btn(r,x)}</button></div></div>
+  <div class="max-lg:col-span-2"><a data-a class="btn btn-sm btn-p w-full" href="${ask(r,o)}" target="_blank" rel="noopener">Saya berminat</a><a data-dt class="btn btn-sm btn-g w-full mt-2" href="${det(r,pick[r.i]??r.o.indexOf(o))}">Detail pakej</a><button class="mx-auto flex items-center min-h-11 text-[13.8px] font-medium text-maroon underline underline-offset-4" data-row aria-expanded="${x}" aria-controls="r${r.i}">${btn(r,x)}</button></div></div>
   <div id="r${r.i}" ${x?'':'hidden'} class="mt-2 rounded-2xl bg-sand/60 border border-gold/25 p-3 sm:p-4">${tbl(r)}${r.n?`<p class="text-[13.5px] text-soft mt-3">${r.n}</p>`:''}</div></li>`}).join('')||`<li class="px-5 py-14 text-center"><h3 class="text-[19px]">Tiada tarikh yang sepadan</h3><p class="text-[14.5px] text-soft mt-1.5">Cuba kurangkan tapisan, atau tanya kami di WhatsApp.</p><button data-reset class="btn btn-sm btn-g mt-5">Kosongkan tapisan</button></li>`;
  $('#jShown').textContent=L.length?`Memaparkan ${V.length} daripada ${L.length} pilihan`:'';const m=$('#jMore');m.hidden=L.length<=8;m.textContent=all?'Paparkan sedikit':`Tunjukkan semua ${L.length} pilihan`};
 $('#jKinds').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;mon='';all=false;jad()}};
@@ -57,7 +44,7 @@ $('#jList').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if('reset' in b.dataset){kind='semua';mon=q=dur='';$('#uQ').value=$('#uDur').value='';all=false;jad();$('#uQ').focus();return}
  const l=b.closest('li[data-r]'),i=+l.dataset.r,r=R.find(r=>r.i===i);
  if('row' in b.dataset){const o=!open.has(i);o?open.add(i):open.delete(i);b.setAttribute('aria-expanded',o);b.textContent=btn(r,o);$('#r'+i).hidden=!o;return}
- pick[i]=+b.dataset.o;const o=r.o[pick[i]];$$('[data-o]',l).forEach(x=>x.setAttribute('aria-pressed',x===b));$('[data-tag]',l).innerHTML=tick(r,o);$('[data-h]',l).innerHTML=htl(o);$('[data-p]',l).innerHTML=cost(o);$('[data-a]',l).href=ask(r,o)};
+ pick[i]=+b.dataset.o;const o=r.o[pick[i]];$$('[data-o]',l).forEach(x=>x.setAttribute('aria-pressed',x===b));$('[data-tag]',l).innerHTML=tick(r,o);$('[data-h]',l).innerHTML=htl(o);$('[data-p]',l).innerHTML=cost(o);$('[data-a]',l).href=ask(r,o);$$('[data-dt]',l).forEach(a=>a.href=det(r,pick[i]))};
 
 /* ---------- Januari 2027 (disembunyikan selepas bulan itu) ---------- */
 $('#uJan').hidden=day>'2027-01-31';if(day>'2027-01-31')$('#uJan').style.display='none';
@@ -77,6 +64,6 @@ $('#uStep').innerHTML=[['Pilih pakej','Semak tarikh, hotel dan harga bilik, kemu
 {{js:Menu}}
 /* Pautan umrah.html#ramadhan dan seumpamanya terus menapis jadual */
 const HK={'jejak-kasih-haji':'jejak',ramadhan:'ramadhan',syawal:'syawal','umrah-bersama':'musim'};
-const hash=()=>{const h=location.hash.slice(1);if(HK[h]){kind=HK[h];mon='';all=false}jad();if(HK[h])$('#jadual').scrollIntoView();else if(h)document.getElementById(h)?.scrollIntoView()};
-addEventListener('hashchange',()=>{if(HK[location.hash.slice(1)])hash()});
+const hash=()=>{const h=location.hash.slice(1);const b=h.startsWith('bulan-')&&h.slice(6);if(HK[h]||b){kind=HK[h]||'semua';mon=b&&R.some(r=>r.d.startsWith(b))?b:'';all=false}jad();if(HK[h]||b)$('#jadual').scrollIntoView();else if(h)document.getElementById(h)?.scrollIntoView()};
+addEventListener('hashchange',()=>{if(/^bulan-/.test(location.hash.slice(1))||HK[location.hash.slice(1)])hash()});
 paint();hash();

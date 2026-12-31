@@ -2,8 +2,9 @@ import re,base64,subprocess
 import os,json
 OUT=os.environ.get('OUT','..')+'/'
 DEST=['destinasi/'+d['id']+'.html' for d in json.load(open('destinasi.json',encoding='utf8'))]
+UMRAH=['umrah/'+d['s']+'.html' for d in json.load(open('umrah-pakej.json',encoding='utf8'))['pakej']]
 LEGAL=['legal/'+d['id']+'.html' for d in json.load(open('legal.json',encoding='utf8'))]
-PAGES=[p for p in ('index.html','tentang-kami.html','hubungi-kami.html','haji.html','visa.html','ticketing.html','ejen.html','ejen/_profil.html','pelancongan.html','soalan-lazim.html','pembiayaan-maybank.html','galeri.html','testimoni.html',*DEST,*LEGAL,'404.html','umrah.html') if os.path.exists(OUT+p)]
+PAGES=[p for p in ('index.html','tentang-kami.html','hubungi-kami.html','haji.html','visa.html','ticketing.html','ejen.html','ejen/_profil.html','pelancongan.html','soalan-lazim.html','pembiayaan-maybank.html','galeri.html','testimoni.html',*DEST,*LEGAL,'404.html','umrah.html',*UMRAH) if os.path.exists(OUT+p)]
 t=open('template.html',encoding='utf8').read()
 m=re.search(r'<style type="text/tailwindcss">(.*?)</style>',t,re.S)
 open('scan.html','w').write(re.sub(r'base64,[^"]*','',''.join(open(OUT+p,encoding='utf8').read() for p in PAGES)))
@@ -54,3 +55,11 @@ for p in LEGAL:
     h=re.sub(r'<style>(.*?)</style>\n?',lambda m:css.append(m[1]) or '',h,flags=re.S).replace('</head>','<link rel="stylesheet" href="aset/legal.css">\n</head>')
     h=re.sub(r'href="(?=(?:legal/)?[a-z-]+\.html)','href="../',h)
     open(OUT+'legal/aset/legal.css','w',encoding='utf8').write('\n'.join(css));open(OUT+p,'w',encoding='utf8').write(h);print(p,len(h)//1024,'KB')
+
+# Halaman butiran umrah: CSS dikongsi dalam umrah/aset
+for p in UMRAH:
+    if p not in PAGES: continue
+    h=open(OUT+p,encoding='utf8').read();css=[]
+    h=re.sub(r'<style>(.*?)</style>\n?',lambda m:css.append(m[1]) or '',h,flags=re.S).replace('</head>','<link rel="stylesheet" href="aset/umrah.css">\n</head>')
+    h=re.sub(r'href="(?=(?:legal/)?[a-z-]+\.html)','href="../',h).replace('href="./','href="')
+    open(OUT+'umrah/aset/umrah.css','w',encoding='utf8').write('\n'.join(css));open(OUT+p,'w',encoding='utf8').write(h);print(p,len(h)//1024,'KB')
