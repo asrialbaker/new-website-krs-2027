@@ -26,7 +26,7 @@ for i,(f,n) in enumerate(L): I[f'l{i}']=enc(f'rakan/{f}.webp',300,q=85,alpha=Tru
 A=[]
 for a in json.load(open('agents.json',encoding='utf8')):
     f,n,s,w=a['foto'],a['nama'],a['negeri'],a['telefon'];k=f'e{len(A)}';I[k]=enc(f'ejen/{f}.webp',200,q=74);A.append(dict(i=k,n=n,s=s,w='6'+re.sub(r'\D','',w),t=w,f=f))
-names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x mail phone at-sign wallet bed-double list-checks compass circle-x circle-question-mark clock'.split()
+names='chevron-down chevron-left chevron-right arrow-right menu shield-check map-pin users book-open calendar-days plane plane-takeoff building-2 utensils bus luggage droplets file-check copy play check x mail phone at-sign wallet bed-double list-checks compass circle-x circle-question-mark clock search'.split()
 sp=''
 for n in names:
     s=open(f'node_modules/lucide-static/icons/{n}.svg').read();b=re.search(r'<svg[^>]*>(.*)</svg>',s,re.S)[1]
@@ -39,8 +39,8 @@ own=dict(
  wa='<path d="M3.500 20.500 4.800 16A8.700 8.700 0 1 1 8 19.200z"/><path d="M9 8.300c-.6.7-.7 1.600-.2 2.600a9 9 0 0 0 4.300 4.200c1 .4 1.900.3 2.500-.4l.3-.6-2-1.200-.9.8a6 6 0 0 1-2.700-2.600l.8-1-1.200-2z" fill="currentColor" stroke-width=".6"/>')
 for n,b in own.items(): sp+=f'<symbol id="i-{n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{b}</symbol>'
 T=open('template.html',encoding='utf8').read();HOT=open('hot.js').read()
-# UMRAH=1 memasukkan halaman Umrah (ditangguhkan); OUT menukar folder hasil
-UMRAH=os.environ.get('UMRAH')=='1';OUT=os.environ.get('OUT','..')+'/'
+# UMRAH=0 mengeluarkan halaman Umrah; OUT menukar folder hasil
+UMRAH=os.environ.get('UMRAH','1')=='1';OUT=os.environ.get('OUT','..')+'/'
 def write(name,h,imgs,agents):
     imgs={'logoTop':I['logoTop'],**imgs}
     h=h.replace('__UMRAH_LINK__','href="umrah.html"' if UMRAH else 'href="#pakej" data-prog="umrah"' if name=='index.html' else 'href="index.html#umrah"').replace('__UMRAH__','true' if UMRAH else 'false')
@@ -229,10 +229,8 @@ if UMRAH and os.path.exists('umrah.html'):
             ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',14);d.text(((x0+x1)/2,(y0+y1)/2),'No. Siri Kelulusan MOTAC: IU00631',font=ft,fill='white',anchor='mm')
         b=io.BytesIO();m.save(b,'WEBP',quality=70,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
     U={k:I[k] for k in ('logo','p1','p2','p3','p4','a1','a2','a3')}
-    U['hero']=enc('haji/istimewa-1448-ziarah.webp',1400,q=80)
-    for k,f in dict(p7='haji/galeri-1446-7.webp',p8='haji/galeri-1446-5.webp',p9='hotel/makkah-hotel-1.webp',p10='galeri/rombongan-jemaah-krs-travel.webp',p11='hotel/azka-al-safa-1.webp').items(): U[k]=enc(f,540,620)
-    for k,f in dict(h1='makkah-tower-1',h2='azka-al-safa-2',h3='anwar-deafah-1',h4='nusk-al-eiman-1').items(): U[k]=enc(f'hotel/{f}.webp',620,350)
+    for k,f in dict(h1='makkah-tower-1',h2='azka-al-safa-4',h3='anwar-deafah-1',h4='nusk-al-eiman-1').items(): U[k]=enc(f'hotel/{f}.webp',620,350)
     for k,a in dict(o1=('jejak-kasih-haji-semua-pakej-1449h.png',),o2=('pakej-umrah-makkah-tower-1449h-jejak-kasih.png',),o3=('umrah-new-season-1449h.png',),o4=('umrah-bersama-1449h.png',),
       o5=('pakej-umrah-sebulan-ramadhan-1448h.webp',(36,27,336,58),'#1d4a3c'),o6=('pakej-umrah-ramadhan-1448h.webp',(12,16,300,47),'#1d4a3c'),
       o7=('pakej-umrah-syawal-1448h-fullboard-15-mac.png',),o8=('pakej-umrah-syawal-1448h-tanpa-makan-15-mac.png',),o9=('umrah-direct-flight-normal-season-1448h.webp',(0,30,346,62),'#e08a2c')).items(): U[k]=poster('umrah/'+a[0],*a[1:])
-    page('umrah.html','umrah.html','umrah.js','Pakej umrah KRS Travel','KRS Travel umrah packages page in Bahasa Melayu. Compare nine umrah packages by season with room price tables, hotel distances and official posters, filter departure dates, check what is included and send a WhatsApp enquiry. Cream, maroon and gold, matching the KRS Travel homepage.',U,'Umrah')
+    page('umrah.html','umrah.html','umrah.js','Pakej umrah KRS Travel','KRS Travel umrah packages page in Bahasa Melayu. Compare nine umrah packages by season with room price tables, hotel distances and official posters, filter departure dates, check what is included and send a WhatsApp enquiry. Cream, maroon and gold, matching the KRS Travel homepage.',U,'Umrah',True)

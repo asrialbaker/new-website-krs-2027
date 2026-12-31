@@ -1,0 +1,61 @@
+<!-- ============ TAJUK ============ -->
+<section id="atas" class="relative border-b border-gold/45 overflow-hidden" style="background:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='66' fill='none' stroke='%23c9a24b' stroke-opacity='.17'%3E%3Cpath d='M21 21h24v24H21z'/%3E%3Cpath d='M33 16 50 33 33 50 16 33z'/%3E%3Ccircle cx='33' cy='33' r='6'/%3E%3C/svg%3E&quot;),linear-gradient(#f6efe2,#fbf7ef)">
+  <div class="wrap py-9 lg:py-12">
+    <nav aria-label="Laluan" class="flex items-center gap-2 text-[13.5px]"><a href="index.html" class="font-semibold text-maroon hover:underline underline-offset-4 min-h-9 inline-flex items-center">Utama</a>__ic:chevron-right:size-3.5 text-gold__<span class="text-soft" aria-current="page">Umrah</span></nav>
+    <div class="grid lg:grid-cols-[1fr_420px] gap-7 lg:gap-14 items-center mt-4"><div><p class="kick !mb-4">Jadual dan harga</p>
+      <h1 class="font-head font-bold text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.06] tracking-[-.025em] text-balance max-w-[600px]">Pakej umrah KRS Travel</h1>
+      <p class="lede max-w-[560px]">Bandingkan tarikh, hotel dan harga bilik bagi setiap keberangkatan. Semua harga ialah harga seorang jemaah.</p>
+      <p class="flex items-center gap-2 mt-5 text-[14px] text-soft">__ic:calendar-days:size-[18px] text-bronze flex-none__<span id="uRange"></span></p></div>
+      <dl id="uStat" class="grid grid-cols-2 gap-3"></dl></div>
+    <ul id="uProg" class="max-lg:flex max-lg:overflow-x-auto max-lg:snap-x max-lg:[scrollbar-width:none] max-lg:-mx-4 max-lg:px-4 max-lg:scroll-px-4 max-lg:pb-3 max-lg:[&>li]:w-[270px] max-lg:[&>li]:flex-none max-lg:[&>li]:snap-start lg:grid lg:grid-cols-4 gap-3.5 mt-8"></ul>
+  </div></section>
+
+<!-- ============ JADUAL ============ -->
+<section id="jadual" class="py-10 lg:py-14"><div class="wrap"><h2 class="sr-only">Tarikh berlepas</h2>
+  <div class="card overflow-hidden !bg-white/80">
+    <div class="field p-4 sm:p-5 grid grid-cols-2 lg:grid-cols-[1fr_180px_200px] gap-3 items-end">
+      <div class="max-lg:col-span-2"><label for="uQ">Cari pakej atau hotel</label><div class="relative">__ic:search:size-[18px] absolute left-4 top-1/2 -translate-y-1/2 text-bronze pointer-events-none__<input id="uQ" type="search" autocomplete="off" placeholder="Contoh: Makkah Tower" class="!pl-11"></div></div>
+      <div><label for="uDur">Tempoh</label><select id="uDur" class="max-sm:!px-2 max-sm:!text-[15px]"></select></div>
+      <div><label for="uSort">Susun</label><select id="uSort" class="max-sm:!px-2 max-sm:!text-[15px]"><option value="d">Tarikh terdekat</option><option value="lo">Harga terendah</option><option value="hi">Harga tertinggi</option><option value="h">Tempoh terpendek</option></select></div></div>
+    <div class="px-3.5 pb-3.5 grid gap-3"><div id="jKinds" class="rail gap-1" role="group" aria-label="Tapis mengikut pakej"></div><div id="jMonths" class="rail gap-1 p-1 rounded-full bg-[#f5ecea]" role="group" aria-label="Tapis mengikut bulan"></div></div>
+    <div class="bg-[#f9f1e6] border-y border-gold/20 px-5 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-soft"><span class="flex gap-1.5"><i class="tag tag-ok not-italic">Fullboard</i><i class="tag not-italic">Tanpa makan</i><i class="tag tag-hot not-italic">Caj puncak</i></span><span>(+1) bermaksud tiba di Malaysia keesokan hari</span><span>Hotel seperti disenaraikan atau setaraf</span></div>
+    <ul id="jList"></ul>
+  </div>
+  <div class="text-center mt-7"><p id="jShown" class="text-[13px] text-soft mb-3" aria-live="polite"></p><button id="jMore" class="btn btn-g"></button><p class="text-[12.8px] text-soft mt-4">Tarikh dan harga tertakluk kepada perubahan. No. Siri Kelulusan MOTAC: IU00631.</p></div>
+  <div id="uJan" class="khatam rounded-[26px] text-white mt-8 p-6 sm:p-9 grid lg:grid-cols-[1fr_auto] gap-7 items-center"><div><p class="text-goldlt font-semibold text-[14px]">Umrah musim 1448H</p><h3 class="text-[24px] sm:text-[28px] leading-tight mt-1">Januari 2027 masih ada tempat.</h3><p class="text-[15px] text-[#d9c9ae] mt-2 max-w-[60ch]">12 hari 10 malam, fullboard, penerbangan terus dan percuma bermalam di Taif. Diskaun RM200 tertakluk kepada terma dan syarat. Tanya kami untuk tarikh yang masih dibuka.</p>
+      <ul id="uJanP" class="grid sm:grid-cols-3 gap-2.5 mt-5"></ul></div>
+    <div class="flex flex-wrap lg:flex-col gap-2.5"><a class="btn btn-wa" data-wa="Salam KRS Travel, saya berminat dengan umrah Januari 2027. Tarikh mana yang masih ada tempat?">__ic:wa__Tanya tarikh Januari</a><button class="btn border-white/40 hover:bg-white/10" data-z="o9">Lihat poster</button></div></div>
+</div></section>
+
+<!-- ============ HOTEL ============ -->
+<section id="hotel" class="py-12 lg:py-18 sandy"><div class="wrap"><p class="kick !mb-3">Pilihan pakej</p><h2 class="h2 !text-[30px] lg:!text-[40px]">Mandhi, Kabsah atau Maqlubah?</h2><p class="lede !mt-3">Ketiga-tiganya fullboard dengan hotel Madinah yang sama. Bezanya ialah jarak hotel Makkah ke Masjidil Haram.</p>
+  <ul id="uHotel" class="max-sm:flex max-sm:overflow-x-auto max-sm:snap-x max-sm:snap-mandatory max-sm:[scrollbar-width:none] max-sm:gap-3 max-sm:-mx-4 max-sm:px-4 max-sm:scroll-px-4 max-sm:pb-3 max-sm:[&>li]:w-[84%] max-sm:[&>li]:flex-none max-sm:[&>li]:snap-start sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8"></ul>
+  <div class="card !rounded-[20px] !bg-white/85 mt-5 p-5 sm:p-7"><h3 class="text-[18px]">Harga kanak-kanak</h3><p class="text-[14px] text-soft mt-1">Untuk New Season 1449H, Syawal fullboard dan musim 1448H.</p><dl class="grid sm:grid-cols-3 gap-4 mt-4 [&_dt]:text-[13.5px] [&_dt]:text-soft [&_dd]:font-head [&_dd]:font-bold [&_dd]:text-[20px] [&_dd]:text-maroon"><div><dt>24 bulan ke bawah</dt><dd>RM2,100</dd></div><div><dt>2 hingga 6 tahun, tanpa makan dan katil</dt><dd>RM5,690</dd></div><div><dt>6 tahun ke atas</dt><dd>Harga dewasa</dd></div></dl></div>
+</div></section>
+
+<!-- ============ POSTER ============ -->
+<section id="poster" class="py-12 lg:py-18"><div class="wrap"><p class="kick !mb-3">Poster rasmi</p><h2 class="h2 !text-[30px] lg:!text-[40px]">Simpan atau kongsi dengan keluarga.</h2><p class="lede !mt-3">Tekan poster untuk membesarkannya.</p>
+  <ul id="uPoster" class="flex overflow-x-auto snap-x [scrollbar-width:thin] gap-4 -mx-4 px-4 scroll-px-4 pb-4 mt-8"></ul>
+</div></section>
+
+<!-- ============ TERMASUK ============ -->
+<section id="termasuk" class="py-12 lg:py-18 sandy"><div class="wrap"><p class="kick !mb-3">Kandungan pakej</p><h2 class="h2 !text-[30px] lg:!text-[40px]">Apa yang sudah termasuk.</h2>
+  <ul id="incl" class="grid grid-cols-2 lg:grid-cols-5 gap-3 mt-8"></ul>
+  <div class="grid lg:grid-cols-2 gap-5 mt-5 [&_ul]:grid [&_ul]:gap-3 [&_ul]:mt-4 [&_ul]:text-[15px] [&_ul]:leading-[1.6] [&_ul]:text-soft [&_li]:flex [&_li]:gap-3 [&_svg]:size-5 [&_svg]:flex-none [&_svg]:mt-0.5">
+    <article class="card !rounded-[24px] !bg-white/85 p-5 sm:p-8"><h3 class="text-[20px]">Tidak termasuk</h3><ul class="[&_svg]:text-bronze"><li>__ic:x__<span>Perbelanjaan peribadi</span></li><li>__ic:x__<span>Suntikan meningitis dan pemeriksaan kesihatan</span></li><li>__ic:x__<span>Lebihan bagasi</span></li><li>__ic:x__<span>Tip</span></li></ul></article>
+    <article class="card !rounded-[24px] !bg-white/85 p-5 sm:p-8"><h3 class="text-[20px]">Caj tambahan</h3><ul class="[&_svg]:text-maroon"><li>__ic:calendar-days__<span>Musim 1449H: RM400 bagi 28 Ogos 2027 dan RM1,500 bagi semua tarikh Disember 2027.</span></li><li>__ic:utensils__<span>Tambah makan: RM400 untuk Jejak Kasih Haji 9 hari, RM700 untuk Syawal dan RM800 untuk Umrah Bersama.</span></li><li>__ic:luggage__<span>Set bagasi: RM150 untuk Jejak Kasih Haji dan Umrah Bersama.</span></li></ul></article></div>
+</div></section>
+
+<!-- ============ DAFTAR ============ -->
+<section id="daftar" class="py-12 lg:py-18"><div class="wrap"><p class="kick !mb-3">Cara mendaftar</p><h2 class="h2 !text-[30px] lg:!text-[40px]">Empat langkah sebelum berlepas.</h2>
+  <ol id="uStep" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8"></ol>
+  <div class="card !rounded-[24px] !bg-white/85 mt-5 p-5 sm:p-7 flex flex-wrap items-center justify-between gap-5"><div class="max-w-[480px]"><h3 class="text-[19px]">Borang pendaftaran umrah</h3><p class="text-[14.5px] text-soft mt-1">Muat turun, isi dan serahkan kepada pegawai kami bersama deposit RM500 seorang.</p></div><div class="flex flex-wrap gap-2.5"><a class="btn btn-p" href="downloads/borang-pendaftaran-umrah-krs.pdf" target="_blank" rel="noopener">__ic:file-check__Borang (PDF, 865 KB)</a><a class="btn btn-g" href="pembiayaan-maybank.html">__ic:wallet__Pembiayaan Maybank</a></div></div>
+</div></section>
+
+<!-- ============ PEGAWAI ============ -->
+<section id="pegawai" class="pb-14 lg:pb-27"><div class="wrap"><div class="khatam rounded-[26px] text-white p-6 sm:p-10 flex flex-wrap items-center justify-between gap-6"><div class="max-w-[560px]"><h2 class="font-head font-bold text-[24px] sm:text-[28px] leading-tight">Tarikh yang anda cari belum ada?</h2><p class="text-[15px] text-[#d9c9ae] mt-2">Beritahu kami bulan, bajet dan bilangan jemaah. Kami cadangkan pakej yang paling dekat.</p></div><div class="flex flex-wrap gap-2.5"><a class="btn btn-wa" data-wa="Salam KRS Travel, saya mencari tarikh umrah yang belum ada dalam jadual.">__ic:wa__Tanya kami</a><a class="btn border-white/40 hover:bg-white/10" href="tel:+6067613666">__ic:phone__06-761 3666</a></div></div>
+  <div class="flex flex-wrap items-end justify-between gap-4 mt-12"><h2 class="h2 !text-[26px] lg:!text-[32px]">Pegawai umrah kami</h2>__faq:umrah:Soalan lazim umrah__</div>
+  <ul id="team" class="grid sm:grid-cols-3 gap-4 mt-6"></ul>
+</div></section>
+
+<dialog id="zoom" aria-labelledby="zT" class="m-auto p-0 rounded-[18px] bg-white w-[min(94vw,760px)] max-h-[92vh] shadow-2xl backdrop:bg-black/75"><div class="sticky top-0 z-10 flex items-center justify-between gap-3 bg-white pl-5 pr-2 py-2"><b id="zT" class="font-head text-[15px]"></b><div class="flex items-center gap-2"><a id="zW" class="btn btn-sm btn-wa max-sm:hidden" target="_blank" rel="noopener">__ic:wa__Tanya pakej ini</a><button id="zX" class="round border-0" aria-label="Tutup poster">__ic:x__</button></div></div><img id="zI" alt="" class="block w-full h-auto"></dialog>
