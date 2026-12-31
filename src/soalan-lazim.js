@@ -7,7 +7,7 @@ let kind='semua',mon='',all=false;const prog=()=>{},jad=()=>{};
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,PAS='Pasport antarabangsa yang sah sekurang-kurangnya enam bulan dari tarikh berlepas.';
 /* id, nama, tajuk, [pautan, teks], soalan. Soalan ketiga (d) ialah destinasi */
 const TP=[
-['umrah','Umrah','Pakej dan persediaan umrah.',['index.html#umrah','Lihat pakej umrah'],[
+['umrah','Umrah','Pakej dan persediaan umrah.',['umrah.html','Lihat pakej umrah'],[
 ['Apakah jenis pakej umrah yang ditawarkan?','Pakej terkini yang ditawarkan:'+li(['Pakej Mandhi, Kabsah dan Maqlubah, 12 hari 10 malam','Umrah Ramadhan: Sambut, Tengah, Menuju Akhir dan Akhir, 12 hari 10 malam','Sebulan Ramadhan, 31 hari 30 malam','Umrah Syawal 1448H, 12 hari 10 malam, fullboard atau tanpa makan'])+'<p class="mt-3">Semua tarikh dan harga ada dalam <a href="index.html#jadual">jadual pakej</a>.</p>'],
 ['Apakah yang termasuk dalam pakej umrah saya?','Pakej umrah merangkumi:'+li(['Tiket penerbangan pergi balik','Visa umrah','Penginapan di Makkah dan Madinah mengikut pakej','Makanan fullboard, kecuali pakej tanpa makan','Bas untuk perjalanan dan ziarah seperti dalam aturcara','Mutawwif dan petugas berpengalaman','Kursus umrah dan buku panduan sebelum berlepas','Insurans berkelompok','Set kelengkapan umrah'])],
 ['Bolehkah saya memilih hotel dan jenis bilik?','Boleh, tertakluk kepada pakej dan kekosongan hotel semasa tempahan. Setiap pakej menawarkan bilik ber-2, ber-3 dan ber-4, serta ber-5 bagi Pakej Sebulan Ramadhan. Tempahan penginapan mesti disahkan melalui platform Nusuk supaya visa tidak ditolak.'],
