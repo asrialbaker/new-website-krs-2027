@@ -172,6 +172,7 @@
   },
   {
    "s": "syawal-tanpa-makan",
+   "f": "poster-syawal-tanpa-makan",
    "n": "Syawal Tanpa Makan",
    "k": "syawal",
    "h": "12 hari 10 malam",
@@ -192,6 +193,7 @@
   },
   {
    "s": "syawal-fullboard",
+   "f": "poster-syawal-fullboard",
    "n": "Syawal Fullboard",
    "k": "syawal",
    "h": "12 hari 10 malam",
