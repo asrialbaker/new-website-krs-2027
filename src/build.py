@@ -11,6 +11,7 @@ def enc(f,w,h=None,q=74,alpha=False,crop=None):
     b=io.BytesIO();m.save(b,'WEBP',quality=q,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 I={}
 I['logo']=enc('logo/krs-travel-mark.webp',400,q=85,alpha=True)
+I['logoTop']='data:image/webp;base64,'+base64.b64encode(open('assets/logo-atas.webp','rb').read()).decode()  # logo berbingkai di kiri atas setiap halaman
 I['hero']='data:image/webp;base64,'+base64.b64encode(open('assets/hero-nabawi.webp','rb').read()).decode()  # foto Sulthan Auliya, Unsplash License: unsplash.com/photos/rzzS0_pMsD0
 for k,f in dict(s1='slider/slaid-makkah-towers-1449h.jpg',s2='slider/slaid-jejak-kasih-haji-09h07m-bilik-5-rm4955.webp',s3='slider/slaid-syawal-fullboard-1448h-iu00631.jpg',s4='slider/slaid-ramadhan-1448h.webp').items(): I[k]=enc(f,1600,q=80)
 for k,f in dict(m1='umrah/pakej-umrah-makkah-tower-1449h-jejak-kasih.png',m2='umrah/jejak-kasih-haji-semua-pakej-1449h.png',m3='umrah/pakej-umrah-syawal-1448h-fullboard-15-mac.png',m4='umrah/pakej-umrah-ramadhan-1448h.webp').items(): I[k]=enc(f,800,q=68)
@@ -41,6 +42,7 @@ T=open('template.html',encoding='utf8').read();HOT=open('hot.js').read()
 # UMRAH=1 memasukkan halaman Umrah (ditangguhkan); OUT menukar folder hasil
 UMRAH=os.environ.get('UMRAH')=='1';OUT=os.environ.get('OUT','..')+'/'
 def write(name,h,imgs,agents):
+    imgs={**imgs,'logoTop':I['logoTop']}
     h=h.replace('__UMRAH_LINK__','href="umrah.html"' if UMRAH else 'href="#pakej" data-prog="umrah"' if name=='index.html' else 'href="index.html#umrah"').replace('__UMRAH__','true' if UMRAH else 'false')
     h=re.sub(r'__faq:([\w-]*):([^_]+)__',lambda m:f'<a class="pil" href="soalan-lazim.html{"#"+m[1] if m[1] else ""}">__ic:circle-question-mark__{m[2]}</a>',h)
     h=re.sub(r'__ic:([\w-]+?)(?::([^_]*?))?__',lambda m:f'<svg class="{m[2] or ""}" aria-hidden="true"><use href="#i-{m[1]}"/></svg>',h)
@@ -71,7 +73,7 @@ def page(name,src,script,title,search,imgs,nav,light=False,data=None):
     hd=hd.replace(f'<a class="navl" href="{name}">',f'<a class="navl" href="{name}" aria-current="page">')
     if light:
         hd=re.sub(r'<header class="[^"]*" style="[^"]*">','<header class="hdw sticky top-0 z-50 bg-white text-ink shadow-[0_1px_0_rgba(201,162,75,.35),0_14px_30px_-26px_rgba(74,3,7,.5)]">',hd)
-        hd=hd.replace('border-white/45 bg-black/25','border-gold/50 bg-cream').replace('bg-white/95 text-[#740b15]','bg-maroon text-white').replace('hover:bg-white hover:-translate-y-px','hover:bg-[#61070f] hover:-translate-y-px').replace('bg-white/95 rounded-xl px-2.5 py-1.5','rounded-xl py-1.5')
+        hd=hd.replace('border-white/45 bg-black/25','border-gold/50 bg-cream').replace('bg-white/95 text-[#740b15]','bg-maroon text-white').replace('hover:bg-white hover:-translate-y-px','hover:bg-[#61070f] hover:-translate-y-px')
         head=head.replace('</head>','<style>html{scroll-padding-top:104px}</style>\n</head>')
     if name=='haji.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295" class="fixed').replace('Tanya pakej umrah','Tanya pakej haji')
