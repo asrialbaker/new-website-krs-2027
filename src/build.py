@@ -14,7 +14,9 @@ I['logo']=enc('logo/krs-travel-mark.webp',400,q=85,alpha=True)
 I['logoTop']='data:image/webp;base64,'+base64.b64encode(open('assets/logo-atas.webp','rb').read()).decode()  # logo berbingkai di kiri atas setiap halaman
 I['hero']='data:image/webp;base64,'+base64.b64encode(open('assets/hero-nabawi.webp','rb').read()).decode()  # foto Sulthan Auliya, Unsplash License: unsplash.com/photos/rzzS0_pMsD0
 for k,f in dict(s1='slider/slaid-makkah-towers-1449h.jpg',s2='slider/slaid-jejak-kasih-haji-09h07m-bilik-5-rm4955.webp',s3='slider/slaid-syawal-fullboard-1448h-iu00631.jpg',s4='slider/slaid-ramadhan-1448h.webp').items(): I[k]=enc(f,1600,q=80)
-for k,f in dict(m1='umrah/pakej-umrah-makkah-tower-1449h-jejak-kasih.png',m2='umrah/jejak-kasih-haji-semua-pakej-1449h.png',m3='umrah/pakej-umrah-syawal-1448h-fullboard-15-mac.png',m4='umrah/pakej-umrah-ramadhan-1448h.webp').items(): I[k]=enc(f,800,q=68)
+I['m4']=enc('umrah/pakej-umrah-ramadhan-1448h.webp',800,q=68)
+def aset(f): return 'data:image/webp;base64,'+base64.b64encode(open(f'assets/{f}.webp','rb').read()).decode()
+for k,f in dict(m1='jejak-kasih-haji-makkah-towers',m2='jejak-kasih-haji-9-hari',m3='syawal-fullboard').items(): I[k]=aset('poster-'+f)  # poster segi empat sama
 for k,f in dict(p1='umrah/umrah-hero.jpg',p2='haji/hero-haji-1447.webp',p3='hotel/nusk-al-eiman-1.webp',p4='hotel/makkah-tower-1.webp',p5='hotel/grand-millennium-al-haram-1.webp',p6='hotel/makkah-hotel-1.webp',t1='pelancongan/uzbekistan.jpg',t2='pelancongan/balkan.jpg',t3='pelancongan/yunnan.jpg',t4='pelancongan/south-korea.jpg',g1='galeri/kumpulan-umrah-16-julai-2026.webp',g2='galeri/kumpulan-umrah-13-julai-2026.webp',g3='galeri/rombongan-jemaah-krs-travel.webp',g4='galeri/kumpulan-haji-cf207-15-mei-2026.webp',g5='galeri/kumpulan-haji-kt76b-11-mei-2026.webp',g6='haji/galeri-1446-1.webp',g7='haji/istimewa-1448-ziarah.webp',g8='galeri/kursus-selangkah-ke-tanah-suci-april-2026.webp').items(): I[k]=enc(f,540,540)
 for k,f in dict(v1='yt-testimoni-umrah-julai-2026-1',v2='yt-testimoni-umrah-oman-air-16-julai-2026-1',v3='youtube-testimoni-haji-1446h-poster',v4='yt-testimoni-umrah-julai-2026-2',v5='yt-testimoni-umrah-julai-2026-3',v6='yt-testimoni-jemaah-19-ogos-2025').items(): I[k]=enc('galeri/'+f+'.webp',260,350)
 I['tiktok']='data:image/webp;base64,'+base64.b64encode(open('assets/tiktok-terkini.webp','rb').read()).decode()  # 9 siaran TikTok terkini, diambil 23 Dis 2026
@@ -232,9 +234,10 @@ if UMRAH and os.path.exists('umrah.html'):
     U={k:I[k] for k in ('logo','p1','p2','p3','p4','a1','a2','a3')}
     for k,f in dict(h1='makkah-tower-1',h2='azka-al-safa-4',h4='nusk-al-eiman-1').items(): U[k]=enc(f'hotel/{f}.webp',620,350)
     U['h3']='data:image/webp;base64,'+base64.b64encode(open('assets/hotel-snood-ajyad.webp','rb').read()).decode()
-    for k,a in dict(o1=('jejak-kasih-haji-semua-pakej-1449h.png',),o2=('pakej-umrah-makkah-tower-1449h-jejak-kasih.png',),o3=('umrah-new-season-1449h.png',),o4=('umrah-bersama-1449h.png',),
+    for k,a in dict(o3=('umrah-new-season-1449h.png',),o4=('umrah-bersama-1449h.png',),
       o5=('pakej-umrah-sebulan-ramadhan-1448h.webp',(36,27,336,58),'#1d4a3c'),o6=('pakej-umrah-ramadhan-1448h.webp',(12,16,300,47),'#1d4a3c'),
-      o7=('pakej-umrah-syawal-1448h-fullboard-15-mac.png',),o8=('pakej-umrah-syawal-1448h-tanpa-makan-15-mac.png',),o9=('umrah-direct-flight-normal-season-1448h.webp',(0,30,346,62),'#e08a2c')).items(): U[k]=poster('umrah/'+a[0],*a[1:])
+      o9=('umrah-direct-flight-normal-season-1448h.webp',(0,30,346,62),'#e08a2c')).items(): U[k]=poster('umrah/'+a[0],*a[1:])
+    for k,f in dict(o1='jejak-kasih-haji-9-hari',o1b='jejak-kasih-haji-12-hari',o1c='jejak-kasih-haji-19-hari',o2='jejak-kasih-haji-makkah-towers',o7='syawal-fullboard',o8='syawal-tanpa-makan').items(): U[k]=aset('poster-'+f)
     page('umrah.html','umrah.html','umrah.js','Pakej umrah KRS Travel','KRS Travel umrah packages page in Bahasa Melayu. Compare nine umrah packages by season with room price tables, hotel distances and official posters, filter departure dates, check what is included and send a WhatsApp enquiry. Cream, maroon and gold, matching the KRS Travel homepage.',U,'Umrah',True)
 
     # Halaman butiran: umrah/<pakej>.html, teks dalam umrah-pakej.json, reka bentuk dalam umrah-pakej.html dan umrah-pakej.js
