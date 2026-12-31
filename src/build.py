@@ -240,7 +240,7 @@ if UMRAH and os.path.exists('umrah.html'):
     shutil.rmtree(OUT+'umrah/aset',ignore_errors=True);os.makedirs(OUT+'umrah/aset')
     F={k:fail(k,u,'umrah/') for k,u in {'logo':I['logo'],'logoTop':I['logoTop'],**{k:U[k] for k in U if re.match(r'[ho]\d$',k)}}.items()}
     UP=json.load(open('umrah-pakej.json',encoding='utf8'));KL=dict(jejak=('Jejak Kasih Haji','jejak-kasih-haji'),ramadhan=('Ramadhan','ramadhan'),syawal=('Syawal','syawal'),musim=('Musim 1449H','umrah-bersama'))
-    for k,f in dict(h5='hotel-dallah-ajyad',h6='hotel-wahat-al-deafah',h7='hotel-rua-al-deafah').items(): shutil.copyfile(f'assets/{f}.webp',OUT+f'umrah/aset/{f}.webp');F[k]=f'aset/{f}.webp'  # h5 foto sebenar; h6 dan h7 dipotong daripada poster KRS
+    for k,f in dict(h5='hotel-dallah-ajyad',h6='hotel-wahat-al-deafah',h7='hotel-rua-al-deafah').items(): shutil.copyfile(f'assets/{f}.webp',OUT+f'umrah/aset/{f}.webp');F[k]=f'aset/{f}.webp'  # h5 dan h7 foto sebenar; h6 dipotong daripada poster KRS
     for p in UP['pakej']:
         if p.get('f'):  # poster segi empat sama dalam assets/, menggantikan poster umum
             p['o']=p['f'];shutil.copyfile(f'assets/{p["f"]}.webp',OUT+f'umrah/aset/{p["f"]}.webp');F[p['f']]=f'aset/{p["f"]}.webp'
