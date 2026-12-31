@@ -42,7 +42,7 @@ T=open('template.html',encoding='utf8').read();HOT=open('hot.js').read()
 # UMRAH=1 memasukkan halaman Umrah (ditangguhkan); OUT menukar folder hasil
 UMRAH=os.environ.get('UMRAH')=='1';OUT=os.environ.get('OUT','..')+'/'
 def write(name,h,imgs,agents):
-    imgs={**imgs,'logoTop':I['logoTop']}
+    imgs={'logoTop':I['logoTop'],**imgs}
     h=h.replace('__UMRAH_LINK__','href="umrah.html"' if UMRAH else 'href="#pakej" data-prog="umrah"' if name=='index.html' else 'href="index.html#umrah"').replace('__UMRAH__','true' if UMRAH else 'false')
     h=re.sub(r'__faq:([\w-]*):([^_]+)__',lambda m:f'<a class="pil" href="soalan-lazim.html{"#"+m[1] if m[1] else ""}">__ic:circle-question-mark__{m[2]}</a>',h)
     h=re.sub(r'__ic:([\w-]+?)(?::([^_]*?))?__',lambda m:f'<svg class="{m[2] or ""}" aria-hidden="true"><use href="#i-{m[1]}"/></svg>',h)
@@ -124,7 +124,7 @@ page('ejen.html','ejen.html','ejen.js','Ejen KRS Travel','Agent directory page f
 
 # Profil ejen: satu acuan, inline.py menjana ejen/<nama>.html bagi setiap ejen dalam agents.json
 os.makedirs(OUT+'ejen/aset',exist_ok=True)
-Pf={'logo':I['logo'],**{k:I[k] for k in ('p1','p2','p3','p4')}}
+Pf={'logo':I['logo'],'logoTop':I['logoTop'],**{k:I[k] for k in ('p1','p2','p3','p4')}}
 for k,f in dict(mt1='makkah-tower-8',mv1='movenpick-hajar-tower-1',mh1='makkah-hotel-1').items(): Pf[k]=enc(f'hotel/{f}.webp',800,500,q=74)
 def fail(k,u,di='ejen/'):  # simpan imej sebagai fail kongsi
     e,b=re.match(r'data:image/([\w+]+);base64,(.*)',u,re.S).groups();p=f'aset/{k}.{e.split("+")[0]}';open(OUT+di+p,'wb').write(base64.b64decode(b));return p
@@ -169,7 +169,7 @@ for d in D:
     h=KS+AC
     for k,v in V2.items(): h=h.replace(f'@@{k}@@',v)
     assert '@@' not in h,re.findall('@@.{20}',h)
-    page(f'destinasi/{d["id"]}.html',h,'destinasi.js',f'Pakej {d["n"]}, {d["h"]} | KRS Travel',f'{d["n"]} travel package page for KRS Travel in Bahasa Melayu, with the day by day itinerary, prices, hotels, what is included and how to register.',{'logo':fail('logo',I['logo'],'destinasi/'),**{x['id']:f'aset/{x["id"]}.webp' for x in [d,*q]}},'Pelancongan',True)
+    page(f'destinasi/{d["id"]}.html',h,'destinasi.js',f'Pakej {d["n"]}, {d["h"]} | KRS Travel',f'{d["n"]} travel package page for KRS Travel in Bahasa Melayu, with the day by day itinerary, prices, hotels, what is included and how to register.',{'logo':fail('logo',I['logo'],'destinasi/'),'logoTop':fail('logoTop',I['logoTop'],'destinasi/'),**{x['id']:f'aset/{x["id"]}.webp' for x in [d,*q]}},'Pelancongan',True)
 
 Fq={'logo':I['logo'],'hero':enc('faq/konsultasi-perjalanan.jpg',1100,crop=(.4,0,1,1),q=78)}
 page('soalan-lazim.html','soalan-lazim.html','soalan-lazim.js','Soalan lazim KRS Travel','Frequently asked questions page for KRS Travel in Bahasa Melayu. Search or choose a topic: umrah, haji, seven travel destinations, flight tickets, visa and vaccines, and Maybank financing, with a WhatsApp number for each department.',Fq,'Info',True)
