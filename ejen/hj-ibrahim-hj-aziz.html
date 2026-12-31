@@ -101,7 +101,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, how=calm?'auto
 /* ---------- Data: harga dan tarikh pakej ---------- */
 const HOTEL={
  jk:['Wahat Al Deafah','Rua Al Deafah',650], mt:['Makkah Tower','Nusk Al Eiman',50],
- rm:['Snood Ajyad','Nusk Al Eiman',450], sy:['Anwar Al Deafah','Nusk Al Eiman',350],
+ rm:['Snood Ajyad','Nusk Al Eiman','350–450'], sy:['Anwar Al Deafah','Nusk Al Eiman',350],
  st:['Dallah Ajyad','Rua Al Deafah',650], ns:['Dallah Ajyad','Rua Al Deafah',650]};
 const AMAL='Penerbangan terus AMAL by Malaysia Airlines';
 /* k: jenis, d: tarikh pergi, e: tarikh pulang, t: tajuk, h: tempoh, p: harga bilik */
@@ -119,7 +119,7 @@ const J=[
  {k:'jejak',d:'2027-06-03',e:'13 Jun',t:'Jejak Kasih Haji Makkah Towers',h:'12 hari 10 malam',x:HOTEL.mt,p:[['Bilik 5/6 orang',7550],['Bilik 4 orang',7950],['Bilik 3 orang',8650],['Bilik 2 orang',9350]],n:'Percuma bermalam di Taif dan set bagasi lengkap.'},
  {k:'jejak',d:'2027-06-03',e:'20 Jun',t:'Jejak Kasih Haji Makkah Towers',h:'19 hari 17 malam',x:HOTEL.mt,p:[['Bilik 5/6 orang',9750],['Bilik 4 orang',10150],['Bilik 3 orang',10850],['Bilik 2 orang',11550]],n:'Percuma bermalam di Taif dan set bagasi lengkap.'}];
 for(const [d,e,c] of [['2027-07-07','17 Jul (+1)'],['2027-07-29','8 Ogos (+1)'],['2027-08-12','22 Ogos (+1)'],['2027-08-28','7 Sep (+1)',400],['2027-09-02','12 Sep (+1)'],['2027-09-16','26 Sep (+1)'],['2027-10-06','16 Okt (+1)'],['2027-10-20','30 Okt (+1)'],['2027-11-10','20 Nov (+1)'],['2027-11-25','5 Dis (+1)'],['2027-12-01','12 Dis',1500],['2027-12-09','19 Dis (+1)',1500],['2027-12-15','25 Dis (+1)',1500],['2027-12-22','1 Jan 2028 (+1)',1500],['2028-01-05','16 Jan'],['2028-01-19','29 Jan (+1)'],['2028-02-02','12 Feb (+1)']])
- J.push({k:'musim',d,e,t:'Umrah Musim 1449H',h:'12 hari 10 malam',x:HOTEL.ns,c,nm:2,p:[['Umrah Bersama, 4/5 orang',6850],['New Season Mandhi, ber-4',7950],['New Season Kabsah, ber-4',8650],['New Season Maqlubah, ber-4',9750]],n:'Hotel dipaparkan untuk Umrah Bersama (tambah makan RM800). New Season adalah fullboard, dari ±350 m hingga ±50 m.'+(c?` Caj musim puncak ${rm(c)} seorang belum termasuk.`:'')});
+ J.push({k:'musim',d,e,t:'Umrah Musim 1449H',h:'12 hari 10 malam',x:HOTEL.ns,c,nm:2,p:[['Umrah Bersama, 4/5 orang',6850],['New Season Mandhi, ber-4',7950],['New Season Kabsah, ber-4',8650],['New Season Maqlubah, ber-4',9750]],n:'Hotel dipaparkan untuk Umrah Bersama (tambah makan RM800). New Season adalah fullboard, dari ±450 m hingga ±50 m.'+(c?` Caj musim puncak ${rm(c)} seorang belum termasuk.`:'')});
 const KINDS=[['semua','Semua'],['jejak','Jejak Kasih Haji'],['ramadhan','Ramadhan'],['syawal','Syawal'],['musim','Musim 1449H']];
 const MS=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'],ML=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],DY=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
 const MON=[...new Set(J.map(j=>j.d.slice(0,7)))], ms=m=>MS[+m.slice(5)-1]+(m[3]==='8'?' 2028':''), ml=m=>ML[+m.slice(5,7)-1]+' '+m.slice(0,4);
@@ -128,7 +128,7 @@ const cnt=k=>J.filter(j=>j.k===k).length;
 const PROG={
  umrah:{l:'Umrah',items:[
   {i:'p1',a:'Umrah',b:'Jejak Kasih Haji',t:'Umrah Jejak Kasih Haji',p:4955,r:['9, 12 & 19 hari','AMAL by Malaysia Airlines','Wahat Al Deafah ±650 m atau Makkah Tower ±50 m'],g:['3 Jun 2027'],k:'jejak',u:'jejak-kasih-haji'},
-  {i:'p2',a:'Umrah',b:'Ramadhan',t:'Umrah Ramadhan 1448H',p:9550,r:['12 & 31 hari','AMAL by Malaysia Airlines, Saudia','Snood Ajyad ±450 m, Nusk Al Eiman ±80 m'],g:['Fullboard'],k:'ramadhan',u:'ramadhan'},
+  {i:'p2',a:'Umrah',b:'Ramadhan',t:'Umrah Ramadhan 1448H',p:9550,r:['12 & 31 hari','AMAL by Malaysia Airlines, Saudia','Snood Ajyad ±350–450 m, Nusk Al Eiman ±80 m'],g:['Fullboard'],k:'ramadhan',u:'ramadhan'},
   {i:'p3',a:'Umrah',b:'Syawal',t:'Umrah Syawal 1448H',p:6898,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±650 m hingga ±50 m'],g:['15 Mac 2027','Percuma Taif'],k:'syawal',u:'syawal'},
   {i:'p4',a:'Umrah',b:'Musim 1449H',t:'Umrah Musim 1449H',p:6850,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±650 m hingga ±50 m'],g:['Julai 2027 ke atas','Percuma Taif'],k:'musim',u:'umrah-bersama',f:'Paling banyak tarikh'}],
   n:['Belum pasti pakej mana yang sesuai?','Beritahu kami bajet, tarikh dan bilangan jemaah. Kami cadangkan pakej yang paling dekat.','Salam KRS Travel, saya perlukan cadangan pakej umrah.']},

@@ -1,10 +1,10 @@
 /* ---------- Pilihan hotel dan harga bilik umrah, dikongsi oleh umrah.js dan umrah-pakej.js ---------- */
 /* pilihan: n nama, m [Makkah, meter], d [Madinah, meter], f fullboard, p [bilik, harga] */
 const NK=['Nusk Al Eiman atau Concorde Dar Al Khair',80],TI=(a,b,c)=>[['Ber-4',a],['Ber-3',b],['Ber-2',c]];
-const MK={ma:['Snood Ajyad atau Anwar Al Deafah',350],ka:['Azka Al Safa atau Al Olayan Ajyad',150],mq:['Makkah Tower',50]};
+const MK={ma:['Snood Ajyad atau Anwar Al Deafah','350–450'],ka:['Azka Al Safa atau Al Olayan Ajyad',150],mq:['Makkah Tower',50]};
 const TG=(a,b,c)=>[['Mandhi',MK.ma,a],['Kabsah',MK.ka,b],['Maqlubah',MK.mq,c]].map(([n,m,p])=>({n,m,d:NK,f:1,p:TI(...p)}));
 const T={
- musim:[{n:'Bersama',m:['Dallah Ajyad atau Wahat Al Deafah',650],d:['Rua Al Deafah',350],f:0,p:[['Ber-4/5',6850],['Ber-3',7350],['Ber-2',8350]]},...TG([7950,8650,9450],[8650,9450,10650],[9750,10550,11750])],
+ musim:[{n:'Bersama',m:['Dallah Ajyad atau Wahat Al Deafah',650],d:['Rua Al Deafah',400],f:0,p:[['Ber-4/5',6850],['Ber-3',7350],['Ber-2',8350]]},...TG([7950,8650,9450],[8650,9450,10650],[9750,10550,11750])],
  'Syawal Fullboard':TG([8098,8598,9398],[8698,9198,9898],[9598,9998,11198])};
 const NT={musim:c=>`Bersama tidak termasuk makan (tambah RM800). Mandhi, Kabsah dan Maqlubah ialah pakej New Season fullboard. Semua pilihan percuma ziarah dan bermalam di Taif.${c?` Caj musim puncak ${rm(c)} seorang belum termasuk dalam harga.`:''}`,'Syawal Fullboard':()=>'Percuma bermalam dan ziarah Taif.'};
 const MD={'Wahat Al Deafah':400,'Makkah Tower':80,'Snood Ajyad':80,'Dallah Ajyad':400};

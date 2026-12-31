@@ -47,7 +47,7 @@
       <button id="pz" class="group block w-full max-w-[460px] max-lg:mx-auto" aria-label="Besarkan poster Sambut Ramadhan"><span class="block rounded-[22px] overflow-hidden border border-gold/35 shadow-[0_40px_60px_-40px_rgba(74,3,7,.7)] max-lg:aspect-[4/3]"><img id="pi" data-i="o6" alt="Poster Sambut Ramadhan" class="block w-full max-lg:h-full object-cover object-top"></span><span class="mt-3 min-h-10 inline-flex items-center gap-2 text-[14px] font-semibold text-maroon group-hover:underline underline-offset-4"><svg class="size-4" aria-hidden="true"><use href="#i-search"/></svg>Besarkan poster</span></button>
       <div class="min-w-0"><p class="kick !mb-4">Ramadhan, 12 hari 10 malam</p>
         <h1 class="font-head font-bold text-[34px] sm:text-[44px] lg:text-[50px] leading-[1.06] tracking-[-.025em] text-balance">Sambut Ramadhan</h1>
-        <p class="lede max-w-[620px]">Berada di Tanah Suci dari akhir Syaaban hingga awal Ramadhan 1448H (26 Syaaban hingga 7 Ramadhan). Hotel di Makkah ±450 meter dari Masjidil Haram dan di Madinah ±80 meter dari Masjid Nabawi.</p>
+        <p class="lede max-w-[620px]">Berada di Tanah Suci dari akhir Syaaban hingga awal Ramadhan 1448H (26 Syaaban hingga 7 Ramadhan). Hotel di Makkah ±350–450 meter dari Masjidil Haram dan di Madinah ±80 meter dari Masjid Nabawi.</p>
         <dl id="fk" class="grid sm:grid-cols-2 gap-3 mt-6"></dl>
         <div class="rounded-[18px] bg-[#f3e6cb] border border-gold/45 px-5 py-4 mt-3" aria-live="polite"><p id="hg"></p><p id="hk" class="text-[13.5px] text-soft mt-1"></p></div>
         <div class="flex flex-wrap gap-2.5 mt-5"><a data-ask class="btn btn-p" target="_blank" rel="noopener">Saya berminat</a><a data-tny class="btn btn-wa" target="_blank" rel="noopener"><svg class="" aria-hidden="true"><use href="#i-wa"/></svg>Tanya pegawai</a></div>
@@ -107,7 +107,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, how=calm?'auto
 /* ---------- Data: harga dan tarikh pakej ---------- */
 const HOTEL={
  jk:['Wahat Al Deafah','Rua Al Deafah',650], mt:['Makkah Tower','Nusk Al Eiman',50],
- rm:['Snood Ajyad','Nusk Al Eiman',450], sy:['Anwar Al Deafah','Nusk Al Eiman',350],
+ rm:['Snood Ajyad','Nusk Al Eiman','350–450'], sy:['Anwar Al Deafah','Nusk Al Eiman',350],
  st:['Dallah Ajyad','Rua Al Deafah',650], ns:['Dallah Ajyad','Rua Al Deafah',650]};
 const AMAL='Penerbangan terus AMAL by Malaysia Airlines';
 /* k: jenis, d: tarikh pergi, e: tarikh pulang, t: tajuk, h: tempoh, p: harga bilik */
@@ -125,7 +125,7 @@ const J=[
  {k:'jejak',d:'2027-06-03',e:'13 Jun',t:'Jejak Kasih Haji Makkah Towers',h:'12 hari 10 malam',x:HOTEL.mt,p:[['Bilik 5/6 orang',7550],['Bilik 4 orang',7950],['Bilik 3 orang',8650],['Bilik 2 orang',9350]],n:'Percuma bermalam di Taif dan set bagasi lengkap.'},
  {k:'jejak',d:'2027-06-03',e:'20 Jun',t:'Jejak Kasih Haji Makkah Towers',h:'19 hari 17 malam',x:HOTEL.mt,p:[['Bilik 5/6 orang',9750],['Bilik 4 orang',10150],['Bilik 3 orang',10850],['Bilik 2 orang',11550]],n:'Percuma bermalam di Taif dan set bagasi lengkap.'}];
 for(const [d,e,c] of [['2027-07-07','17 Jul (+1)'],['2027-07-29','8 Ogos (+1)'],['2027-08-12','22 Ogos (+1)'],['2027-08-28','7 Sep (+1)',400],['2027-09-02','12 Sep (+1)'],['2027-09-16','26 Sep (+1)'],['2027-10-06','16 Okt (+1)'],['2027-10-20','30 Okt (+1)'],['2027-11-10','20 Nov (+1)'],['2027-11-25','5 Dis (+1)'],['2027-12-01','12 Dis',1500],['2027-12-09','19 Dis (+1)',1500],['2027-12-15','25 Dis (+1)',1500],['2027-12-22','1 Jan 2028 (+1)',1500],['2028-01-05','16 Jan'],['2028-01-19','29 Jan (+1)'],['2028-02-02','12 Feb (+1)']])
- J.push({k:'musim',d,e,t:'Umrah Musim 1449H',h:'12 hari 10 malam',x:HOTEL.ns,c,nm:2,p:[['Umrah Bersama, 4/5 orang',6850],['New Season Mandhi, ber-4',7950],['New Season Kabsah, ber-4',8650],['New Season Maqlubah, ber-4',9750]],n:'Hotel dipaparkan untuk Umrah Bersama (tambah makan RM800). New Season adalah fullboard, dari ±350 m hingga ±50 m.'+(c?` Caj musim puncak ${rm(c)} seorang belum termasuk.`:'')});
+ J.push({k:'musim',d,e,t:'Umrah Musim 1449H',h:'12 hari 10 malam',x:HOTEL.ns,c,nm:2,p:[['Umrah Bersama, 4/5 orang',6850],['New Season Mandhi, ber-4',7950],['New Season Kabsah, ber-4',8650],['New Season Maqlubah, ber-4',9750]],n:'Hotel dipaparkan untuk Umrah Bersama (tambah makan RM800). New Season adalah fullboard, dari ±450 m hingga ±50 m.'+(c?` Caj musim puncak ${rm(c)} seorang belum termasuk.`:'')});
 const KINDS=[['semua','Semua'],['jejak','Jejak Kasih Haji'],['ramadhan','Ramadhan'],['syawal','Syawal'],['musim','Musim 1449H']];
 const MS=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'],ML=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'],DY=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
 const MON=[...new Set(J.map(j=>j.d.slice(0,7)))], ms=m=>MS[+m.slice(5)-1]+(m[3]==='8'?' 2028':''), ml=m=>ML[+m.slice(5,7)-1]+' '+m.slice(0,4);
@@ -134,7 +134,7 @@ const cnt=k=>J.filter(j=>j.k===k).length;
 const PROG={
  umrah:{l:'Umrah',items:[
   {i:'p1',a:'Umrah',b:'Jejak Kasih Haji',t:'Umrah Jejak Kasih Haji',p:4955,r:['9, 12 & 19 hari','AMAL by Malaysia Airlines','Wahat Al Deafah ±650 m atau Makkah Tower ±50 m'],g:['3 Jun 2027'],k:'jejak',u:'jejak-kasih-haji'},
-  {i:'p2',a:'Umrah',b:'Ramadhan',t:'Umrah Ramadhan 1448H',p:9550,r:['12 & 31 hari','AMAL by Malaysia Airlines, Saudia','Snood Ajyad ±450 m, Nusk Al Eiman ±80 m'],g:['Fullboard'],k:'ramadhan',u:'ramadhan'},
+  {i:'p2',a:'Umrah',b:'Ramadhan',t:'Umrah Ramadhan 1448H',p:9550,r:['12 & 31 hari','AMAL by Malaysia Airlines, Saudia','Snood Ajyad ±350–450 m, Nusk Al Eiman ±80 m'],g:['Fullboard'],k:'ramadhan',u:'ramadhan'},
   {i:'p3',a:'Umrah',b:'Syawal',t:'Umrah Syawal 1448H',p:6898,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±650 m hingga ±50 m'],g:['15 Mac 2027','Percuma Taif'],k:'syawal',u:'syawal'},
   {i:'p4',a:'Umrah',b:'Musim 1449H',t:'Umrah Musim 1449H',p:6850,r:['12 hari','AMAL by Malaysia Airlines','Pilihan hotel ±650 m hingga ±50 m'],g:['Julai 2027 ke atas','Percuma Taif'],k:'musim',u:'umrah-bersama',f:'Paling banyak tarikh'}],
   n:['Belum pasti pakej mana yang sesuai?','Beritahu kami bajet, tarikh dan bilangan jemaah. Kami cadangkan pakej yang paling dekat.','Salam KRS Travel, saya perlukan cadangan pakej umrah.']},
@@ -158,10 +158,10 @@ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('010-279 04
 /* ---------- Pilihan hotel dan harga bilik umrah, dikongsi oleh umrah.js dan umrah-pakej.js ---------- */
 /* pilihan: n nama, m [Makkah, meter], d [Madinah, meter], f fullboard, p [bilik, harga] */
 const NK=['Nusk Al Eiman atau Concorde Dar Al Khair',80],TI=(a,b,c)=>[['Ber-4',a],['Ber-3',b],['Ber-2',c]];
-const MK={ma:['Snood Ajyad atau Anwar Al Deafah',350],ka:['Azka Al Safa atau Al Olayan Ajyad',150],mq:['Makkah Tower',50]};
+const MK={ma:['Snood Ajyad atau Anwar Al Deafah','350–450'],ka:['Azka Al Safa atau Al Olayan Ajyad',150],mq:['Makkah Tower',50]};
 const TG=(a,b,c)=>[['Mandhi',MK.ma,a],['Kabsah',MK.ka,b],['Maqlubah',MK.mq,c]].map(([n,m,p])=>({n,m,d:NK,f:1,p:TI(...p)}));
 const T={
- musim:[{n:'Bersama',m:['Dallah Ajyad atau Wahat Al Deafah',650],d:['Rua Al Deafah',350],f:0,p:[['Ber-4/5',6850],['Ber-3',7350],['Ber-2',8350]]},...TG([7950,8650,9450],[8650,9450,10650],[9750,10550,11750])],
+ musim:[{n:'Bersama',m:['Dallah Ajyad atau Wahat Al Deafah',650],d:['Rua Al Deafah',400],f:0,p:[['Ber-4/5',6850],['Ber-3',7350],['Ber-2',8350]]},...TG([7950,8650,9450],[8650,9450,10650],[9750,10550,11750])],
  'Syawal Fullboard':TG([8098,8598,9398],[8698,9198,9898],[9598,9998,11198])};
 const NT={musim:c=>`Bersama tidak termasuk makan (tambah RM800). Mandhi, Kabsah dan Maqlubah ialah pakej New Season fullboard. Semua pilihan percuma ziarah dan bermalam di Taif.${c?` Caj musim puncak ${rm(c)} seorang belum termasuk dalam harga.`:''}`,'Syawal Fullboard':()=>'Percuma bermalam dan ziarah Taif.'};
 const MD={'Wahat Al Deafah':400,'Makkah Tower':80,'Snood Ajyad':80,'Dallah Ajyad':400};
