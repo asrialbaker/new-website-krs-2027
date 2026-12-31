@@ -11,6 +11,7 @@ def enc(f,w,h=None,q=74,alpha=False,crop=None):
     b=io.BytesIO();m.save(b,'WEBP',quality=q,method=6);return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 I={}
 I['logo']=enc('logo/krs-travel-mark.webp',400,q=85,alpha=True)
+I['logoTop']='data:image/webp;base64,'+base64.b64encode(open('assets/logo-atas.webp','rb').read()).decode()  # logo berbingkai di kiri atas setiap halaman
 I['hero']='data:image/webp;base64,'+base64.b64encode(open('assets/hero-nabawi.webp','rb').read()).decode()  # foto Sulthan Auliya, Unsplash License: unsplash.com/photos/rzzS0_pMsD0
 for k,f in dict(s1='slider/slaid-makkah-towers-1449h.jpg',s2='slider/slaid-jejak-kasih-haji-09h07m-bilik-5-rm4955.webp',s3='slider/slaid-syawal-fullboard-1448h-iu00631.jpg',s4='slider/slaid-ramadhan-1448h.webp').items(): I[k]=enc(f,1600,q=80)
 for k,f in dict(m1='umrah/pakej-umrah-makkah-tower-1449h-jejak-kasih.png',m2='umrah/jejak-kasih-haji-semua-pakej-1449h.png',m3='umrah/pakej-umrah-syawal-1448h-fullboard-15-mac.png',m4='umrah/pakej-umrah-ramadhan-1448h.webp').items(): I[k]=enc(f,800,q=68)
@@ -41,6 +42,7 @@ T=open('template.html',encoding='utf8').read();HOT=open('hot.js').read()
 # UMRAH=1 memasukkan halaman Umrah (ditangguhkan); OUT menukar folder hasil
 UMRAH=os.environ.get('UMRAH')=='1';OUT=os.environ.get('OUT','..')+'/'
 def write(name,h,imgs,agents):
+    imgs={'logoTop':I['logoTop'],**imgs}
     h=h.replace('__UMRAH_LINK__','href="umrah.html"' if UMRAH else 'href="#pakej" data-prog="umrah"' if name=='index.html' else 'href="index.html#umrah"').replace('__UMRAH__','true' if UMRAH else 'false')
     h=re.sub(r'__faq:([\w-]*):([^_]+)__',lambda m:f'<a class="pil" href="soalan-lazim.html{"#"+m[1] if m[1] else ""}">__ic:circle-question-mark__{m[2]}</a>',h)
     h=re.sub(r'__ic:([\w-]+?)(?::([^_]*?))?__',lambda m:f'<svg class="{m[2] or ""}" aria-hidden="true"><use href="#i-{m[1]}"/></svg>',h)
@@ -71,7 +73,7 @@ def page(name,src,script,title,search,imgs,nav,light=False,data=None):
     hd=hd.replace(f'<a class="navl" href="{name}">',f'<a class="navl" href="{name}" aria-current="page">')
     if light:
         hd=re.sub(r'<header class="[^"]*" style="[^"]*">','<header class="hdw sticky top-0 z-50 bg-white text-ink shadow-[0_1px_0_rgba(201,162,75,.35),0_14px_30px_-26px_rgba(74,3,7,.5)]">',hd)
-        hd=hd.replace('border-white/45 bg-black/25','border-gold/50 bg-cream').replace('bg-white/95 text-[#740b15]','bg-maroon text-white').replace('hover:bg-white hover:-translate-y-px','hover:bg-[#61070f] hover:-translate-y-px').replace('bg-white/95 rounded-xl px-2.5 py-1.5','rounded-xl py-1.5')
+        hd=hd.replace('border-white/45 bg-black/25','border-gold/50 bg-cream').replace('bg-white/95 text-[#740b15]','bg-maroon text-white').replace('hover:bg-white hover:-translate-y-px','hover:bg-[#61070f] hover:-translate-y-px')
         head=head.replace('</head>','<style>html{scroll-padding-top:104px}</style>\n</head>')
     if name=='haji.html':
         ft=ft.replace('data-wa="Salam KRS Travel, saya ingin bertanya tentang pakej umrah." class="fixed','data-wa="Salam, saya ingin bertanya tentang Pakej Haji PJH 1448H." data-no="60145056295" class="fixed').replace('Tanya pakej umrah','Tanya pakej haji')
@@ -110,7 +112,7 @@ def qr(f):  # kod QR: satukan petak SVG menjadi satu laluan
     s=open(R+f'qr/{f}.svg').read();n=int(re.search(r'viewBox="0 0 (\d+)',s)[1])
     d=''.join(f'M{int(x)+1} {int(y)+1}h1v1h-1z' for x,y in re.findall(r'<rect x="(\d+)" y="(\d+)" width="1" height="1"',s))
     return 'data:image/svg+xml;base64,'+base64.b64encode(f'<svg xmlns="http://www.w3.org/2000/svg" width="350" height="350" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h{n}v{n}H0z"/><path fill="#0e1c22" d="{d}"/></svg>'.encode()).decode()
-Vi={'logo':I['logo'],'hero':enc('visa/visa-hero.webp',1100,q=78),'bioP':enc('visa/panduan-biometrik-visa-umrah.webp',1000,q=78),'asP':enc('visa/visa-umrah-7-asean-1448h.webp',1100,q=78),'tt':enc('galeri/tiktok-panduan-visa-umrah-pengimbasan.webp',300,q=76),'qr1':qr('saudi-visa-bio-app-store'),'qr2':qr('saudi-visa-bio-google-play')}
+Vi={'logo':I['logo'],'hero':enc('visa/visa-hero.webp',1100,q=78),'bioP':enc('visa/panduan-biometrik-visa-umrah.webp',1000,q=78),'asP':'data:image/webp;base64,'+base64.b64encode(open('assets/poster-visa-asean-1449h.webp','rb').read()).decode(),'tt':enc('galeri/tiktok-panduan-visa-umrah-pengimbasan.webp',300,q=76),'qr1':qr('saudi-visa-bio-app-store'),'qr2':qr('saudi-visa-bio-google-play')}
 page('visa.html','visa.html','visa.js','Urusan visa KRS Travel','Visa services page for KRS Travel in Bahasa Melayu. Umrah, tourist and business visas, the document checklist, common reasons for rejection, a four step application process, Saudi Visa Bio download codes with a biometric guide, and umrah visas for seven ASEAN countries, with WhatsApp contact.',Vi,'Info',True)
 
 Tk={'logo':I['logo'],'hero':enc('ticketing/hero-ticketing-malaysia-airlines.webp',1200,q=80),'pA':enc('rakan/ticketing-amal-malaysia-airlines-umrah-1448h-promo.webp',904,q=80),'pO':enc('rakan/ticketing-oman-air-flight-details.webp',904,q=80),'am1':enc('rakan/rakan-amal-sijil-strategic-umrah-partners-1448h.webp',900,q=78),'am2':enc('rakan/rakan-amal-menandatangani-kontrak-1448h.webp',900,q=78)}
@@ -122,7 +124,7 @@ page('ejen.html','ejen.html','ejen.js','Ejen KRS Travel','Agent directory page f
 
 # Profil ejen: satu acuan, inline.py menjana ejen/<nama>.html bagi setiap ejen dalam agents.json
 os.makedirs(OUT+'ejen/aset',exist_ok=True)
-Pf={'logo':I['logo'],**{k:I[k] for k in ('p1','p2','p3','p4')}}
+Pf={'logo':I['logo'],'logoTop':I['logoTop'],**{k:I[k] for k in ('p1','p2','p3','p4')}}
 for k,f in dict(mt1='makkah-tower-8',mv1='movenpick-hajar-tower-1',mh1='makkah-hotel-1').items(): Pf[k]=enc(f'hotel/{f}.webp',800,500,q=74)
 def fail(k,u,di='ejen/'):  # simpan imej sebagai fail kongsi
     e,b=re.match(r'data:image/([\w+]+);base64,(.*)',u,re.S).groups();p=f'aset/{k}.{e.split("+")[0]}';open(OUT+di+p,'wb').write(base64.b64decode(b));return p
@@ -167,7 +169,7 @@ for d in D:
     h=KS+AC
     for k,v in V2.items(): h=h.replace(f'@@{k}@@',v)
     assert '@@' not in h,re.findall('@@.{20}',h)
-    page(f'destinasi/{d["id"]}.html',h,'destinasi.js',f'Pakej {d["n"]}, {d["h"]} | KRS Travel',f'{d["n"]} travel package page for KRS Travel in Bahasa Melayu, with the day by day itinerary, prices, hotels, what is included and how to register.',{'logo':fail('logo',I['logo'],'destinasi/'),**{x['id']:f'aset/{x["id"]}.webp' for x in [d,*q]}},'Pelancongan',True)
+    page(f'destinasi/{d["id"]}.html',h,'destinasi.js',f'Pakej {d["n"]}, {d["h"]} | KRS Travel',f'{d["n"]} travel package page for KRS Travel in Bahasa Melayu, with the day by day itinerary, prices, hotels, what is included and how to register.',{'logo':fail('logo',I['logo'],'destinasi/'),'logoTop':fail('logoTop',I['logoTop'],'destinasi/'),**{x['id']:f'aset/{x["id"]}.webp' for x in [d,*q]}},'Pelancongan',True)
 
 Fq={'logo':I['logo'],'hero':enc('faq/konsultasi-perjalanan.jpg',1100,crop=(.4,0,1,1),q=78)}
 page('soalan-lazim.html','soalan-lazim.html','soalan-lazim.js','Soalan lazim KRS Travel','Frequently asked questions page for KRS Travel in Bahasa Melayu. Search or choose a topic: umrah, haji, seven travel destinations, flight tickets, visa and vaccines, and Maybank financing, with a WhatsApp number for each department.',Fq,'Info',True)
