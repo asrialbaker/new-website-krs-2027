@@ -240,6 +240,7 @@ if UMRAH and os.path.exists('umrah.html'):
     shutil.rmtree(OUT+'umrah/aset',ignore_errors=True);os.makedirs(OUT+'umrah/aset')
     F={k:fail(k,u,'umrah/') for k,u in {'logo':I['logo'],'logoTop':I['logoTop'],**{k:U[k] for k in U if re.match(r'[ho]\d$',k)}}.items()}
     UP=json.load(open('umrah-pakej.json',encoding='utf8'));KL=dict(jejak=('Jejak Kasih Haji','jejak-kasih-haji'),ramadhan=('Ramadhan','ramadhan'),syawal=('Syawal','syawal'),musim=('Musim 1449H','umrah-bersama'))
+    for k,f in dict(h5='hotel-dallah-ajyad',h6='hotel-wahat-al-deafah',h7='hotel-rua-al-deafah').items(): shutil.copyfile(f'assets/{f}.webp',OUT+f'umrah/aset/{f}.webp');F[k]=f'aset/{f}.webp'  # dipotong daripada poster KRS
     for p in UP['pakej']:
         if p.get('f'):  # poster segi empat sama dalam assets/, menggantikan poster umum
             p['o']=p['f'];shutil.copyfile(f'assets/{p["f"]}.webp',OUT+f'umrah/aset/{p["f"]}.webp');F[p['f']]=f'aset/{p["f"]}.webp'
@@ -254,5 +255,5 @@ if UMRAH and os.path.exists('umrah.html'):
         V=dict(pw='lg:grid-cols-[460px_1fr]' if p.get('f') else 'lg:grid-cols-[400px_1fr]',pc='aspect-square' if p.get('f') else 'max-lg:aspect-[4/3]',n=p['n'],h=p['h'],l=p['l'],o=p['o'],kl=kl,hk=hk,at=at,aturcara=ac,lt='Tarikh berlepas yang lain.' if p['k']=='musim' else f'Pilihan {kl} yang lain.',json=json.dumps({k:p[k] for k in ('s','n','k','h','r','x','c','no')},ensure_ascii=False).replace('<','\\u003c'))
         for k,v in V.items(): h=h.replace(f'@@{k}@@',v)
         assert '@@' not in h
-        page(f'umrah/{p["s"]}.html',h,'umrah-pakej.js',f'{p["n"]}, {p["h"]} | KRS Travel',f'{p["n"]} umrah package page for KRS Travel in Bahasa Melayu: departure date, room prices, hotels and distances, what is included, itinerary, registration steps and other dates.',{k:F[k] for k in ('logo','logoTop','h1','h2','h3','h4',p['o'],*(('o3',) if p['k']=='musim' else ()))},'Umrah',True)
+        page(f'umrah/{p["s"]}.html',h,'umrah-pakej.js',f'{p["n"]}, {p["h"]} | KRS Travel',f'{p["n"]} umrah package page for KRS Travel in Bahasa Melayu: departure date, room prices, hotels and distances, what is included, itinerary, registration steps and other dates.',{k:F[k] for k in ('logo','logoTop','h1','h2','h3','h4','h5','h6','h7',p['o'],*(('o3',) if p['k']=='musim' else ()))},'Umrah',True)
 
