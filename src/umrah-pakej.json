@@ -223,7 +223,8 @@
    "no": [
     "Makan (tambah RM400)",
     "Set bagasi lengkap (tambah RM150)"
-   ]
+   ],
+   "f": "poster-jejak-kasih-haji-9-hari"
   },
   {
    "s": "jejak-kasih-haji-12-hari",
@@ -241,7 +242,8 @@
    "c": 0,
    "no": [
     "Set bagasi lengkap (tambah RM150)"
-   ]
+   ],
+   "f": "poster-jejak-kasih-haji-12-hari"
   },
   {
    "s": "jejak-kasih-haji-19-hari",
@@ -259,7 +261,8 @@
    "c": 0,
    "no": [
     "Set bagasi lengkap (tambah RM150)"
-   ]
+   ],
+   "f": "poster-jejak-kasih-haji-19-hari"
   },
   {
    "s": "jejak-kasih-haji-makkah-towers-12-hari",
@@ -276,7 +279,8 @@
    ],
    "i": "B",
    "c": 0,
-   "no": []
+   "no": [],
+   "f": "poster-jejak-kasih-haji-makkah-towers"
   },
   {
    "s": "jejak-kasih-haji-makkah-towers-19-hari",
@@ -293,7 +297,8 @@
    ],
    "i": "",
    "c": 0,
-   "no": []
+   "no": [],
+   "f": "poster-jejak-kasih-haji-makkah-towers"
   },
   {
    "s": "musim-1449h",

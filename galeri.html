@@ -866,14 +866,14 @@
   .max-w-\[330px\] {
     max-width: 330px;
   }
-  .max-w-\[400px\] {
-    max-width: 400px;
-  }
   .max-w-\[420px\] {
     max-width: 420px;
   }
   .max-w-\[440px\] {
     max-width: 440px;
+  }
+  .max-w-\[460px\] {
+    max-width: 460px;
   }
   .max-w-\[480px\] {
     max-width: 480px;
@@ -2685,6 +2685,13 @@
       }
     }
   }
+  .group-hover\:underline {
+    &:is(:where(.group):hover *) {
+      @media (hover: hover) {
+        text-decoration-line: underline;
+      }
+    }
+  }
   .group-hover\:\[animation-play-state\:paused\] {
     &:is(:where(.group):hover *) {
       @media (hover: hover) {
@@ -4297,6 +4304,11 @@
   .lg\:grid-cols-\[400px_1fr\] {
     @media (width >= 64rem) {
       grid-template-columns: 400px 1fr;
+    }
+  }
+  .lg\:grid-cols-\[460px_1fr\] {
+    @media (width >= 64rem) {
+      grid-template-columns: 460px 1fr;
     }
   }
   .lg\:flex-col {
